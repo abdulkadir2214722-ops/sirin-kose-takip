@@ -1,1713 +1,1819 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Şirin Köşe Döner Izgara Salonu</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Şirin Köşe Döner Izgara Salonu</title>
 
-<!-- PWA & Mobile App Meta Tags (Android Chrome & iOS Safari) -->
-<meta name="application-name" content="Şirin Köşe Döner Izgara Salonu">
-<meta name="apple-mobile-web-app-title" content="Şirin Köşe Döner Izgara Salonu">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#111827">
-<meta name="format-detection" content="telephone=no">
+    <!-- PWA & Mobile App Meta Tags (Android Chrome & iOS Safari) -->
+    <meta name="application-name" content="Şirin Köşe Döner Izgara Salonu">
+    <meta name="apple-mobile-web-app-title" content="Şirin Köşe Döner Izgara Salonu">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#111827">
+    <meta name="format-detection" content="telephone=no">
 
-<!-- Tailwind CSS for responsive layout and clean utility styling -->
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
---safe-top: env(safe-area-inset-top, 0px);
---safe-bottom: env(safe-area-inset-bottom, 0px);
---safe-left: env(safe-area-inset-left, 0px);
---safe-right: env(safe-area-inset-right, 0px);
-}
+    <!-- Tailwind CSS for responsive layout and clean utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+        }
 
-* {
--webkit-tap-highlight-color: transparent;
-box-sizing: border-box;
-}
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
 
-/* Base page surface and mobile-friendly typography */
-body {
-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-background: linear-gradient(180deg, #eef2f6 0%, #f8fafc 220px, #f8fafc 100%);
-color: #0f172a;
-margin: 0;
-padding-top: var(--safe-top);
-padding-bottom: var(--safe-bottom);
-padding-left: var(--safe-left);
-padding-right: var(--safe-right);
-min-height: 100dvh;
-overflow-x: hidden;
-}
+        /* Base page surface and mobile-friendly typography */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #eef2f6 0%, #f8fafc 220px, #f8fafc 100%);
+            color: #0f172a;
+            margin: 0;
+            padding-top: var(--safe-top);
+            padding-bottom: var(--safe-bottom);
+            padding-left: var(--safe-left);
+            padding-right: var(--safe-right);
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
 
-/* Centered table cells with tabular numbers */
-.app-table {
-width: 100%;
-border-collapse: collapse;
-font-variant-numeric: tabular-nums;
-}
+        /* Centered table cells with tabular numbers */
+        .app-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-variant-numeric: tabular-nums;
+        }
 
-.app-table th,
-.app-table td {
-padding: 10px 8px;
-font-size: 13px;
-text-align: center !important;
-vertical-align: middle !important;
-border-bottom: 1px solid #e2e8f0;
-border-right: 1px solid #e2e8f0;
-}
+        .app-table th,
+        .app-table td {
+            padding: 10px 8px;
+            font-size: 13px;
+            text-align: center !important;
+            vertical-align: middle !important;
+            border-bottom: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+        }
 
-.app-table tbody tr:last-child td {
-border-bottom: none;
-}
+        .app-table tbody tr:last-child td {
+            border-bottom: none;
+        }
 
-.app-table.detail-mode th,
-.app-table.detail-mode td {
-padding: 7px 6px;
-font-size: 12px;
-}
+        .app-table.detail-mode th,
+        .app-table.detail-mode td {
+            padding: 7px 6px;
+            font-size: 12px;
+        }
 
-.app-table th {
-background-color: #f1f5f9;
-color: #1e293b;
-font-weight: 700;
-text-transform: uppercase;
-position: sticky;
-top: 0;
-z-index: 20;
-border-bottom: 2px solid #cbd5e1;
-letter-spacing: 0.025em;
-}
+        .app-table th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 700;
+            text-transform: uppercase;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 2px solid #cbd5e1;
+            letter-spacing: 0.025em;
+        }
 
-/* Touch-friendly editable inputs (15px-16px on mobile avoids iOS auto-zoom) */
-.cell-input {
-width: 100%;
-min-width: 66px;
-height: 36px;
-background: transparent;
-border: 1px solid transparent;
-border-radius: 8px;
-padding: 2px 6px;
-text-align: center !important;
-font-size: 15px;
-font-weight: 600;
-color: inherit;
-font-variant-numeric: tabular-nums;
-transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
+        /* Touch-friendly editable inputs (15px-16px on mobile avoids iOS auto-zoom) */
+        .cell-input {
+            width: 100%;
+            min-width: 66px;
+            height: 36px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 2px 6px;
+            text-align: center !important;
+            font-size: 15px;
+            font-weight: 600;
+            color: inherit;
+            font-variant-numeric: tabular-nums;
+            transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
 
-@media (min-width: 640px) {
-.cell-input {
-min-width: 58px;
-height: 32px;
-font-size: 13.5px;
-}
-}
+        @media (min-width: 640px) {
+            .cell-input {
+                min-width: 58px;
+                height: 32px;
+                font-size: 13.5px;
+            }
+        }
 
-.cell-input:hover {
-background-color: #fefce8;
-border-color: #fde047;
-}
+        .cell-input:hover {
+            background-color: #fefce8;
+            border-color: #fde047;
+        }
 
-.cell-input:focus {
-outline: none;
-background-color: #ffffff;
-border-color: #2563eb;
-box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-}
+        .cell-input:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
 
-/* Compact inputs for Butcher kg and unit price */
-.butcher-sub-input {
-width: 72px;
-height: 34px;
-background-color: #ffffff;
-border: 1px solid #cbd5e1;
-border-radius: 8px;
-padding: 2px 4px;
-text-align: center !important;
-font-size: 14px;
-font-weight: 600;
-color: #0f172a;
-font-variant-numeric: tabular-nums;
-transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
+        /* Compact inputs for Butcher kg and unit price */
+        .butcher-sub-input {
+            width: 72px;
+            height: 34px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 2px 4px;
+            text-align: center !important;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            font-variant-numeric: tabular-nums;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
 
-@media (min-width: 640px) {
-.butcher-sub-input {
-width: 68px;
-height: 28px;
-font-size: 12px;
-}
-}
+        @media (min-width: 640px) {
+            .butcher-sub-input {
+                width: 68px;
+                height: 28px;
+                font-size: 12px;
+            }
+        }
 
-.butcher-sub-input:hover {
-border-color: #facc15;
-background-color: #fefce8;
-}
+        .butcher-sub-input:hover {
+            border-color: #facc15;
+            background-color: #fefce8;
+        }
 
-.butcher-sub-input:focus {
-outline: none;
-border-color: #2563eb;
-background-color: #ffffff;
-box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-}
+        .butcher-sub-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
 
-.summary-sep {
-border-left: 2px solid #94a3b8 !important;
-}
+        .summary-sep {
+            border-left: 2px solid #94a3b8 !important;
+        }
 
-/* Smooth horizontal scroll on mobile tables */
-.table-scroll-wrap {
--webkit-overflow-scrolling: touch;
-scrollbar-width: thin;
-}
-</style>
+        /* Smooth horizontal scroll on mobile tables */
+        .table-scroll-wrap {
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+    </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col">
 
-<!-- Toast notification container -->
-<div id="toast-box" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
-
-<!-- TOP BLACK & GOLD SIGNBOARD HEADER -->
-<header class="bg-white/75 backdrop-blur-md border-b border-slate-200/90 px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sticky top-0 z-30">
-<div class="max-w-4xl mx-auto bg-[#111827] border-2 border-[#facc15] rounded-2xl px-4 sm:px-6 py-3 sm:py-4 shadow-md flex flex-row items-center justify-center gap-3 text-left sm:text-center">
-<div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#facc15] text-[#111827] flex items-center justify-center shrink-0 shadow-xs">
-<!-- Flame emblem SVG -->
-<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-</svg>
-</div>
-<div class="min-w-0">
-<h1 class="text-sm sm:text-2xl font-extrabold tracking-wide text-[#facc15] uppercase leading-tight truncate sm:whitespace-normal">
-ŞİRİN KÖŞE DÖNER IZGARA SALONU
-</h1>
-<p class="text-[11px] sm:text-sm font-semibold text-yellow-200 tracking-wider mt-0.5">
-Mehmet Usta'nın Yeri
-</p>
-</div>
-</div>
-
-<!-- MODULE SWITCHER TABS -->
-<nav aria-label="Modül Seçimi" class="max-w-md mx-auto mt-3 grid grid-cols-2 gap-1.5 bg-slate-200/85 p-1 rounded-xl border border-slate-300/80">
-<button type="button" id="tab-btn-finance" onclick="switchModule('finance')" class="py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs">
-Gelir & Gider Takibi
-</button>
-<button type="button" id="tab-btn-butcher" onclick="switchModule('butcher')" class="py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900">
-Kasap Takibi
-</button>
-</nav>
-</header>
-
-<!-- ===================================================================== -->
-<!-- MODULE 1: GELİR & GİDER TAKİBİ -->
-<!-- ===================================================================== -->
-<main id="view-finance" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 flex flex-col gap-4 sm:gap-5">
-
-<!-- Summary Cards (Only days with CİRO > 0 count toward totals) -->
-<section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-<div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-<p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Gün Sayısı</p>
-<p id="fin-card-days" class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">0 Gün</p>
-<p class="text-[11px] sm:text-xs text-slate-400 mt-1">Cirosu girilmiş aktif günler</p>
-</div>
-
-<div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-<p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Gider</p>
-<p id="fin-card-expense" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">0 ₺</p>
-<p class="text-[11px] sm:text-xs text-slate-400 mt-1">Aktif günlerin toplam gideri</p>
-</div>
-
-<div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-<p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Ciro</p>
-<p id="fin-card-ciro" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
-<p class="text-[11px] sm:text-xs text-slate-400 mt-1">Seçili dönem toplam cirosu</p>
-</div>
-
-<div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-<p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Net Kâr</p>
-<div class="flex flex-wrap items-baseline justify-center gap-1.5 mt-1">
-<p id="fin-card-net" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0 ₺</p>
-<span id="fin-card-margin" class="text-xs font-bold text-slate-400">(%0)</span>
-</div>
-<p class="text-[11px] sm:text-xs text-slate-400 mt-1">Ciro - Toplam Gider</p>
-</div>
-</section>
-
-<!-- Period & Day Controls -->
-<section class="bg-white rounded-xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-<div class="flex flex-wrap items-center gap-2">
-<div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2">
-<label for="period-select" class="text-xs font-bold uppercase text-slate-500">Dönem:</label>
-<select id="period-select" onchange="renderFinance()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
-<option value="ALL">Tüm Zamanlar</option>
-</select>
-</div>
-
-<button type="button" onclick="openModal('modal-add-day')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-+ Yeni Gün Ekle
-</button>
-<button type="button" onclick="openModal('modal-gen-month')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-Ayın Günlerini Oluştur
-</button>
-</div>
-
-<button type="button" onclick="exportFinanceCSV()" class="w-full sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-Excel / CSV İndir
-</button>
-</section>
-
-<!-- Income & Expense Table (4 columns by default, expandable expense detail view) -->
-<section class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col">
-<div class="bg-slate-50 border-b border-slate-200 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-<div class="flex flex-wrap items-center gap-2">
-<button type="button" id="btn-toggle-details" onclick="toggleExpenseDetails()" class="inline-flex items-center gap-2 bg-white hover:bg-blue-50 text-slate-800 hover:text-blue-700 border border-slate-300 hover:border-blue-300 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer shadow-2xs">
-<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<line x1="8" y1="6" x2="21" y2="6"></line>
-<line x1="8" y1="12" x2="21" y2="12"></line>
-<line x1="8" y1="18" x2="21" y2="18"></line>
-<line x1="3" y1="6" x2="3.01" y2="6"></line>
-<line x1="3" y1="12" x2="3.01" y2="12"></line>
-<line x1="3" y1="18" x2="3.01" y2="18"></line>
-</svg>
-<span id="btn-toggle-details-text">Gider Detayları</span>
-</button>
-
-<button type="button" id="btn-add-expense-col" onclick="openModal('modal-add-col')" class="hidden items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer shadow-2xs">
-<span>+ Yeni Gider Başlığı Ekle</span>
-</button>
-</div>
-
-<span id="table-mode-badge" class="text-xs font-semibold text-slate-500 bg-slate-200/70 px-3 py-1 rounded-md">
-Sade Görünüm
-</span>
-</div>
-
-<div class="overflow-x-auto table-scroll-wrap">
-<table id="main-finance-table" class="app-table">
-<thead id="fin-table-head"></thead>
-<tbody id="fin-table-body"></tbody>
-</table>
-</div>
-</section>
-</main>
-
-<!-- ===================================================================== -->
-<!-- MODULE 2: KASAP TAKİBİ -->
-<!-- ===================================================================== -->
-<main id="view-butcher" class="hidden flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 flex-col gap-4 sm:gap-5">
-
-<!-- Butcher Summary Cards -->
-<section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-<div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-<p id="butcher-card-purchased-title" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Alım Tutarı</p>
-<p id="butcher-card-purchased" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
-<p id="butcher-card-purchased-sub" class="text-[11px] sm:text-xs text-slate-400 mt-1">Tüm zamanlar toplam ürün alımı</p>
-</div>
-
-<div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-<p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Ödenen Toplam Para</p>
-<p id="butcher-card-paid" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">0 ₺</p>
-<p id="butcher-card-paid-sub" class="text-[11px] sm:text-xs text-slate-400 mt-1">Tüm zamanlar kasaba yapılan ödeme</p>
-</div>
-
-<div class="bg-amber-50/70 rounded-xl border-2 border-amber-300 p-3.5 sm:p-4 shadow-2xs text-center">
-<p id="butcher-card-balance-title" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-800">Kalan Borç</p>
-<p id="butcher-card-balance" class="text-xl sm:text-2xl font-extrabold text-rose-700 mt-1">0 ₺</p>
-<p id="butcher-card-balance-sub" class="text-[11px] sm:text-xs text-amber-700/80 mt-1">Başlangıç Borcu + Toplam Alım - Toplam Ödeme</p>
-</div>
-</section>
-
-<!-- Butcher Controls: Period Selector, Compact Başlangıç Borcu Box, Add Row, Add Product -->
-<section class="bg-white rounded-xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-<div class="flex flex-wrap items-center gap-2">
-<div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2">
-<label for="butcher-period-select" class="text-xs font-bold uppercase text-slate-500">Dönem:</label>
-<select id="butcher-period-select" onchange="renderButcher()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
-<option value="ALL">Tüm Zamanlar</option>
-</select>
-</div>
-
-<!-- Compact inline Başlangıç Borcu input -->
-<div class="flex items-center gap-1.5 bg-amber-50/80 border border-amber-300 rounded-lg px-2.5 py-1.5" title="Kasaba olan başlangıç borcu (tek seferlik giriş veya düzenleme)">
-<label for="butcher-inline-initial" class="text-xs font-bold text-amber-900 whitespace-nowrap cursor-pointer">Başlangıç Borcu</label>
-<input
-type="text"
-inputmode="decimal"
-id="butcher-inline-initial"
-value="0"
-data-raw="0"
-onfocus="handleCellFocus(this)"
-onblur="handleButcherInlineInitialBlur(this)"
-onkeydown="handleCellKeydown(event, this)"
-class="w-24 h-8 sm:h-7 bg-white border border-amber-300 rounded-md px-2 text-sm sm:text-xs font-extrabold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-amber-400"
->
-<span class="text-xs font-bold text-amber-900">₺</span>
-</div>
-
-<button type="button" onclick="openModal('modal-butcher-add-row')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
-+ Yeni Tarih / İşlem Ekle
-</button>
-<button type="button" onclick="openModal('modal-butcher-add-prod')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
-+ Yeni Ürün Ekle
-</button>
-</div>
-
-<button type="button" onclick="exportButcherCSV()" class="w-full sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-Kasap Excel / CSV İndir
-</button>
-</section>
-
-<!-- Butcher Table (No per-row remaining debt column) -->
-<section class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
-<div class="overflow-x-auto table-scroll-wrap">
-<table class="app-table">
-<thead id="butcher-table-head"></thead>
-<tbody id="butcher-table-body"></tbody>
-</table>
-</div>
-</section>
-</main>
-
-<!-- ===================================================================== -->
-<!-- MODALS -->
-<!-- ===================================================================== -->
-
-<!-- Modal: Add Single Day (Finance) -->
-<div id="modal-add-day" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-<div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-<h2 class="text-base font-bold text-slate-900 mb-3">Yeni Gün Ekle</h2>
-<div class="space-y-3">
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Tarih</label>
-<input type="date" id="inp-day-date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Ciro (Girilmediyse 0 bırakın)</label>
-<input type="number" id="inp-day-ciro" value="0" min="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-</div>
-<div class="mt-5 flex justify-end gap-2">
-<button type="button" onclick="closeModal('modal-add-day')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-<button type="button" onclick="handleAddSingleDay()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Ekle</button>
-</div>
-</div>
-</div>
-
-<!-- Modal: Generate Days for a Month (Finance) -->
-<div id="modal-gen-month" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-<div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-<h2 class="text-base font-bold text-slate-900 mb-3">Ayın Günlerini Oluştur</h2>
-<div class="grid grid-cols-2 gap-3 mb-3">
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Yıl</label>
-<select id="inp-gen-year" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm">
-<option value="2026">2026</option>
-<option value="2027" selected>2027</option>
-<option value="2028">2028</option>
-</select>
-</div>
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Ay</label>
-<select id="inp-gen-month" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm">
-<option value="1">Ocak</option>
-<option value="2">Şubat</option>
-<option value="3">Mart</option>
-<option value="4">Nisan</option>
-<option value="5">Mayıs</option>
-<option value="6">Haziran</option>
-<option value="7">Temmuz</option>
-<option value="8">Ağustos</option>
-<option value="9">Eylül</option>
-<option value="10">Ekim</option>
-<option value="11">Kasım</option>
-<option value="12">Aralık</option>
-</select>
-</div>
-</div>
-<label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-<input type="checkbox" id="inp-gen-skip-sunday" class="rounded border-slate-300 text-blue-600">
-<span>Pazar günlerini oluşturma</span>
-</label>
-<div class="mt-5 flex justify-end gap-2">
-<button type="button" onclick="closeModal('modal-gen-month')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-<button type="button" onclick="handleGenerateMonth()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Oluştur</button>
-</div>
-</div>
-</div>
-
-<!-- Modal: Add Expense Column (Finance) -->
-<div id="modal-add-col" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-<div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-<h2 class="text-base font-bold text-slate-900 mb-3">Yeni Gider Başlığı Ekle</h2>
-<div class="space-y-3">
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Gider Başlığı (Örn: VERGİ)</label>
-<input type="text" id="inp-col-name" placeholder="VERGİ" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Varsayılan Günlük Tutar</label>
-<input type="number" id="inp-col-default" value="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-<label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-<input type="checkbox" id="inp-col-apply-existing" class="rounded border-slate-300 text-blue-600">
-<span>Mevcut tüm günlere bu tutarı uygula</span>
-</label>
-</div>
-<div class="mt-5 flex justify-end gap-2">
-<button type="button" onclick="closeModal('modal-add-col')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-<button type="button" onclick="handleAddColumn()" class="px-4 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg cursor-pointer">Ekle</button>
-</div>
-</div>
-</div>
-
-<!-- Modal: Edit Expense Column & Bulk Update (Finance) -->
-<div id="modal-edit-col" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-<div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-<h2 class="text-base font-bold text-slate-900 mb-3">Gider Sütununu Düzenle</h2>
-<input type="hidden" id="edit-col-key">
-<div class="space-y-3">
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Başlık Adı</label>
-<div class="flex gap-2">
-<input type="text" id="edit-col-label" class="flex-1 border border-slate-300 rounded-lg px-3 py-1.5 text-sm uppercase">
-<button type="button" onclick="handleRenameColumn()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">Kaydet</button>
-</div>
-</div>
-<div class="pt-3 border-t border-slate-200">
-<label class="block text-xs font-semibold text-slate-700 mb-1">Seçili Dönemdeki Tüm Günlere Toplu Tutar Ata</label>
-<div class="flex gap-2">
-<input type="number" id="edit-col-bulk-val" placeholder="Örn: 350" step="any" class="flex-1 border border-slate-300 rounded-lg px-3 py-1.5 text-sm">
-<button type="button" onclick="handleBulkUpdateColumn()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">Uygula</button>
-</div>
-</div>
-</div>
-<div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between">
-<button type="button" onclick="handleDeleteColumn()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg cursor-pointer">Sütunu Sil</button>
-<button type="button" onclick="closeModal('modal-edit-col')" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-1.5 rounded-lg cursor-pointer">Kapat</button>
-</div>
-</div>
-</div>
-
-<!-- Modal: Delete Confirmation (Shared) -->
-<div id="modal-confirm-delete" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-<div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-<h2 class="text-base font-bold text-slate-900 mb-2">Kaydı Sil</h2>
-<p id="confirm-delete-text" class="text-sm text-slate-600 mb-5"></p>
-<input type="hidden" id="confirm-delete-target">
-<input type="hidden" id="confirm-delete-id">
-<div class="flex justify-end gap-2">
-<button type="button" onclick="closeModal('modal-confirm-delete')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-<button type="button" onclick="executeConfirmDelete()" class="px-4 py-1.5 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-lg cursor-pointer">Sil</button>
-</div>
-</div>
-</div>
-
-<!-- Modal: Add Butcher Date / Transaction -->
-<div id="modal-butcher-add-row" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-<div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-<h2 class="text-base font-bold text-slate-900 mb-3">Yeni Tarih / İşlem Ekle</h2>
-<div class="space-y-3">
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">İşlem Tarihi</label>
-<input type="date" id="inp-butcher-date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">O Gün Yapılan Ödeme (₺)</label>
-<input type="number" id="inp-butcher-payment" value="0" min="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-</div>
-<div class="mt-5 flex justify-end gap-2">
-<button type="button" onclick="closeModal('modal-butcher-add-row')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-<button type="button" onclick="handleAddButcherRow()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Ekle</button>
-</div>
-</div>
-</div>
-
-<!-- Modal: Add Butcher Product -->
-<div id="modal-butcher-add-prod" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-<div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-<h2 class="text-base font-bold text-slate-900 mb-3">Yeni Ürün Ekle</h2>
-<div class="space-y-3">
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Ürün Adı (Örn: KUZU, TAVUK)</label>
-<input type="text" id="inp-butcher-prod-name" placeholder="KUZU" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Birim Fiyatı (₺)</label>
-<input type="number" id="inp-butcher-prod-price" value="0" min="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-</div>
-<div class="mt-5 flex justify-end gap-2">
-<button type="button" onclick="closeModal('modal-butcher-add-prod')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-<button type="button" onclick="handleAddButcherProduct()" class="px-4 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg cursor-pointer">Ekle</button>
-</div>
-</div>
-</div>
-
-<!-- Modal: Edit Butcher Product Header, Unit Price & "Bu tarihten itibaren uygula" -->
-<div id="modal-butcher-edit-prod" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-<div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-<h2 id="edit-butcher-prod-modal-title" class="text-base font-bold text-slate-900 uppercase mb-3">Ürün Ayarları</h2>
-<input type="hidden" id="edit-butcher-prod-key">
-
-<div class="space-y-3.5">
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Ürün Başlığı</label>
-<input type="text" id="edit-butcher-prod-label" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-
-<div>
-<label class="block text-xs font-semibold text-slate-700 mb-1">Birim Fiyatı (₺)</label>
-<input type="number" id="edit-butcher-prod-price" min="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
-</div>
-
-<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
-<label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
-<input type="checkbox" id="edit-butcher-apply-from-date" onchange="toggleButcherEffectiveDateInput()" class="rounded border-slate-300 text-blue-600">
-<span>Bu tarihten itibaren uygula</span>
-</label>
-<div id="butcher-effective-date-wrap" class="hidden">
-<label class="block text-[11px] font-semibold text-slate-600 mb-1">Başlangıç Tarihi (Bu tarih ve sonrası güncellenir, öncekiler korunur)</label>
-<input type="date" id="edit-butcher-effective-date" class="w-full border border-slate-300 bg-white rounded-lg px-2.5 py-1.5 text-xs font-semibold">
-</div>
-</div>
-
-<button type="button" onclick="handleSaveButcherProductSettings()" class="w-full py-2 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition cursor-pointer">
-Kaydet ve Uygula
-</button>
-</div>
-
-<div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
-<button type="button" onclick="handleDeleteButcherProduct()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg cursor-pointer">Ürünü Sil</button>
-<button type="button" onclick="closeModal('modal-butcher-edit-prod')" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-1.5 rounded-lg cursor-pointer">Kapat</button>
-</div>
-</div>
-</div>
-
-<script>
-/* =========================================================================
-0. PWA MANIFEST & YELLOW-BLACK FLAME ICON SETUP (ANDROID & IOS)
-========================================================================= */
-(function setupPWAIdentity() {
-try {
-const svgIcon = <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"&gt; &lt;rect width="512" height="512" rx="112" fill="#111827"/&gt; &lt;rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#facc15" stroke-width="14"/&gt; &lt;g transform="translate(88, 88) scale(14)" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"&gt; &lt;path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/&gt; &lt;/g&gt; &lt;/svg>;
-const iconUrl = 'data:image/svg+xml,' + encodeURIComponent(svgIcon);
-
-const appleTouchLink = document.createElement('link');
-appleTouchLink.rel = 'apple-touch-icon';
-appleTouchLink.href = iconUrl;
-document.head.appendChild(appleTouchLink);
-
-const manifestData = {
-name: 'Şirin Köşe Döner Izgara Salonu',
-short_name: 'Şirin Köşe Döner Izgara Salonu',
-start_url: '.',
-scope: '.',
-display: 'standalone',
-background_color: '#f8fafc',
-theme_color: '#111827',
-orientation: 'portrait-primary',
-icons: [
-{
-src: iconUrl,
-sizes: '512x512',
-type: 'image/svg+xml',
-purpose: 'any maskable'
-}
- ]
-};
-
-const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-const manifestUrl = URL.createObjectURL(manifestBlob);
-const manifestLink = document.createElement('link');
-manifestLink.rel = 'manifest';
-manifestLink.href = manifestUrl;
-document.head.appendChild(manifestLink);
-} catch (err) {
-console.error('PWA manifest kurulumu atlandı:', err);
-}
-})();
-
-/* =========================================================================
-1. SHARED HELPERS & PERSISTENCE KEYS
-========================================================================= */
-const FINANCE_STORAGE_KEY = 'sirin_kose_mehmet_usta_finance_v1';
-const BUTCHER_STORAGE_KEY = 'sirin_kose_mehmet_usta_butcher_v1';
-
-const MONTH_NAMES = {
-'01': 'Ocak', '02': 'Şubat', '03': 'Mart', '04': 'Nisan',
-'05': 'Mayıs', '06': 'Haziran', '07': 'Temmuz', '08': 'Ağustos',
-'09': 'Eylül', '10': 'Ekim', '11': 'Kasım', '12': 'Aralık'
-};
-
-function formatNumber(num) {
-const val = Number(num) || 0;
-return val.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
-}
-
-function parseTurkishNumber(text) {
-if (!text) return 0;
-const normalized = String(text).trim().replace(/./g, '').replace(',', '.');
-const num = parseFloat(normalized);
-return Number.isFinite(num) ? num : 0;
-}
-
-function isoToTurkishDate(iso) {
-const parts = iso.split('-');
-if (parts.length !== 3) return iso;
-return ${parts[2]}.${parts[1]}.${parts[0]}`;
-}
-
-function showToast(message) {
-try {
-const container = document.getElementById('toast-box');
-if (!container) return;
-const toast = document.createElement('div');
-toast.className = 'bg-slate-900 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-lg transition-opacity duration-300';
-toast.textContent = message;
-container.appendChild(toast);
-setTimeout(() => {
-toast.style.opacity = '0';
-setTimeout(() => toast.remove(), 300);
-}, 2200);
-} catch (err) {
-console.error('Toast error:', err);
-}
-}
-
-function switchModule(moduleName) {
-const finView = document.getElementById('view-finance');
-const butView = document.getElementById('view-butcher');
-const finBtn = document.getElementById('tab-btn-finance');
-const butBtn = document.getElementById('tab-btn-butcher');
-
-if (moduleName === 'butcher') {
-finView.classList.add('hidden');
-butView.classList.remove('hidden');
-butView.classList.add('flex');
-
-butBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs';
-finBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
-renderButcher();
-} else {
-butView.classList.add('hidden');
-butView.classList.remove('flex');
-finView.classList.remove('hidden');
-
-finBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs';
-butBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
-renderFinance();
-}
-}
-
-/* =========================================================================
-2. MODULE 1: GELİR & GİDER TAKİBİ
-========================================================================= */
-const DEFAULT_FINANCE_COLUMNS = [
-{ key: 'et', label: 'ET', defaultVal: 8000 },
-{ key: 'tavuk', label: 'TAVUK', defaultVal: 1500 },
-{ key: 'ekmek', label: 'EKMEK', defaultVal: 500 },
-{ key: 'lavas', label: 'LAVAŞ', defaultVal: 400 },
-{ key: 'komur', label: 'KÖMÜR', defaultVal: 300 },
-{ key: 'maas', label: 'MAAŞ', defaultVal: 7000 },
-{ key: 'market', label: 'MARKET', defaultVal: 1000 },
-{ key: 'ambalaj', label: 'AMBALAJ', defaultVal: 400 },
-{ key: 'ttlitemz', label: 'TTLI.TEMZ', defaultVal: 500 },
-{ key: 'kira', label: 'KİRA', defaultVal: 3900 },
-{ key: 'muhasebe', label: 'MUHASEBE', defaultVal: 2300 },
-{ key: 'esd', label: 'E - S - D', defaultVal: 700 }
- ];
-
-const INITIAL_FINANCE_DAYS = [
-{ dateStr: '16.11.2026', iso: '2026-11-16', ciro: 40000 },
-{ dateStr: '17.11.2026', iso: '2026-11-17', ciro: 40000 },
-{ dateStr: '18.11.2026', iso: '2026-11-18', ciro: 41000 },
-{ dateStr: '19.11.2026', iso: '2026-11-19', ciro: 32000 },
-{ dateStr: '20.11.2026', iso: '2026-11-20', ciro: 32000 },
-{ dateStr: '21.11.2026', iso: '2026-11-21', ciro: 35000 },
-{ dateStr: '23.11.2026', iso: '2026-11-23', ciro: 31000 },
-{ dateStr: '24.11.2026', iso: '2026-11-24', ciro: 64000 },
-{ dateStr: '25.11.2026', iso: '2026-11-25', ciro: 34000 },
-{ dateStr: '26.11.2026', iso: '2026-11-26', ciro: 31000 },
-{ dateStr: '27.11.2026', iso: '2026-11-27', ciro: 31000 },
-{ dateStr: '28.11.2026', iso: '2026-11-28', ciro: 62000 },
-{ dateStr: '30.11.2026', iso: '2026-11-30', ciro: 27000 },
-{ dateStr: '01.12.2026', iso: '2026-12-01', ciro: 26000 },
-{ dateStr: '02.12.2026', iso: '2026-12-02', ciro: 28900 },
-{ dateStr: '03.12.2026', iso: '2026-12-03', ciro: 30500 },
-{ dateStr: '04.12.2026', iso: '2026-12-04', ciro: 28000 },
-{ dateStr: '05.12.2026', iso: '2026-12-05', ciro: 43100 },
-{ dateStr: '07.12.2026', iso: '2026-12-07', ciro: 24250 },
-{ dateStr: '08.12.2026', iso: '2026-12-08', ciro: 31200 },
-{ dateStr: '09.12.2026', iso: '2026-12-09', ciro: 21700 },
-{ dateStr: '10.12.2026', iso: '2026-12-10', ciro: 39000 },
-{ dateStr: '11.12.2026', iso: '2026-12-11', ciro: 37400 }
- ];
-
-let showExpenseDetails = false;
-
-function buildInitialFinanceState() {
-const columns = DEFAULT_FINANCE_COLUMNS.map(col => ({ ...col }));
-const rows = INITIAL_FINANCE_DAYS.map((day, index) => {
-const expenses = {};
-columns.forEach(col => {
-expenses[col.key] = col.defaultVal;
-});
-return {
-id: day_${index}_${day.iso},
-iso: day.iso,
-dateStr: day.dateStr,
-expenses,
-ciro: day.ciro
-};
-});
-return { columns, rows };
-}
-
-function loadFinanceState() {
-try {
-const raw = localStorage.getItem(FINANCE_STORAGE_KEY);
-if (!raw) {
-const initial = buildInitialFinanceState();
-localStorage.setItem(FINANCE_STORAGE_KEY, JSON.stringify(initial));
-return initial;
-}
-const parsed = JSON.parse(raw);
-if (!parsed || !Array.isArray(parsed.columns) || !Array.isArray(parsed.rows)) {
-const initial = buildInitialFinanceState();
-localStorage.setItem(FINANCE_STORAGE_KEY, JSON.stringify(initial));
-return initial;
-}
-return parsed;
-} catch (e) {
-console.error('Gelir-gider verisi okunamadı:', e);
-return buildInitialFinanceState();
-}
-}
-
-let financeState = loadFinanceState();
-
-function saveFinanceState() {
-try {
-localStorage.setItem(FINANCE_STORAGE_KEY, JSON.stringify(financeState));
-} catch (e) {
-console.error('Gelir-gider verisi kaydedilemedi:', e);
-}
-}
-
-function toggleExpenseDetails() {
-showExpenseDetails = !showExpenseDetails;
-updateDetailsToolbarUI();
-renderFinance();
-}
-
-function openExpenseDetails() {
-if (!showExpenseDetails) {
-showExpenseDetails = true;
-updateDetailsToolbarUI();
-renderFinance();
-}
-}
-
-function updateDetailsToolbarUI() {
-const toggleBtn = document.getElementById('btn-toggle-details');
-const toggleText = document.getElementById('btn-toggle-details-text');
-const addColBtn = document.getElementById('btn-add-expense-col');
-const modeBadge = document.getElementById('table-mode-badge');
-const tableEl = document.getElementById('main-finance-table');
-
-if (showExpenseDetails) {
-toggleText.textContent = 'Gider Detaylarını Kapat';
-toggleBtn.classList.remove('bg-white', 'text-slate-800', 'border-slate-300');
-toggleBtn.classList.add('bg-slate-900', 'text-white', 'border-slate-900', 'hover:bg-slate-800', 'hover:text-white');
-addColBtn.classList.remove('hidden');
-addColBtn.classList.add('inline-flex');
-modeBadge.textContent = 'Detaylı Gider Görünümü';
-modeBadge.className = 'text-xs font-semibold text-blue-700 bg-blue-100 px-3 py-1 rounded-md';
-tableEl.classList.add('detail-mode');
-} else {
-toggleText.textContent = 'Gider Detayları';
-toggleBtn.classList.add('bg-white', 'text-slate-800', 'border-slate-300');
-toggleBtn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900', 'hover:bg-slate-800', 'hover:text-white');
-addColBtn.classList.add('hidden');
-addColBtn.classList.remove('inline-flex');
-modeBadge.textContent = 'Sade Görünüm';
-modeBadge.className = 'text-xs font-semibold text-slate-500 bg-slate-200/70 px-3 py-1 rounded-md';
-tableEl.classList.remove('detail-mode');
-}
-}
-
-function syncPeriodSelect() {
-const select = document.getElementById('period-select');
-const current = select.value || 'ALL';
-const periods = new Set();
-
-financeState.rows.forEach(row => {
-if (row.iso && row.iso.length >= 7) {
-periods.add(row.iso.slice(0, 7));
-}
-});
-
-const sortedPeriods = Array.from(periods).sort();
-let optionsHtml = <option value="ALL"&gt;Tüm Zamanlar&lt;/option>;
-sortedPeriods.forEach(ym => {
-const [year, month] = ym.split('-');
-{year}</option>`;
-});
-
-select.innerHTML = optionsHtml;
-select.value = (current === 'ALL' || periods.has(current)) ? current : 'ALL';
-}
-
-function getFilteredFinanceRows() {
-const selectedPeriod = document.getElementById('period-select').value;
-return financeState.rows
-.filter(row => selectedPeriod === 'ALL' || row.iso.startsWith(selectedPeriod))
-.sort((a, b) => a.iso.localeCompare(b.iso));
-}
-
-function calculateRowExpense(row) {
-let total = 0;
-financeState.columns.forEach(col => {
-total += Number(row.expenses[col.key]) || 0;
-});
-return total;
-}
-
-function renderFinance() {
-syncPeriodSelect();
-
-const thead = document.getElementById('fin-table-head');
-const tbody = document.getElementById('fin-table-body');
-const rows = getFilteredFinanceRows();
-
-let headHtml = <tr>;
-headHtml += <th class="whitespace-nowrap"&gt;TARİH&lt;/th>;
-
-if (showExpenseDetails) {
-financeState.columns.forEach(col => {
-headHtml += &lt;th onclick="openEditColModal('${col.key}')" title="Başlığı düzenlemek veya toplu değer atamak için tıklayın" class="cursor-pointer hover:bg-slate-200 transition whitespace-nowrap">
-${col.label} &lt;/th&gt;;
-});
-headHtml += <th class="summary-sep whitespace-nowrap"&gt;TOPLAM GİDER&lt;/th>;
-} else {
-headHtml += &lt;th onclick="openExpenseDetails()" title="Gider kalemlerini açmak ve düzenlemek için tıklayın" class="cursor-pointer hover:bg-blue-50 hover:text-blue-700 transition whitespace-nowrap"&gt; TOPLAM GİDER &lt;/th&gt;;
-}
-
-headHtml += <th class="whitespace-nowrap"&gt;CİRO&lt;/th>;
-headHtml += <th class="whitespace-nowrap"&gt;NET KAR&lt;/th>;
-headHtml += </tr>;
-thead.innerHTML = headHtml;
-
-let bodyHtml = '';
-let activeDayCount = 0;
-let totalCiro = 0;
-let totalExpense = 0;
-let totalNet = 0;
-
-rows.forEach((row, index) => {
-const rowExpense = calculateRowExpense(row);
-const ciro = Number(row.ciro) || 0;
-const isActive = ciro > 0;
-const netKar = isActive ? (ciro - rowExpense) : 0;
-
-if (isActive) {
-activeDayCount++;
-totalCiro += ciro;
-totalExpense += rowExpense;
-totalNet += netKar;
-}
-
-const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
-
-let netCellHtml = '';
-if (!isActive) {
-netCellHtml = <td class="font-medium text-slate-400 whitespace-nowrap"&gt;—&lt;/td>;
-} else if (netKar > 0) {
-netCellHtml = <td class="font-bold text-emerald-700 bg-emerald-50/60 whitespace-nowrap"&gt;${formatNumber(netKar)}</td>; } else if (netKar &lt; 0) { netCellHtml =<td class="font-bold text-rose-700 bg-rose-50/60 whitespace-nowrap">${formatNumber(netKar)}&lt;/td>;
-} else {
-netCellHtml = <td class="font-semibold text-slate-600 whitespace-nowrap"&gt;0&lt;/td>;
-}
-
-bodyHtml += <tr class="${rowBg} hover:bg-blue-50/40">; bodyHtml +=
-<td onclick="askDeleteRow('finance', '${row.id}', '${row.dateStr}')" title="Bu günü silmek için tıklayın" class="font-semibold text-slate-900 whitespace-nowrap cursor-pointer hover:bg-rose-50 hover:text-rose-700 transition">
-${row.dateStr} &lt;/td&gt;;
-
-if (showExpenseDetails) {
-financeState.columns.forEach(col => {
-const val = Number(row.expenses[col.key]) || 0;
-bodyHtml += &lt;td class="!p-1"&gt; &lt;input type="text" inputmode="decimal" value="${formatNumber(val)}"
-data-raw="${val}" onfocus="handleCellFocus(this)" onblur="handleFinanceExpenseBlur(this, '${row.id}', '${col.key}')" onkeydown="handleCellKeydown(event, this)" class="cell-input text-slate-800" &gt; &lt;/td&gt;;
-});
-
-bodyHtml += &lt;td class="font-semibold summary-sep ${isActive ? 'text-slate-900' : 'text-slate-400'} whitespace-nowrap">
-${formatNumber(rowExpense)} &lt;/td&gt;;
-} else {
-bodyHtml += &lt;td onclick="openExpenseDetails()" title="Gider kalemlerini açmak için tıklayın" class="font-semibold ${isActive ? 'text-slate-900' : 'text-slate-400'} whitespace-nowrap cursor-pointer hover:bg-blue-50 hover:text-blue-700 transition">
-${formatNumber(rowExpense)} &lt;/td&gt;;
-}
-
-bodyHtml += &lt;td class="!p-1 bg-slate-50/80"&gt; &lt;input type="text" inputmode="decimal" value="${formatNumber(ciro)}"
-data-raw="${ciro}" onfocus="handleCellFocus(this)" onblur="handleFinanceCiroBlur(this, '${row.id}')"
-onkeydown="handleCellKeydown(event, this)"
-class="cell-input ${isActive ? 'font-bold text-slate-950' : 'text-slate-400'}" &gt; &lt;/td&gt;;
-
-bodyHtml += netCellHtml;
-bodyHtml += </tr>;
-});
-
-tbody.innerHTML = bodyHtml;
-
-document.getElementById('fin-card-days').textContent = ${activeDayCount} Gün; document.getElementById('fin-card-expense').textContent = ``${formatNumber(totalExpense)} ₺;
-document.getElementById('fin-card-ciro').textContent = ${formatNumber(totalCiro)} ₺`;
-
-const netCardEl = document.getElementById('fin-card-net');
-netCardEl.textContent = ``${formatNumber(totalNet)} ₺; netCardEl.className =text-xl sm:text-2xl font-extrabold ${totalNet &gt;= 0 ? 'text-emerald-600' : 'text-rose-600'};
-
-const margin = totalCiro > 0 ? ((totalNet / totalCiro) * 100).toFixed(1) : '0';
-document.getElementById('fin-card-margin').textContent = (%${margin})`;
-}
-
-function handleCellFocus(input) {
-const raw = input.getAttribute('data-raw');
-input.value = raw === '0' ? '' : raw;
-input.select();
-}
-
-function handleCellKeydown(e, input) {
-if (e.key === 'Enter') {
-e.preventDefault();
-input.blur();
-}
-}
-
-function handleFinanceExpenseBlur(input, rowId, colKey) {
-const newValue = parseTurkishNumber(input.value);
-const row = financeState.rows.find(r => r.id === rowId);
-if (row) {
-row.expenses[colKey] = newValue;
-saveFinanceState();
-renderFinance();
-}
-}
-
-function handleFinanceCiroBlur(input, rowId) {
-const newValue = parseTurkishNumber(input.value);
-const row = financeState.rows.find(r => r.id === rowId);
-if (row) {
-row.ciro = newValue;
-saveFinanceState();
-renderFinance();
-}
-}
-
-function handleAddSingleDay() {
-const iso = document.getElementById('inp-day-date').value;
-const ciro = parseFloat(document.getElementById('inp-day-ciro').value) || 0;
-if (!iso) {
-showToast('Lütfen bir tarih seçin.');
-return;
-}
-if (financeState.rows.some(r => r.iso === iso)) {
-showToast('Bu tarih zaten tabloda var.');
-return;
-}
-
-const expenses = {};
-financeState.columns.forEach(col => {
-expenses[col.key] = Number(col.defaultVal) || 0;
-});
-
-financeState.rows.push({
-id: 'day_' + Date.now(),
-iso,
-dateStr: isoToTurkishDate(iso),
-expenses,
-ciro
-});
-
-saveFinanceState();
-closeModal('modal-add-day');
-syncPeriodSelect();
-document.getElementById('period-select').value = iso.slice(0, 7);
-renderFinance();
-showToast('Yeni gün eklendi.');
-}
-
-function handleGenerateMonth() {
-const year = parseInt(document.getElementById('inp-gen-year').value, 10);
-const month = parseInt(document.getElementById('inp-gen-month').value, 10);
-const skipSunday = document.getElementById('inp-gen-skip-sunday').checked;
-
-const daysInMonth = new Date(year, month, 0).getDate();
-let createdCount = 0;
-
-for (let day = 1; day <= daysInMonth; day++) {
-if (skipSunday && new Date(year, month - 1, day).getDay() === 0) {
-continue;
-}
-const mm = String(month).padStart(2, '0');
-const dd = String(day).padStart(2, '0');
-const iso = ${year}-${mm}-${dd}`;
-
-if (!financeState.rows.some(r => r.iso === iso)) {
-const expenses = {};
-financeState.columns.forEach(col => {
-expenses[col.key] = Number(col.defaultVal) || 0;
-});
-financeState.rows.push({
-id: 'day_' + iso + '_' + Math.random().toString(36).slice(2, 6),
-iso,
-dateStr: ``${dd}.
-{year}`,
-expenses,
-ciro: 0
-});
-createdCount++;
-}
-}
-
-saveFinanceState();
-closeModal('modal-gen-month');
-syncPeriodSelect();
-document.getElementById('period-select').value = ${year}-${String(month).padStart(2, '0')};
-renderFinance();
-showToast(createdCount > 0 ? ${createdCount} gün oluşturuldu.` : 'Bu ayın günleri zaten mevcut.');
-}
-
-function handleAddColumn() {
-const label = document.getElementById('inp-col-name').value.trim().toUpperCase();
-const defaultVal = parseFloat(document.getElementById('inp-col-default').value) || 0;
-const applyExisting = document.getElementById('inp-col-apply-existing').checked;
-
-if (!label) {
-showToast('Lütfen bir başlık adı girin.');
-return;
-}
-
-const key = 'col_' + Date.now();
-financeState.columns.push({ key, label, defaultVal });
-financeState.rows.forEach(row => {
-row.expenses[key] = applyExisting ? defaultVal : 0;
-});
-
-document.getElementById('inp-col-name').value = '';
-document.getElementById('inp-col-default').value = '0';
-
-saveFinanceState();
-closeModal('modal-add-col');
-renderFinance();
-showToast("${label}" başlığı eklendi.`);
-}
-
-function openEditColModal(colKey) {
-const col = financeState.columns.find(c => c.key === colKey);
-if (!col) return;
-document.getElementById('edit-col-key').value = col.key;
-document.getElementById('edit-col-label').value = col.label;
-document.getElementById('edit-col-bulk-val').value = '';
-openModal('modal-edit-col');
-}
-
-function handleRenameColumn() {
-const key = document.getElementById('edit-col-key').value;
-const newLabel = document.getElementById('edit-col-label').value.trim().toUpperCase();
-if (!newLabel) return;
-
-const col = financeState.columns.find(c => c.key === key);
-if (col) {
-col.label = newLabel;
-saveFinanceState();
-closeModal('modal-edit-col');
-renderFinance();
-showToast('Başlık güncellendi.');
-}
-}
-
-function handleBulkUpdateColumn() {
-const key = document.getElementById('edit-col-key').value;
-const rawInput = document.getElementById('edit-col-bulk-val').value;
-if (rawInput === '') return;
-
-const newVal = parseFloat(rawInput) || 0;
-const targetRows = getFilteredFinanceRows();
-targetRows.forEach(row => {
-row.expenses[key] = newVal;
-});
-
-const col = financeState.columns.find(c => c.key === key);
-if (col) col.defaultVal = newVal;
-
-saveFinanceState();
-closeModal('modal-edit-col');
-renderFinance();
-showToast(${targetRows.length} gün güncellendi.`);
-}
-
-function handleDeleteColumn() {
-if (financeState.columns.length <= 1) {
-showToast('En az bir gider başlığı kalmalıdır.');
-return;
-}
-const key = document.getElementById('edit-col-key').value;
-financeState.columns = financeState.columns.filter(c => c.key !== key);
-financeState.rows.forEach(row => delete row.expenses[key]);
-
-saveFinanceState();
-closeModal('modal-edit-col');
-renderFinance();
-showToast('Gider başlığı silindi.');
-}
-
-function exportFinanceCSV() {
-const rows = getFilteredFinanceRows();
-if (rows.length === 0) return;
-
-const headers = ['TARİH', ...financeState.columns.map(c => c.label), 'TOPLAM GİDER', 'CİRO', 'NET KAR'];
-const lines = [headers.join(';')];
-
-rows.forEach(row => {
-const exp = calculateRowExpense(row);
-const ciro = Number(row.ciro) || 0;
-const net = ciro > 0 ? (ciro - exp) : 0;
-const cells = [
-row.dateStr,
-...financeState.columns.map(c => String(row.expenses[c.key] || 0).replace('.', ',')),
-String(exp).replace('.', ','),
-String(ciro).replace('.', ','),
-ciro > 0 ? String(net).replace('.', ',') : ''
-];
-lines.push(cells.join(';'));
-});
-
-const csvContent = '\uFEFF' + lines.join('\n');
-const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-const url = URL.createObjectURL(blob);
-const link = document.createElement('a');
-link.href = url;
-link.download = Sirin_Kose_Gelir_Gider_${new Date().toISOString().slice(0, 10)}.csv`;
-link.click();
-URL.revokeObjectURL(url);
-showToast('Gelir-Gider Excel / CSV dosyası indirildi.');
-}
-
-/* =========================================================================
-3. MODULE 2: KASAP TAKİBİ
-========================================================================= */
-function buildInitialButcherState() {
-return {
-initialDebt: 0,
-products: [
-{ key: 'et', label: 'ET', defaultPrice: 650 },
-{ key: 'kiyma', label: 'KIYMA', defaultPrice: 600 },
-{ key: 'ciger', label: 'CİĞER', defaultPrice: 550 }
- ],
-entries: [
-{
-id: 'butcher_entry_1',
-iso: '2026-12-11',
-dateStr: '11.12.2026',
-items: {
-et: { kg: 0, price: 650 },
-kiyma: { kg: 0, price: 600 },
-ciger: { kg: 0, price: 550 }
-},
-payment: 0
-}
- ]
-};
-}
-
-function loadButcherState() {
-try {
-const raw = localStorage.getItem(BUTCHER_STORAGE_KEY);
-if (!raw) {
-const initial = buildInitialButcherState();
-localStorage.setItem(BUTCHER_STORAGE_KEY, JSON.stringify(initial));
-return initial;
-}
-const parsed = JSON.parse(raw);
-if (!parsed || !Array.isArray(parsed.products) || !Array.isArray(parsed.entries)) {
-const initial = buildInitialButcherState();
-localStorage.setItem(BUTCHER_STORAGE_KEY, JSON.stringify(initial));
-return initial;
-}
-return parsed;
-} catch (e) {
-console.error('Kasap verisi okunamadı:', e);
-return buildInitialButcherState();
-}
-}
-
-let butcherState = loadButcherState();
-
-function saveButcherState() {
-try {
-localStorage.setItem(BUTCHER_STORAGE_KEY, JSON.stringify(butcherState));
-} catch (e) {
-console.error('Kasap verisi kaydedilemedi:', e);
-}
-}
-
-function syncButcherPeriodSelect() {
-const select = document.getElementById('butcher-period-select');
-const current = select.value || 'ALL';
-const periods = new Set();
-
-butcherState.entries.forEach(entry => {
-if (entry.iso && entry.iso.length >= 7) {
-periods.add(entry.iso.slice(0, 7));
-}
-});
-
-const sortedPeriods = Array.from(periods).sort();
-let optionsHtml = <option value="ALL"&gt;Tüm Zamanlar&lt;/option>;
-sortedPeriods.forEach(ym => {
-const [year, month] = ym.split('-');
-optionsHtml += <option value="${ym}">${MONTH_NAMES[month] || month} ${year}</option>`;
-});
-
-select.innerHTML = optionsHtml;
-select.value = (current === 'ALL' || periods.has(current)) ? current : 'ALL';
-}
-
-function syncButcherInlineInitialInput() {
-const input = document.getElementById('butcher-inline-initial');
-if (!input) return;
-const val = Number(butcherState.initialDebt) || 0;
-if (document.activeElement !== input) {
-input.value = formatNumber(val);
-}
-input.setAttribute('data-raw', String(val));
-}
-
-function handleButcherInlineInitialBlur(input) {
-const newVal = parseTurkishNumber(input.value);
-butcherState.initialDebt = newVal;
-saveButcherState();
-renderButcher();
-showToast('Başlangıç borcu kaydedildi.');
-}
-
-function renderButcher() {
-syncButcherPeriodSelect();
-syncButcherInlineInitialInput();
-
-const thead = document.getElementById('butcher-table-head');
-const tbody = document.getElementById('butcher-table-body');
-const selectedPeriod = document.getElementById('butcher-period-select').value;
-const isAllPeriods = selectedPeriod === 'ALL';
-const selectedPeriodLabel = isAllPeriods
-? 'Tüm Zamanlar'
-: document.getElementById('butcher-period-select').selectedOptions[0]?.textContent || selectedPeriod;
-
-let headHtml = <tr>;
-headHtml += <th class="whitespace-nowrap"&gt;TARİH&lt;/th>;
-
-butcherState.products.forEach(prod => {
-headHtml += &lt;th onclick="openEditButcherProduct('${prod.key}')" title="Ürün adı ve birim fiyatını düzenlemek için tıklayın" class="cursor-pointer hover:bg-slate-200 transition whitespace-nowrap">
-<div>${prod.label}&lt;/div&gt; &lt;div class="text-[10px] font-medium text-slate-500 normal-case mt-0.5"&gt;Kg &nbsp;|&nbsp; Birim Fiyat (₺)&lt;/div&gt; &lt;/th&gt;;
-});
-
-headHtml += <th class="summary-sep whitespace-nowrap"&gt;GÜNLÜK ALIM TOPLAMI (₺)&lt;/th>;
-headHtml += <th class="whitespace-nowrap"&gt;YAPILAN ÖDEME (₺)&lt;/th>;
-headHtml += </tr>;
-thead.innerHTML = headHtml;
-
-const allSortedEntries = [...butcherState.entries].sort((a, b) => a.iso.localeCompare(b.iso));
-const filteredEntries = allSortedEntries.filter(
-entry => isAllPeriods || (entry.iso && entry.iso.startsWith(selectedPeriod))
-);
-
-let viewPurchased = 0;
-let viewPaid = 0;
-let bodyHtml = '';
-
-if (filteredEntries.length === 0) {
-const colSpan = butcherState.products.length + 3;
-bodyHtml = &lt;tr&gt; &lt;td colspan="${colSpan}" class="py-8 text-sm text-slate-400">
-Seçili dönem için kasap işlem kaydı bulunmuyor. Üstteki <strong>"+ Yeni Tarih / İşlem Ekle"</strong> butonundan kayıt ekleyebilirsiniz.
-</td>
-</tr>
-`;
-} else {
-filteredEntries.forEach((entry, index) => {
-let rowPurchaseTotal = 0;
-
-butcherState.products.forEach(prod => {
-const cell = entry.items[prod.key] || { kg: 0, price: prod.defaultPrice || 0 };
-const lineTotal = (Number(cell.kg) || 0) * (Number(cell.price) || 0);
-rowPurchaseTotal += lineTotal;
-});
-
-const payment = Number(entry.payment) || 0;
-viewPurchased += rowPurchaseTotal;
-viewPaid += payment;
-
-const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
-
-bodyHtml += <tr class="${rowBg} hover:bg-blue-50/30">`;
-
-bodyHtml += &lt;td onclick="askDeleteRow('butcher', '${entry.id}', '
-optionsHtml += <option value="${ym}">
-{entry.dateStr}
-</td>
-`;
-
-butcherState.products.forEach(prod => {
-const cell = entry.items[prod.key] || { kg: 0, price: prod.defaultPrice || 0 };
-const kgVal = Number(cell.kg) || 0;
-const priceVal = Number(cell.price) || 0;
-const subTotal = kgVal * priceVal;
-
-bodyHtml += &lt;td class="!py-2 !px-2"&gt; &lt;div class="flex items-center justify-center gap-1.5"&gt; &lt;input type="text" inputmode="decimal" placeholder="Kg" title="Alınan Kilogram (Kg)" value="${formatNumber(kgVal)}"
-data-raw="${kgVal}" onfocus="handleCellFocus(this)" onblur="handleButcherItemBlur(this, '${entry.id}', '${prod.key}', 'kg')" onkeydown="handleCellKeydown(event, this)" class="butcher-sub-input" &gt; &lt;span class="text-slate-400 text-xs font-bold"&gt;×&lt;/span&gt; &lt;input type="text" inputmode="decimal" placeholder="Fiyat" title="Kg Birim Fiyatı (₺)" value="${formatNumber(priceVal)}"
-data-raw="${priceVal}" onfocus="handleCellFocus(this)" onblur="handleButcherItemBlur(this, '${entry.id}', '${prod.key}', 'price')" onkeydown="handleCellKeydown(event, this)" class="butcher-sub-input" &gt; &lt;/div&gt; &lt;div class="text-[11px] font-semibold mt-1 ${subTotal > 0 ? 'text-slate-700' : 'text-slate-400'}">
-= ${formatNumber(subTotal)} ₺ &lt;/div&gt; &lt;/td&gt;;
-});
-
-bodyHtml += &lt;td class="font-bold summary-sep ${rowPurchaseTotal > 0 ? 'text-slate-900' : 'text-slate-400'} whitespace-nowrap">
-${formatNumber(rowPurchaseTotal)} ₺ &lt;/td&gt;;
-
-bodyHtml += &lt;td class="!p-1 bg-emerald-50/30"&gt; &lt;input type="text" inputmode="decimal" value="${formatNumber(payment)}"
-data-raw="${payment}" onfocus="handleCellFocus(this)" onblur="handleButcherPaymentBlur(this, '${entry.id}')"
-onkeydown="handleCellKeydown(event, this)"
-class="cell-input ${payment &gt; 0 ? 'font-bold text-emerald-700' : 'text-slate-400'}" &gt; &lt;/td&gt;;
-
-bodyHtml += </tr>;
-});
-}
-
-tbody.innerHTML = bodyHtml;
-
-const initialDebt = Number(butcherState.initialDebt) || 0;
-
-const balanceValue = isAllPeriods
-? (initialDebt + viewPurchased - viewPaid)
-: (viewPurchased - viewPaid);
-
-document.getElementById('butcher-card-purchased-title').textContent =
-isAllPeriods ? 'Toplam Alım Tutarı' : ${selectedPeriodLabel} Alım Tutarı; document.getElementById('butcher-card-purchased').textContent = ``${formatNumber(viewPurchased)} ₺;
-document.getElementById('butcher-card-paid').textContent = ${formatNumber(viewPaid)} ₺`;
-
-if (isAllPeriods) {
-document.getElementById('butcher-card-purchased-sub').textContent = 'Tüm zamanlar toplam ürün alımı';
-document.getElementById('butcher-card-paid-sub').textContent = 'Tüm zamanlar kasaba yapılan ödeme';
-document.getElementById('butcher-card-balance-title').textContent = 'Kalan Borç';
-document.getElementById('butcher-card-balance-sub').textContent =
-Başlangıç Borcu (${formatNumber(initialDebt)} ₺) + Toplam Alım (
-
-{formatNumber(viewPaid)} ₺); } else { document.getElementById('butcher-card-purchased-sub').textContent =
-
-{selectedPeriodLabel} ödenen toplam para; document.getElementById('butcher-card-balance-title').textContent =
-
-{selectedPeriodLabel} Alım (
-
-{selectedPeriodLabel} Ödeme (${formatNumber(viewPaid)} ₺);
-}
-
-const balEl = document.getElementById('butcher-card-balance');
-balEl.textContent = ``${formatNumber(balanceValue)} ₺; balEl.className =text-xl sm:text-2xl font-extrabold mt-1 ${balanceValue &gt; 0 ? 'text-rose-700' : 'text-emerald-700'};
-}
-
-function handleButcherItemBlur(input, entryId, prodKey, field) {
-const newValue = parseTurkishNumber(input.value);
-const entry = butcherState.entries.find(e => e.id === entryId);
-if (!entry) return;
-
-if (!entry.items[prodKey]) {
-const prod = butcherState.products.find(p => p.key === prodKey);
-entry.items[prodKey] = { kg: 0, price: prod ? prod.defaultPrice : 0 };
-}
-
-entry.items[prodKey][field] = newValue;
-saveButcherState();
-renderButcher();
-}
-
-function handleButcherPaymentBlur(input, entryId) {
-const newValue = parseTurkishNumber(input.value);
-const entry = butcherState.entries.find(e => e.id === entryId);
-if (entry) {
-entry.payment = newValue;
-saveButcherState();
-renderButcher();
-}
-}
-
-function handleAddButcherRow() {
-const iso = document.getElementById('inp-butcher-date').value;
-const payment = parseFloat(document.getElementById('inp-butcher-payment').value) || 0;
-
-if (!iso) {
-showToast('Lütfen bir tarih seçin.');
-return;
-}
-
-const priorEntries = butcherState.entries
-.filter(e => e.iso <= iso)
-.sort((a, b) => a.iso.localeCompare(b.iso));
-
-const items = {};
-butcherState.products.forEach(prod => {
-let applicablePrice = Number(prod.defaultPrice) || 0;
-for (let i = priorEntries.length - 1; i >= 0; i--) {
-const pItem = priorEntries[i].items && priorEntries[i].items[prod.key];
-if (pItem && Number(pItem.price) > 0) {
-applicablePrice = Number(pItem.price);
-break;
-}
-}
-items[prod.key] = {
-kg: 0,
-price: applicablePrice
-};
-});
-
-butcherState.entries.push({
-id: 'butcher_' + Date.now(),
-iso,
-dateStr: isoToTurkishDate(iso),
-items,
-payment
-});
-
-document.getElementById('inp-butcher-payment').value = '0';
-saveButcherState();
-closeModal('modal-butcher-add-row');
-syncButcherPeriodSelect();
-document.getElementById('butcher-period-select').value = iso.slice(0, 7);
-renderButcher();
-showToast('Yeni kasap kaydı eklendi.');
-}
-
-function handleAddButcherProduct() {
-const label = document.getElementById('inp-butcher-prod-name').value.trim().toUpperCase();
-const defaultPrice = parseFloat(document.getElementById('inp-butcher-prod-price').value) || 0;
-
-if (!label) {
-showToast('Lütfen ürün adı girin.');
-return;
-}
-
-const key = 'prod_' + Date.now();
-butcherState.products.push({ key, label, defaultPrice });
-
-butcherState.entries.forEach(entry => {
-entry.items[key] = { kg: 0, price: defaultPrice };
-});
-
-document.getElementById('inp-butcher-prod-name').value = '';
-document.getElementById('inp-butcher-prod-price').value = '0';
-
-saveButcherState();
-closeModal('modal-butcher-add-prod');
-renderButcher();
-showToast("${label}" ürünü eklendi.`);
-}
-
-function openEditButcherProduct(prodKey) {
-const prod = butcherState.products.find(p => p.key === prodKey);
-if (!prod) return;
-
-document.getElementById('edit-butcher-prod-key').value = prod.key;
-document.getElementById('edit-butcher-prod-modal-title').textContent = prod.label;
-document.getElementById('edit-butcher-prod-label').value = prod.label;
-document.getElementById('edit-butcher-prod-price').value = Number(prod.defaultPrice) || 0;
-
-const checkbox = document.getElementById('edit-butcher-apply-from-date');
-checkbox.checked = false;
-document.getElementById('butcher-effective-date-wrap').classList.add('hidden');
-document.getElementById('edit-butcher-effective-date').value = new Date().toISOString().slice(0, 10);
-
-openModal('modal-butcher-edit-prod');
-}
-
-function toggleButcherEffectiveDateInput() {
-const checked = document.getElementById('edit-butcher-apply-from-date').checked;
-const wrap = document.getElementById('butcher-effective-date-wrap');
-if (checked) {
-wrap.classList.remove('hidden');
-} else {
-wrap.classList.add('hidden');
-}
-}
-
-function handleSaveButcherProductSettings() {
-const key = document.getElementById('edit-butcher-prod-key').value;
-const newLabel = document.getElementById('edit-butcher-prod-label').value.trim().toUpperCase();
-const newPrice = parseFloat(document.getElementById('edit-butcher-prod-price').value) || 0;
-const applyFromDate = document.getElementById('edit-butcher-apply-from-date').checked;
-const effectiveDate = document.getElementById('edit-butcher-effective-date').value;
-
-if (!newLabel) {
-showToast('Lütfen ürün başlığı girin.');
-return;
-}
-
-const prod = butcherState.products.find(p => p.key === key);
-if (!prod) return;
-
-prod.label = newLabel;
-
-if (applyFromDate && effectiveDate) {
-butcherState.entries.forEach(entry => {
-if (entry.iso >= effectiveDate) {
-if (!entry.items[key]) {
-entry.items[key] = { kg: 0, price: newPrice };
-} else {
-entry.items[key].price = newPrice;
-}
-}
-});
-prod.defaultPrice = newPrice;
-showToast(${newLabel} fiyatı ${isoToTurkishDate(effectiveDate)} tarihinden itibaren ${formatNumber(newPrice)} ₺ yapıldı.); } else { prod.defaultPrice = newPrice; butcherState.entries.forEach(entry =&gt; { if (!entry.items[key]) { entry.items[key] = { kg: 0, price: newPrice }; } else { entry.items[key].price = newPrice; } }); showToast(``${newLabel} ayarları güncellendi.);
-}
-
-saveButcherState();
-closeModal('modal-butcher-edit-prod');
-renderButcher();
-}
-
-function handleDeleteButcherProduct() {
-if (butcherState.products.length <= 1) {
-showToast('En az bir ürün başlığı kalmalıdır.');
-return;
-}
-const key = document.getElementById('edit-butcher-prod-key').value;
-butcherState.products = butcherState.products.filter(p => p.key !== key);
-butcherState.entries.forEach(entry => delete entry.items[key]);
-
-saveButcherState();
-closeModal('modal-butcher-edit-prod');
-renderButcher();
-showToast('Ürün başlığı silindi.');
-}
-
-function exportButcherCSV() {
-const selectedPeriod = document.getElementById('butcher-period-select').value;
-const sortedEntries = [...butcherState.entries]
-.filter(entry => selectedPeriod === 'ALL' || (entry.iso && entry.iso.startsWith(selectedPeriod)))
-.sort((a, b) => a.iso.localeCompare(b.iso));
-
-const headers = [
-'TARİH',
-...butcherState.products.flatMap(p => [${p.label} (KG), ``${p.label} BİRİM FİYAT (₺), ${p.label} TUTAR (₺)`]),
-'GÜNLÜK ALIM TOPLAMI (₺)',
-'YAPILAN ÖDEME (₺)'
-];
-const lines = [headers.join(';')];
-
-sortedEntries.forEach(entry => {
-let rowPurchase = 0;
-const prodCells = [];
-
-butcherState.products.forEach(p => {
-const cell = entry.items[p.key] || { kg: 0, price: 0 };
-const sub = (Number(cell.kg) || 0) * (Number(cell.price) || 0);
-rowPurchase += sub;
-prodCells.push(
-String(cell.kg || 0).replace('.', ','),
-String(cell.price || 0).replace('.', ','),
-String(sub).replace('.', ',')
-);
-});
-
-const payment = Number(entry.payment) || 0;
-lines.push([
-entry.dateStr,
-...prodCells,
-String(rowPurchase).replace('.', ','),
-String(payment).replace('.', ',')
- ].join(';'));
-});
-
-const csvContent = '\uFEFF' + lines.join('\n');
-const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-const url = URL.createObjectURL(blob);
-const link = document.createElement('a');
-link.href = url;
-link.download = Sirin_Kose_Kasap_${new Date().toISOString().slice(0, 10)}.csv`;
-link.click();
-URL.revokeObjectURL(url);
-showToast('Kasap Excel / CSV dosyası indirildi.');
-}
-
-/* =========================================================================
-4. SHARED DELETE CONFIRMATION & MODAL HANDLERS
-========================================================================= */
-function askDeleteRow(targetModule, id, dateLabel) {
-document.getElementById('confirm-delete-target').value = targetModule;
-document.getElementById('confirm-delete-id').value = id;
-document.getElementById('confirm-delete-text').textContent = ${dateLabel} tarihli günü silmek istediğinize emin misiniz?;
-openModal('modal-confirm-delete');
-}
-
-function executeConfirmDelete() {
-const target = document.getElementById('confirm-delete-target').value;
-const id = document.getElementById('confirm-delete-id').value;
-
-if (target === 'finance') {
-financeState.rows = financeState.rows.filter(r => r.id !== id);
-saveFinanceState();
-renderFinance();
-showToast('Gün silindi.');
-} else if (target === 'butcher') {
-butcherState.entries = butcherState.entries.filter(e => e.id !== id);
-saveButcherState();
-renderButcher();
-showToast('Kasap kaydı silindi.');
-}
-closeModal('modal-confirm-delete');
-}
-
-function openModal(modalId) {
-const modal = document.getElementById(modalId);
-if (!modal) return;
-
-if (modalId === 'modal-add-day') {
-const sorted = [...financeState.rows].sort((a, b) => a.iso.localeCompare(b.iso));
-if (sorted.length > 0) {
-const nextDate = new Date(sorted[sorted.length - 1].iso + 'T12:00:00');
-nextDate.setDate(nextDate.getDate() + 1);
-document.getElementById('inp-day-date').value = nextDate.toISOString().slice(0, 10);
-} else {
-document.getElementById('inp-day-date').value = '2026-12-12';
-}
-} else if (modalId === 'modal-butcher-add-row') {
-document.getElementById('inp-butcher-date').value = new Date().toISOString().slice(0, 10);
-}
-
-modal.classList.remove('hidden');
-modal.classList.add('flex');
-}
-
-function closeModal(modalId) {
-const modal = document.getElementById(modalId);
-if (!modal) return;
-modal.classList.add('hidden');
-modal.classList.remove('flex');
-}
-
-document.addEventListener('keydown', e => {
-if (e.key === 'Escape') {
-[
-'modal-add-day', 'modal-gen-month', 'modal-add-col', 'modal-edit-col',
-'modal-confirm-delete', 'modal-butcher-add-row',
-'modal-butcher-add-prod', 'modal-butcher-edit-prod'
- ].forEach(closeModal);
-}
-});
-
-// Initial render on load
-updateDetailsToolbarUI();
-renderFinance();
-</script>
+    <!-- Toast notification container -->
+    <div id="toast-box" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
+
+    <!-- TOP BLACK & GOLD SIGNBOARD HEADER -->
+    <header class="bg-white/75 backdrop-blur-md border-b border-slate-200/90 px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto bg-[#111827] border-2 border-[#facc15] rounded-2xl px-4 sm:px-6 py-3 sm:py-4 shadow-md flex flex-row items-center justify-center gap-3 text-left sm:text-center">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#facc15] text-[#111827] flex items-center justify-center shrink-0 shadow-xs">
+                <!-- Flame emblem SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                </svg>
+            </div>
+            <div class="min-w-0">
+                <h1 class="text-sm sm:text-2xl font-extrabold tracking-wide text-[#facc15] uppercase leading-tight truncate sm:whitespace-normal">
+                    ŞİRİN KÖŞE DÖNER IZGARA SALONU
+                </h1>
+                <p class="text-[11px] sm:text-sm font-semibold text-yellow-200 tracking-wider mt-0.5">
+                    Mehmet Usta'nın Yeri
+                </p>
+            </div>
+        </div>
+
+        <!-- MODULE SWITCHER TABS -->
+        <nav aria-label="Modül Seçimi" class="max-w-md mx-auto mt-3 grid grid-cols-2 gap-1.5 bg-slate-200/85 p-1 rounded-xl border border-slate-300/80">
+            <button type="button" id="tab-btn-finance" onclick="switchModule('finance')" class="py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs">
+                Gelir & Gider Takibi
+            </button>
+            <button type="button" id="tab-btn-butcher" onclick="switchModule('butcher')" class="py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900">
+                Kasap Takibi
+            </button>
+        </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: GELİR & GİDER TAKİBİ                                        -->
+    <!-- ===================================================================== -->
+    <main id="view-finance" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 flex flex-col gap-4 sm:gap-5">
+
+        <!-- Summary Cards (Only days with CİRO > 0 count toward totals) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
+                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Gün Sayısı</p>
+                <p id="fin-card-days" class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">0 Gün</p>
+                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Cirosu girilmiş aktif günler</p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
+                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Gider</p>
+                <p id="fin-card-expense" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">0 ₺</p>
+                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Aktif günlerin toplam gideri</p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
+                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Ciro</p>
+                <p id="fin-card-ciro" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
+                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Seçili dönem toplam cirosu</p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
+                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Net Kâr</p>
+                <div class="flex flex-wrap items-baseline justify-center gap-1.5 mt-1">
+                    <p id="fin-card-net" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0 ₺</p>
+                    <span id="fin-card-margin" class="text-xs font-bold text-slate-400">(%0)</span>
+                </div>
+                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Ciro - Toplam Gider</p>
+            </div>
+        </section>
+
+        <!-- Period & Day Controls -->
+        <section class="bg-white rounded-xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2">
+                    <label for="period-select" class="text-xs font-bold uppercase text-slate-500">Dönem:</label>
+                    <select id="period-select" onchange="renderFinance()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
+                        <option value="ALL">Tüm Zamanlar</option>
+                    </select>
+                </div>
+
+                <button type="button" onclick="openModal('modal-add-day')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                    + Yeni Gün Ekle
+                </button>
+                <button type="button" onclick="openModal('modal-gen-month')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                    Ayın Günlerini Oluştur
+                </button>
+            </div>
+
+            <button type="button" onclick="exportFinanceCSV()" class="w-full sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                Excel / CSV İndir
+            </button>
+        </section>
+
+        <!-- Income & Expense Table (4 columns by default, expandable expense detail view) -->
+        <section class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col">
+            <div class="bg-slate-50 border-b border-slate-200 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-toggle-details" onclick="toggleExpenseDetails()" class="inline-flex items-center gap-2 bg-white hover:bg-blue-50 text-slate-800 hover:text-blue-700 border border-slate-300 hover:border-blue-300 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer shadow-2xs">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                        <span id="btn-toggle-details-text">Gider Detayları</span>
+                    </button>
+
+                    <button type="button" id="btn-add-expense-col" onclick="openModal('modal-add-col')" class="hidden items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer shadow-2xs">
+                        <span>+ Yeni Gider Başlığı Ekle</span>
+                    </button>
+                </div>
+
+                <span id="table-mode-badge" class="text-xs font-semibold text-slate-500 bg-slate-200/70 px-3 py-1 rounded-md">
+                    Sade Görünüm
+                </span>
+            </div>
+
+            <div class="overflow-x-auto table-scroll-wrap">
+                <table id="main-finance-table" class="app-table">
+                    <thead id="fin-table-head"></thead>
+                    <tbody id="fin-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: KASAP TAKİBİ                                                -->
+    <!-- ===================================================================== -->
+    <main id="view-butcher" class="hidden flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 flex-col gap-4 sm:gap-5">
+
+        <!-- Butcher Summary Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
+                <p id="butcher-card-purchased-title" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Alım Tutarı</p>
+                <p id="butcher-card-purchased" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
+                <p id="butcher-card-purchased-sub" class="text-[11px] sm:text-xs text-slate-400 mt-1">Tüm zamanlar toplam ürün alımı</p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
+                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Ödenen Toplam Para</p>
+                <p id="butcher-card-paid" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">0 ₺</p>
+                <p id="butcher-card-paid-sub" class="text-[11px] sm:text-xs text-slate-400 mt-1">Tüm zamanlar kasaba yapılan ödeme</p>
+            </div>
+
+            <div class="bg-amber-50/70 rounded-xl border-2 border-amber-300 p-3.5 sm:p-4 shadow-2xs text-center">
+                <p id="butcher-card-balance-title" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-800">Kalan Borç</p>
+                <p id="butcher-card-balance" class="text-xl sm:text-2xl font-extrabold text-rose-700 mt-1">0 ₺</p>
+                <p id="butcher-card-balance-sub" class="text-[11px] sm:text-xs text-amber-700/80 mt-1">Başlangıç Borcu + Toplam Alım - Toplam Ödeme</p>
+            </div>
+        </section>
+
+        <!-- Butcher Controls: Period Selector, Compact Başlangıç Borcu Box, Add Row, Add Product -->
+        <section class="bg-white rounded-xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2">
+                    <label for="butcher-period-select" class="text-xs font-bold uppercase text-slate-500">Dönem:</label>
+                    <select id="butcher-period-select" onchange="renderButcher()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
+                        <option value="ALL">Tüm Zamanlar</option>
+                    </select>
+                </div>
+
+                <!-- Compact inline Başlangıç Borcu input -->
+                <div class="flex items-center gap-1.5 bg-amber-50/80 border border-amber-300 rounded-lg px-2.5 py-1.5" title="Kasaba olan başlangıç borcu (tek seferlik giriş veya düzenleme)">
+                    <label for="butcher-inline-initial" class="text-xs font-bold text-amber-900 whitespace-nowrap cursor-pointer">Başlangıç Borcu</label>
+                    <input
+                        type="text"
+                        inputmode="decimal"
+                        id="butcher-inline-initial"
+                        value="0"
+                        data-raw="0"
+                        onfocus="handleCellFocus(this)"
+                        onblur="handleButcherInlineInitialBlur(this)"
+                        onkeydown="handleCellKeydown(event, this)"
+                        class="w-24 h-8 sm:h-7 bg-white border border-amber-300 rounded-md px-2 text-sm sm:text-xs font-extrabold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-amber-400"
+                    >
+                    <span class="text-xs font-bold text-amber-900">₺</span>
+                </div>
+
+                <button type="button" onclick="openModal('modal-butcher-add-row')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                    + Yeni Tarih / İşlem Ekle
+                </button>
+                <button type="button" onclick="openModal('modal-butcher-add-prod')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                    + Yeni Ürün Ekle
+                </button>
+            </div>
+
+            <button type="button" onclick="exportButcherCSV()" class="w-full sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                Kasap Excel / CSV İndir
+            </button>
+        </section>
+
+        <!-- Butcher Table (No per-row remaining debt column) -->
+        <section class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
+            <div class="overflow-x-auto table-scroll-wrap">
+                <table class="app-table">
+                    <thead id="butcher-table-head"></thead>
+                    <tbody id="butcher-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS                                                                -->
+    <!-- ===================================================================== -->
+
+    <!-- Modal: Add Single Day (Finance) -->
+    <div id="modal-add-day" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Gün Ekle</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tarih</label>
+                    <input type="date" id="inp-day-date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ciro (Girilmediyse 0 bırakın)</label>
+                    <input type="number" id="inp-day-ciro" value="0" min="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" onclick="closeModal('modal-add-day')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
+                <button type="button" onclick="handleAddSingleDay()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Generate Days for a Month (Finance) -->
+    <div id="modal-gen-month" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-3">Ayın Günlerini Oluştur</h2>
+            <div class="grid grid-cols-2 gap-3 mb-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Yıl</label>
+                    <select id="inp-gen-year" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm">
+                        <option value="2026">2026</option>
+                        <option value="2027" selected>2027</option>
+                        <option value="2028">2028</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ay</label>
+                    <select id="inp-gen-month" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm">
+                        <option value="1">Ocak</option>
+                        <option value="2">Şubat</option>
+                        <option value="3">Mart</option>
+                        <option value="4">Nisan</option>
+                        <option value="5">Mayıs</option>
+                        <option value="6">Haziran</option>
+                        <option value="7">Temmuz</option>
+                        <option value="8">Ağustos</option>
+                        <option value="9">Eylül</option>
+                        <option value="10">Ekim</option>
+                        <option value="11">Kasım</option>
+                        <option value="12">Aralık</option>
+                    </select>
+                </div>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="inp-gen-skip-sunday" class="rounded border-slate-300 text-blue-600">
+                <span>Pazar günlerini oluşturma</span>
+            </label>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" onclick="closeModal('modal-gen-month')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
+                <button type="button" onclick="handleGenerateMonth()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Oluştur</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Expense Column (Finance) -->
+    <div id="modal-add-col" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Gider Başlığı Ekle</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Gider Başlığı (Örn: VERGİ)</label>
+                    <input type="text" id="inp-col-name" placeholder="VERGİ" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Varsayılan Günlük Tutar</label>
+                    <input type="number" id="inp-col-default" value="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="inp-col-apply-existing" class="rounded border-slate-300 text-blue-600">
+                    <span>Mevcut tüm günlere bu tutarı uygula</span>
+                </label>
+            </div>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" onclick="closeModal('modal-add-col')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
+                <button type="button" onclick="handleAddColumn()" class="px-4 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg cursor-pointer">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Expense Column & Bulk Update (Finance) -->
+    <div id="modal-edit-col" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-3">Gider Sütununu Düzenle</h2>
+            <input type="hidden" id="edit-col-key">
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Başlık Adı</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="edit-col-label" class="flex-1 border border-slate-300 rounded-lg px-3 py-1.5 text-sm uppercase">
+                        <button type="button" onclick="handleRenameColumn()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">Kaydet</button>
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-200">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Seçili Dönemdeki Tüm Günlere Toplu Tutar Ata</label>
+                    <div class="flex gap-2">
+                        <input type="number" id="edit-col-bulk-val" placeholder="Örn: 350" step="any" class="flex-1 border border-slate-300 rounded-lg px-3 py-1.5 text-sm">
+                        <button type="button" onclick="handleBulkUpdateColumn()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">Uygula</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between">
+                <button type="button" onclick="handleDeleteColumn()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg cursor-pointer">Sütunu Sil</button>
+                <button type="button" onclick="closeModal('modal-edit-col')" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-1.5 rounded-lg cursor-pointer">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Delete Confirmation (Shared) -->
+    <div id="modal-confirm-delete" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-2">Kaydı Sil</h2>
+            <p id="confirm-delete-text" class="text-sm text-slate-600 mb-5"></p>
+            <input type="hidden" id="confirm-delete-target">
+            <input type="hidden" id="confirm-delete-id">
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal('modal-confirm-delete')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
+                <button type="button" onclick="executeConfirmDelete()" class="px-4 py-1.5 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-lg cursor-pointer">Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Butcher Date / Transaction -->
+    <div id="modal-butcher-add-row" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Tarih / İşlem Ekle</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">İşlem Tarihi</label>
+                    <input type="date" id="inp-butcher-date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">O Gün Yapılan Ödeme (₺)</label>
+                    <input type="number" id="inp-butcher-payment" value="0" min="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" onclick="closeModal('modal-butcher-add-row')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
+                <button type="button" onclick="handleAddButcherRow()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Butcher Product -->
+    <div id="modal-butcher-add-prod" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Ürün Ekle</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ürün Adı (Örn: KUZU, TAVUK)</label>
+                    <input type="text" id="inp-butcher-prod-name" placeholder="KUZU" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Birim Fiyatı (₺)</label>
+                    <input type="number" id="inp-butcher-prod-price" value="0" min="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" onclick="closeModal('modal-butcher-add-prod')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
+                <button type="button" onclick="handleAddButcherProduct()" class="px-4 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg cursor-pointer">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Butcher Product Header, Unit Price & "Bu tarihten itibaren uygula" -->
+    <div id="modal-butcher-edit-prod" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+            <h2 id="edit-butcher-prod-modal-title" class="text-base font-bold text-slate-900 uppercase mb-3">Ürün Ayarları</h2>
+            <input type="hidden" id="edit-butcher-prod-key">
+
+            <div class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ürün Başlığı</label>
+                    <input type="text" id="edit-butcher-prod-label" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Birim Fiyatı (₺)</label>
+                    <input type="number" id="edit-butcher-prod-price" min="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+                        <input type="checkbox" id="edit-butcher-apply-from-date" onchange="toggleButcherEffectiveDateInput()" class="rounded border-slate-300 text-blue-600">
+                        <span>Bu tarihten itibaren uygula</span>
+                    </label>
+                    <div id="butcher-effective-date-wrap" class="hidden">
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Başlangıç Tarihi (Bu tarih ve sonrası güncellenir, öncekiler korunur)</label>
+                        <input type="date" id="edit-butcher-effective-date" class="w-full border border-slate-300 bg-white rounded-lg px-2.5 py-1.5 text-xs font-semibold">
+                    </div>
+                </div>
+
+                <button type="button" onclick="handleSaveButcherProductSettings()" class="w-full py-2 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition cursor-pointer">
+                    Kaydet ve Uygula
+                </button>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+                <button type="button" onclick="handleDeleteButcherProduct()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg cursor-pointer">Ürünü Sil</button>
+                <button type="button" onclick="closeModal('modal-butcher-edit-prod')" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-1.5 rounded-lg cursor-pointer">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           0. PWA MANIFEST & YELLOW-BLACK FLAME ICON SETUP (ANDROID & IOS)
+           ========================================================================= */
+        (function setupPWAIdentity() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <rect width="512" height="512" rx="112" fill="#111827"/>
+                    <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#facc15" stroke-width="14"/>
+                    <g transform="translate(88, 88) scale(14)" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                    </g>
+                </svg>`;
+                const iconUrl = 'data:image/svg+xml,' + encodeURIComponent(svgIcon);
+
+                const appleTouchLink = document.createElement('link');
+                appleTouchLink.rel = 'apple-touch-icon';
+                appleTouchLink.href = iconUrl;
+                document.head.appendChild(appleTouchLink);
+
+                const manifestData = {
+                    name: 'Şirin Köşe Döner Izgara Salonu',
+                    short_name: 'Şirin Köşe Döner Izgara Salonu',
+                    start_url: '.',
+                    scope: '.',
+                    display: 'standalone',
+                    background_color: '#f8fafc',
+                    theme_color: '#111827',
+                    orientation: 'portrait-primary',
+                    icons: [
+                        {
+                            src: iconUrl,
+                            sizes: '512x512',
+                            type: 'image/svg+xml',
+                            purpose: 'any maskable'
+                        }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                manifestLink.href = manifestUrl;
+                document.head.appendChild(manifestLink);
+            } catch (err) {
+                console.error('PWA manifest kurulumu atlandı:', err);
+            }
+        })();
+
+        /* =========================================================================
+           1. SHARED HELPERS & PERSISTENCE KEYS
+           ========================================================================= */
+        const FINANCE_STORAGE_KEY = 'sirin_kose_mehmet_usta_finance_v1';
+        const BUTCHER_STORAGE_KEY = 'sirin_kose_mehmet_usta_butcher_v1';
+
+        const MONTH_NAMES = {
+            '01': 'Ocak', '02': 'Şubat', '03': 'Mart', '04': 'Nisan',
+            '05': 'Mayıs', '06': 'Haziran', '07': 'Temmuz', '08': 'Ağustos',
+            '09': 'Eylül', '10': 'Ekim', '11': 'Kasım', '12': 'Aralık'
+        };
+
+        function formatNumber(num) {
+            const val = Number(num) || 0;
+            return val.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+        }
+
+        function parseTurkishNumber(text) {
+            if (!text) return 0;
+            const normalized = String(text).trim().replace(/\./g, '').replace(',', '.');
+            const num = parseFloat(normalized);
+            return Number.isFinite(num) ? num : 0;
+        }
+
+        function isoToTurkishDate(iso) {
+            const parts = iso.split('-');
+            if (parts.length !== 3) return iso;
+            return `${parts[2]}.${parts[1]}.${parts[0]}`;
+        }
+
+        function showToast(message) {
+            try {
+                const container = document.getElementById('toast-box');
+                if (!container) return;
+                const toast = document.createElement('div');
+                toast.className = 'bg-slate-900 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-lg transition-opacity duration-300';
+                toast.textContent = message;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 300);
+                }, 2200);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function switchModule(moduleName) {
+            const finView = document.getElementById('view-finance');
+            const butView = document.getElementById('view-butcher');
+            const finBtn = document.getElementById('tab-btn-finance');
+            const butBtn = document.getElementById('tab-btn-butcher');
+
+            if (moduleName === 'butcher') {
+                finView.classList.add('hidden');
+                butView.classList.remove('hidden');
+                butView.classList.add('flex');
+
+                butBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs';
+                finBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+                renderButcher();
+            } else {
+                butView.classList.add('hidden');
+                butView.classList.remove('flex');
+                finView.classList.remove('hidden');
+
+                finBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs';
+                butBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+                renderFinance();
+            }
+        }
+
+        /* =========================================================================
+           2. MODULE 1: GELİR & GİDER TAKİBİ
+           ========================================================================= */
+        const DEFAULT_FINANCE_COLUMNS = [
+            { key: 'et', label: 'ET', defaultVal: 8000 },
+            { key: 'tavuk', label: 'TAVUK', defaultVal: 1500 },
+            { key: 'ekmek', label: 'EKMEK', defaultVal: 500 },
+            { key: 'lavas', label: 'LAVAŞ', defaultVal: 400 },
+            { key: 'komur', label: 'KÖMÜR', defaultVal: 300 },
+            { key: 'maas', label: 'MAAŞ', defaultVal: 7000 },
+            { key: 'market', label: 'MARKET', defaultVal: 1000 },
+            { key: 'ambalaj', label: 'AMBALAJ', defaultVal: 400 },
+            { key: 'ttlitemz', label: 'TTLI.TEMZ', defaultVal: 500 },
+            { key: 'kira', label: 'KİRA', defaultVal: 3900 },
+            { key: 'muhasebe', label: 'MUHASEBE', defaultVal: 2300 },
+            { key: 'esd', label: 'E - S - D', defaultVal: 700 }
+        ];
+
+        const INITIAL_FINANCE_DAYS = [
+            { dateStr: '16.11.2026', iso: '2026-11-16', ciro: 40000 },
+            { dateStr: '17.11.2026', iso: '2026-11-17', ciro: 40000 },
+            { dateStr: '18.11.2026', iso: '2026-11-18', ciro: 41000 },
+            { dateStr: '19.11.2026', iso: '2026-11-19', ciro: 32000 },
+            { dateStr: '20.11.2026', iso: '2026-11-20', ciro: 32000 },
+            { dateStr: '21.11.2026', iso: '2026-11-21', ciro: 35000 },
+            { dateStr: '23.11.2026', iso: '2026-11-23', ciro: 31000 },
+            { dateStr: '24.11.2026', iso: '2026-11-24', ciro: 64000 },
+            { dateStr: '25.11.2026', iso: '2026-11-25', ciro: 34000 },
+            { dateStr: '26.11.2026', iso: '2026-11-26', ciro: 31000 },
+            { dateStr: '27.11.2026', iso: '2026-11-27', ciro: 31000 },
+            { dateStr: '28.11.2026', iso: '2026-11-28', ciro: 62000 },
+            { dateStr: '30.11.2026', iso: '2026-11-30', ciro: 27000 },
+            { dateStr: '01.12.2026', iso: '2026-12-01', ciro: 26000 },
+            { dateStr: '02.12.2026', iso: '2026-12-02', ciro: 28900 },
+            { dateStr: '03.12.2026', iso: '2026-12-03', ciro: 30500 },
+            { dateStr: '04.12.2026', iso: '2026-12-04', ciro: 28000 },
+            { dateStr: '05.12.2026', iso: '2026-12-05', ciro: 43100 },
+            { dateStr: '07.12.2026', iso: '2026-12-07', ciro: 24250 },
+            { dateStr: '08.12.2026', iso: '2026-12-08', ciro: 31200 },
+            { dateStr: '09.12.2026', iso: '2026-12-09', ciro: 21700 },
+            { dateStr: '10.12.2026', iso: '2026-12-10', ciro: 39000 },
+            { dateStr: '11.12.2026', iso: '2026-12-11', ciro: 37400 }
+        ];
+
+        let showExpenseDetails = false;
+
+        function buildInitialFinanceState() {
+            const columns = DEFAULT_FINANCE_COLUMNS.map(col => ({ ...col }));
+            const rows = INITIAL_FINANCE_DAYS.map((day, index) => {
+                const expenses = {};
+                columns.forEach(col => {
+                    expenses[col.key] = col.defaultVal;
+                });
+                return {
+                    id: `day_${index}_${day.iso}`,
+                    iso: day.iso,
+                    dateStr: day.dateStr,
+                    expenses,
+                    ciro: day.ciro
+                };
+            });
+            return { columns, rows };
+        }
+
+        function loadFinanceState() {
+            try {
+                const raw = localStorage.getItem(FINANCE_STORAGE_KEY);
+                if (!raw) {
+                    const initial = buildInitialFinanceState();
+                    localStorage.setItem(FINANCE_STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                const parsed = JSON.parse(raw);
+                if (!parsed || !Array.isArray(parsed.columns) || !Array.isArray(parsed.rows)) {
+                    const initial = buildInitialFinanceState();
+                    localStorage.setItem(FINANCE_STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                return parsed;
+            } catch (e) {
+                console.error('Gelir-gider verisi okunamadı:', e);
+                return buildInitialFinanceState();
+            }
+        }
+
+        let financeState = loadFinanceState();
+
+        function saveFinanceState() {
+            try {
+                localStorage.setItem(FINANCE_STORAGE_KEY, JSON.stringify(financeState));
+            } catch (e) {
+                console.error('Gelir-gider verisi kaydedilemedi:', e);
+            }
+        }
+
+        function toggleExpenseDetails() {
+            showExpenseDetails = !showExpenseDetails;
+            updateDetailsToolbarUI();
+            renderFinance();
+        }
+
+        function openExpenseDetails() {
+            if (!showExpenseDetails) {
+                showExpenseDetails = true;
+                updateDetailsToolbarUI();
+                renderFinance();
+            }
+        }
+
+        function updateDetailsToolbarUI() {
+            const toggleBtn = document.getElementById('btn-toggle-details');
+            const toggleText = document.getElementById('btn-toggle-details-text');
+            const addColBtn = document.getElementById('btn-add-expense-col');
+            const modeBadge = document.getElementById('table-mode-badge');
+            const tableEl = document.getElementById('main-finance-table');
+
+            if (showExpenseDetails) {
+                toggleText.textContent = 'Gider Detaylarını Kapat';
+                toggleBtn.classList.remove('bg-white', 'text-slate-800', 'border-slate-300');
+                toggleBtn.classList.add('bg-slate-900', 'text-white', 'border-slate-900', 'hover:bg-slate-800', 'hover:text-white');
+                addColBtn.classList.remove('hidden');
+                addColBtn.classList.add('inline-flex');
+                modeBadge.textContent = 'Detaylı Gider Görünümü';
+                modeBadge.className = 'text-xs font-semibold text-blue-700 bg-blue-100 px-3 py-1 rounded-md';
+                tableEl.classList.add('detail-mode');
+            } else {
+                toggleText.textContent = 'Gider Detayları';
+                toggleBtn.classList.add('bg-white', 'text-slate-800', 'border-slate-300');
+                toggleBtn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900', 'hover:bg-slate-800', 'hover:text-white');
+                addColBtn.classList.add('hidden');
+                addColBtn.classList.remove('inline-flex');
+                modeBadge.textContent = 'Sade Görünüm';
+                modeBadge.className = 'text-xs font-semibold text-slate-500 bg-slate-200/70 px-3 py-1 rounded-md';
+                tableEl.classList.remove('detail-mode');
+            }
+        }
+
+        function syncPeriodSelect() {
+            const select = document.getElementById('period-select');
+            const current = select.value || 'ALL';
+            const periods = new Set();
+
+            financeState.rows.forEach(row => {
+                if (row.iso && row.iso.length >= 7) {
+                    periods.add(row.iso.slice(0, 7));
+                }
+            });
+
+            const sortedPeriods = Array.from(periods).sort();
+            let optionsHtml = `<option value="ALL">Tüm Zamanlar</option>`;
+            sortedPeriods.forEach(ym => {
+                const [year, month] = ym.split('-');
+                optionsHtml += `<option value="${ym}">${MONTH_NAMES[month] || month} ${year}</option>`;
+            });
+
+            select.innerHTML = optionsHtml;
+            select.value = (current === 'ALL' || periods.has(current)) ? current : 'ALL';
+        }
+
+        function getFilteredFinanceRows() {
+            const selectedPeriod = document.getElementById('period-select').value;
+            return financeState.rows
+                .filter(row => selectedPeriod === 'ALL' || row.iso.startsWith(selectedPeriod))
+                .sort((a, b) => a.iso.localeCompare(b.iso));
+        }
+
+        function calculateRowExpense(row) {
+            let total = 0;
+            financeState.columns.forEach(col => {
+                total += Number(row.expenses[col.key]) || 0;
+            });
+            return total;
+        }
+
+        function renderFinance() {
+            syncPeriodSelect();
+
+            const thead = document.getElementById('fin-table-head');
+            const tbody = document.getElementById('fin-table-body');
+            const rows = getFilteredFinanceRows();
+
+            let headHtml = `<tr>`;
+            headHtml += `<th class="whitespace-nowrap">TARİH</th>`;
+
+            if (showExpenseDetails) {
+                financeState.columns.forEach(col => {
+                    headHtml += `
+                        <th onclick="openEditColModal('${col.key}')" title="Başlığı düzenlemek veya toplu değer atamak için tıklayın" class="cursor-pointer hover:bg-slate-200 transition whitespace-nowrap">
+                            ${col.label}
+                        </th>
+                    `;
+                });
+                headHtml += `<th class="summary-sep whitespace-nowrap">TOPLAM GİDER</th>`;
+            } else {
+                headHtml += `
+                    <th onclick="openExpenseDetails()" title="Gider kalemlerini açmak ve düzenlemek için tıklayın" class="cursor-pointer hover:bg-blue-50 hover:text-blue-700 transition whitespace-nowrap">
+                        TOPLAM GİDER
+                    </th>
+                `;
+            }
+
+            headHtml += `<th class="whitespace-nowrap">CİRO</th>`;
+            headHtml += `<th class="whitespace-nowrap">NET KAR</th>`;
+            headHtml += `</tr>`;
+            thead.innerHTML = headHtml;
+
+            let bodyHtml = '';
+            let activeDayCount = 0;
+            let totalCiro = 0;
+            let totalExpense = 0;
+            let totalNet = 0;
+
+            rows.forEach((row, index) => {
+                const rowExpense = calculateRowExpense(row);
+                const ciro = Number(row.ciro) || 0;
+                const isActive = ciro > 0;
+                const netKar = isActive ? (ciro - rowExpense) : 0;
+
+                if (isActive) {
+                    activeDayCount++;
+                    totalCiro += ciro;
+                    totalExpense += rowExpense;
+                    totalNet += netKar;
+                }
+
+                const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+
+                let netCellHtml = '';
+                if (!isActive) {
+                    netCellHtml = `<td class="font-medium text-slate-400 whitespace-nowrap">—</td>`;
+                } else if (netKar > 0) {
+                    netCellHtml = `<td class="font-bold text-emerald-700 bg-emerald-50/60 whitespace-nowrap">${formatNumber(netKar)}</td>`;
+                } else if (netKar < 0) {
+                    netCellHtml = `<td class="font-bold text-rose-700 bg-rose-50/60 whitespace-nowrap">${formatNumber(netKar)}</td>`;
+                } else {
+                    netCellHtml = `<td class="font-semibold text-slate-600 whitespace-nowrap">0</td>`;
+                }
+
+                bodyHtml += `<tr class="${rowBg} hover:bg-blue-50/40">`;
+                bodyHtml += `
+                    <td onclick="askDeleteRow('finance', '${row.id}', '${row.dateStr}')" title="Bu günü silmek için tıklayın" class="font-semibold text-slate-900 whitespace-nowrap cursor-pointer hover:bg-rose-50 hover:text-rose-700 transition">
+                        ${row.dateStr}
+                    </td>
+                `;
+
+                if (showExpenseDetails) {
+                    financeState.columns.forEach(col => {
+                        const val = Number(row.expenses[col.key]) || 0;
+                        bodyHtml += `
+                            <td class="!p-1">
+                                <input
+                                    type="text"
+                                    inputmode="decimal"
+                                    value="${formatNumber(val)}"
+                                    data-raw="${val}"
+                                    onfocus="handleCellFocus(this)"
+                                    onblur="handleFinanceExpenseBlur(this, '${row.id}', '${col.key}')"
+                                    onkeydown="handleCellKeydown(event, this)"
+                                    class="cell-input text-slate-800"
+                                >
+                            </td>
+                        `;
+                    });
+
+                    bodyHtml += `
+                        <td class="font-semibold summary-sep ${isActive ? 'text-slate-900' : 'text-slate-400'} whitespace-nowrap">
+                            ${formatNumber(rowExpense)}
+                        </td>
+                    `;
+                } else {
+                    bodyHtml += `
+                        <td onclick="openExpenseDetails()" title="Gider kalemlerini açmak için tıklayın" class="font-semibold ${isActive ? 'text-slate-900' : 'text-slate-400'} whitespace-nowrap cursor-pointer hover:bg-blue-50 hover:text-blue-700 transition">
+                            ${formatNumber(rowExpense)}
+                        </td>
+                    `;
+                }
+
+                bodyHtml += `
+                    <td class="!p-1 bg-slate-50/80">
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            value="${formatNumber(ciro)}"
+                            data-raw="${ciro}"
+                            onfocus="handleCellFocus(this)"
+                            onblur="handleFinanceCiroBlur(this, '${row.id}')"
+                            onkeydown="handleCellKeydown(event, this)"
+                            class="cell-input ${isActive ? 'font-bold text-slate-950' : 'text-slate-400'}"
+                        >
+                    </td>
+                `;
+
+                bodyHtml += netCellHtml;
+                bodyHtml += `</tr>`;
+            });
+
+            tbody.innerHTML = bodyHtml;
+
+            document.getElementById('fin-card-days').textContent = `${activeDayCount} Gün`;
+            document.getElementById('fin-card-expense').textContent = `${formatNumber(totalExpense)} ₺`;
+            document.getElementById('fin-card-ciro').textContent = `${formatNumber(totalCiro)} ₺`;
+
+            const netCardEl = document.getElementById('fin-card-net');
+            netCardEl.textContent = `${formatNumber(totalNet)} ₺`;
+            netCardEl.className = `text-xl sm:text-2xl font-extrabold ${totalNet >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+            const margin = totalCiro > 0 ? ((totalNet / totalCiro) * 100).toFixed(1) : '0';
+            document.getElementById('fin-card-margin').textContent = `(%${margin})`;
+        }
+
+        function handleCellFocus(input) {
+            const raw = input.getAttribute('data-raw');
+            input.value = raw === '0' ? '' : raw;
+            input.select();
+        }
+
+        function handleCellKeydown(e, input) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                input.blur();
+            }
+        }
+
+        function handleFinanceExpenseBlur(input, rowId, colKey) {
+            const newValue = parseTurkishNumber(input.value);
+            const row = financeState.rows.find(r => r.id === rowId);
+            if (row) {
+                row.expenses[colKey] = newValue;
+                saveFinanceState();
+                renderFinance();
+            }
+        }
+
+        function handleFinanceCiroBlur(input, rowId) {
+            const newValue = parseTurkishNumber(input.value);
+            const row = financeState.rows.find(r => r.id === rowId);
+            if (row) {
+                row.ciro = newValue;
+                saveFinanceState();
+                renderFinance();
+            }
+        }
+
+        function handleAddSingleDay() {
+            const iso = document.getElementById('inp-day-date').value;
+            const ciro = parseFloat(document.getElementById('inp-day-ciro').value) || 0;
+            if (!iso) {
+                showToast('Lütfen bir tarih seçin.');
+                return;
+            }
+            if (financeState.rows.some(r => r.iso === iso)) {
+                showToast('Bu tarih zaten tabloda var.');
+                return;
+            }
+
+            const expenses = {};
+            financeState.columns.forEach(col => {
+                expenses[col.key] = Number(col.defaultVal) || 0;
+            });
+
+            financeState.rows.push({
+                id: 'day_' + Date.now(),
+                iso,
+                dateStr: isoToTurkishDate(iso),
+                expenses,
+                ciro
+            });
+
+            saveFinanceState();
+            closeModal('modal-add-day');
+            syncPeriodSelect();
+            document.getElementById('period-select').value = iso.slice(0, 7);
+            renderFinance();
+            showToast('Yeni gün eklendi.');
+        }
+
+        function handleGenerateMonth() {
+            const year = parseInt(document.getElementById('inp-gen-year').value, 10);
+            const month = parseInt(document.getElementById('inp-gen-month').value, 10);
+            const skipSunday = document.getElementById('inp-gen-skip-sunday').checked;
+
+            const daysInMonth = new Date(year, month, 0).getDate();
+            let createdCount = 0;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                if (skipSunday && new Date(year, month - 1, day).getDay() === 0) {
+                    continue;
+                }
+                const mm = String(month).padStart(2, '0');
+                const dd = String(day).padStart(2, '0');
+                const iso = `${year}-${mm}-${dd}`;
+
+                if (!financeState.rows.some(r => r.iso === iso)) {
+                    const expenses = {};
+                    financeState.columns.forEach(col => {
+                        expenses[col.key] = Number(col.defaultVal) || 0;
+                    });
+                    financeState.rows.push({
+                        id: 'day_' + iso + '_' + Math.random().toString(36).slice(2, 6),
+                        iso,
+                        dateStr: `${dd}.${mm}.${year}`,
+                        expenses,
+                        ciro: 0
+                    });
+                    createdCount++;
+                }
+            }
+
+            saveFinanceState();
+            closeModal('modal-gen-month');
+            syncPeriodSelect();
+            document.getElementById('period-select').value = `${year}-${String(month).padStart(2, '0')}`;
+            renderFinance();
+            showToast(createdCount > 0 ? `${createdCount} gün oluşturuldu.` : 'Bu ayın günleri zaten mevcut.');
+        }
+
+        function handleAddColumn() {
+            const label = document.getElementById('inp-col-name').value.trim().toUpperCase();
+            const defaultVal = parseFloat(document.getElementById('inp-col-default').value) || 0;
+            const applyExisting = document.getElementById('inp-col-apply-existing').checked;
+
+            if (!label) {
+                showToast('Lütfen bir başlık adı girin.');
+                return;
+            }
+
+            const key = 'col_' + Date.now();
+            financeState.columns.push({ key, label, defaultVal });
+            financeState.rows.forEach(row => {
+                row.expenses[key] = applyExisting ? defaultVal : 0;
+            });
+
+            document.getElementById('inp-col-name').value = '';
+            document.getElementById('inp-col-default').value = '0';
+
+            saveFinanceState();
+            closeModal('modal-add-col');
+            renderFinance();
+            showToast(`"${label}" başlığı eklendi.`);
+        }
+
+        function openEditColModal(colKey) {
+            const col = financeState.columns.find(c => c.key === colKey);
+            if (!col) return;
+            document.getElementById('edit-col-key').value = col.key;
+            document.getElementById('edit-col-label').value = col.label;
+            document.getElementById('edit-col-bulk-val').value = '';
+            openModal('modal-edit-col');
+        }
+
+        function handleRenameColumn() {
+            const key = document.getElementById('edit-col-key').value;
+            const newLabel = document.getElementById('edit-col-label').value.trim().toUpperCase();
+            if (!newLabel) return;
+
+            const col = financeState.columns.find(c => c.key === key);
+            if (col) {
+                col.label = newLabel;
+                saveFinanceState();
+                closeModal('modal-edit-col');
+                renderFinance();
+                showToast('Başlık güncellendi.');
+            }
+        }
+
+        function handleBulkUpdateColumn() {
+            const key = document.getElementById('edit-col-key').value;
+            const rawInput = document.getElementById('edit-col-bulk-val').value;
+            if (rawInput === '') return;
+
+            const newVal = parseFloat(rawInput) || 0;
+            const targetRows = getFilteredFinanceRows();
+            targetRows.forEach(row => {
+                row.expenses[key] = newVal;
+            });
+
+            const col = financeState.columns.find(c => c.key === key);
+            if (col) col.defaultVal = newVal;
+
+            saveFinanceState();
+            closeModal('modal-edit-col');
+            renderFinance();
+            showToast(`${targetRows.length} gün güncellendi.`);
+        }
+
+        function handleDeleteColumn() {
+            if (financeState.columns.length <= 1) {
+                showToast('En az bir gider başlığı kalmalıdır.');
+                return;
+            }
+            const key = document.getElementById('edit-col-key').value;
+            financeState.columns = financeState.columns.filter(c => c.key !== key);
+            financeState.rows.forEach(row => delete row.expenses[key]);
+
+            saveFinanceState();
+            closeModal('modal-edit-col');
+            renderFinance();
+            showToast('Gider başlığı silindi.');
+        }
+
+        function exportFinanceCSV() {
+            const rows = getFilteredFinanceRows();
+            if (rows.length === 0) return;
+
+            const headers = ['TARİH', ...financeState.columns.map(c => c.label), 'TOPLAM GİDER', 'CİRO', 'NET KAR'];
+            const lines = [headers.join(';')];
+
+            rows.forEach(row => {
+                const exp = calculateRowExpense(row);
+                const ciro = Number(row.ciro) || 0;
+                const net = ciro > 0 ? (ciro - exp) : 0;
+                const cells = [
+                    row.dateStr,
+                    ...financeState.columns.map(c => String(row.expenses[c.key] || 0).replace('.', ',')),
+                    String(exp).replace('.', ','),
+                    String(ciro).replace('.', ','),
+                    ciro > 0 ? String(net).replace('.', ',') : ''
+                ];
+                lines.push(cells.join(';'));
+            });
+
+            const csvContent = '\uFEFF' + lines.join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Sirin_Kose_Gelir_Gider_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast('Gelir-Gider Excel / CSV dosyası indirildi.');
+        }
+
+        /* =========================================================================
+           3. MODULE 2: KASAP TAKİBİ
+           ========================================================================= */
+        function buildInitialButcherState() {
+            return {
+                initialDebt: 0,
+                products: [
+                    { key: 'et', label: 'ET', defaultPrice: 650 },
+                    { key: 'kiyma', label: 'KIYMA', defaultPrice: 600 },
+                    { key: 'ciger', label: 'CİĞER', defaultPrice: 550 }
+                ],
+                entries: [
+                    {
+                        id: 'butcher_entry_1',
+                        iso: '2026-12-11',
+                        dateStr: '11.12.2026',
+                        items: {
+                            et: { kg: 0, price: 650 },
+                            kiyma: { kg: 0, price: 600 },
+                            ciger: { kg: 0, price: 550 }
+                        },
+                        payment: 0
+                    }
+                ]
+            };
+        }
+
+        function loadButcherState() {
+            try {
+                const raw = localStorage.getItem(BUTCHER_STORAGE_KEY);
+                if (!raw) {
+                    const initial = buildInitialButcherState();
+                    localStorage.setItem(BUTCHER_STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                const parsed = JSON.parse(raw);
+                if (!parsed || !Array.isArray(parsed.products) || !Array.isArray(parsed.entries)) {
+                    const initial = buildInitialButcherState();
+                    localStorage.setItem(BUTCHER_STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                return parsed;
+            } catch (e) {
+                console.error('Kasap verisi okunamadı:', e);
+                return buildInitialButcherState();
+            }
+        }
+
+        let butcherState = loadButcherState();
+
+        function saveButcherState() {
+            try {
+                localStorage.setItem(BUTCHER_STORAGE_KEY, JSON.stringify(butcherState));
+            } catch (e) {
+                console.error('Kasap verisi kaydedilemedi:', e);
+            }
+        }
+
+        function syncButcherPeriodSelect() {
+            const select = document.getElementById('butcher-period-select');
+            const current = select.value || 'ALL';
+            const periods = new Set();
+
+            butcherState.entries.forEach(entry => {
+                if (entry.iso && entry.iso.length >= 7) {
+                    periods.add(entry.iso.slice(0, 7));
+                }
+            });
+
+            const sortedPeriods = Array.from(periods).sort();
+            let optionsHtml = `<option value="ALL">Tüm Zamanlar</option>`;
+            sortedPeriods.forEach(ym => {
+                const [year, month] = ym.split('-');
+                optionsHtml += `<option value="${ym}">${MONTH_NAMES[month] || month} ${year}</option>`;
+            });
+
+            select.innerHTML = optionsHtml;
+            select.value = (current === 'ALL' || periods.has(current)) ? current : 'ALL';
+        }
+
+        function syncButcherInlineInitialInput() {
+            const input = document.getElementById('butcher-inline-initial');
+            if (!input) return;
+            const val = Number(butcherState.initialDebt) || 0;
+            if (document.activeElement !== input) {
+                input.value = formatNumber(val);
+            }
+            input.setAttribute('data-raw', String(val));
+        }
+
+        function handleButcherInlineInitialBlur(input) {
+            const newVal = parseTurkishNumber(input.value);
+            butcherState.initialDebt = newVal;
+            saveButcherState();
+            renderButcher();
+            showToast('Başlangıç borcu kaydedildi.');
+        }
+
+        function renderButcher() {
+            syncButcherPeriodSelect();
+            syncButcherInlineInitialInput();
+
+            const thead = document.getElementById('butcher-table-head');
+            const tbody = document.getElementById('butcher-table-body');
+            const selectedPeriod = document.getElementById('butcher-period-select').value;
+            const isAllPeriods = selectedPeriod === 'ALL';
+            const selectedPeriodLabel = isAllPeriods
+                ? 'Tüm Zamanlar'
+                : document.getElementById('butcher-period-select').selectedOptions[0]?.textContent || selectedPeriod;
+
+            let headHtml = `<tr>`;
+            headHtml += `<th class="whitespace-nowrap">TARİH</th>`;
+
+            butcherState.products.forEach(prod => {
+                headHtml += `
+                    <th onclick="openEditButcherProduct('${prod.key}')" title="Ürün adı ve birim fiyatını düzenlemek için tıklayın" class="cursor-pointer hover:bg-slate-200 transition whitespace-nowrap">
+                        <div>${prod.label}</div>
+                        <div class="text-[10px] font-medium text-slate-500 normal-case mt-0.5">Kg &nbsp;|&nbsp; Birim Fiyat (₺)</div>
+                    </th>
+                `;
+            });
+
+            headHtml += `<th class="summary-sep whitespace-nowrap">GÜNLÜK ALIM TOPLAMI (₺)</th>`;
+            headHtml += `<th class="whitespace-nowrap">YAPILAN ÖDEME (₺)</th>`;
+            headHtml += `</tr>`;
+            thead.innerHTML = headHtml;
+
+            const allSortedEntries = [...butcherState.entries].sort((a, b) => a.iso.localeCompare(b.iso));
+            const filteredEntries = allSortedEntries.filter(
+                entry => isAllPeriods || (entry.iso && entry.iso.startsWith(selectedPeriod))
+            );
+
+            let viewPurchased = 0;
+            let viewPaid = 0;
+            let bodyHtml = '';
+
+            if (filteredEntries.length === 0) {
+                const colSpan = butcherState.products.length + 3;
+                bodyHtml = `
+                    <tr>
+                        <td colspan="${colSpan}" class="py-8 text-sm text-slate-400">
+                            Seçili dönem için kasap işlem kaydı bulunmuyor. Üstteki <strong>"+ Yeni Tarih / İşlem Ekle"</strong> butonundan kayıt ekleyebilirsiniz.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                filteredEntries.forEach((entry, index) => {
+                    let rowPurchaseTotal = 0;
+
+                    butcherState.products.forEach(prod => {
+                        const cell = entry.items[prod.key] || { kg: 0, price: prod.defaultPrice || 0 };
+                        const lineTotal = (Number(cell.kg) || 0) * (Number(cell.price) || 0);
+                        rowPurchaseTotal += lineTotal;
+                    });
+
+                    const payment = Number(entry.payment) || 0;
+                    viewPurchased += rowPurchaseTotal;
+                    viewPaid += payment;
+
+                    const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+
+                    bodyHtml += `<tr class="${rowBg} hover:bg-blue-50/30">`;
+
+                    bodyHtml += `
+                        <td onclick="askDeleteRow('butcher', '${entry.id}', '${entry.dateStr}')" title="Bu işlemi silmek için tıklayın" class="font-semibold text-slate-900 whitespace-nowrap cursor-pointer hover:bg-rose-50 hover:text-rose-700 transition">
+                            ${entry.dateStr}
+                        </td>
+                    `;
+
+                    butcherState.products.forEach(prod => {
+                        const cell = entry.items[prod.key] || { kg: 0, price: prod.defaultPrice || 0 };
+                        const kgVal = Number(cell.kg) || 0;
+                        const priceVal = Number(cell.price) || 0;
+                        const subTotal = kgVal * priceVal;
+
+                        bodyHtml += `
+                            <td class="!py-2 !px-2">
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <input
+                                        type="text"
+                                        inputmode="decimal"
+                                        placeholder="Kg"
+                                        title="Alınan Kilogram (Kg)"
+                                        value="${formatNumber(kgVal)}"
+                                        data-raw="${kgVal}"
+                                        onfocus="handleCellFocus(this)"
+                                        onblur="handleButcherItemBlur(this, '${entry.id}', '${prod.key}', 'kg')"
+                                        onkeydown="handleCellKeydown(event, this)"
+                                        class="butcher-sub-input"
+                                    >
+                                    <span class="text-slate-400 text-xs font-bold">×</span>
+                                    <input
+                                        type="text"
+                                        inputmode="decimal"
+                                        placeholder="Fiyat"
+                                        title="Kg Birim Fiyatı (₺)"
+                                        value="${formatNumber(priceVal)}"
+                                        data-raw="${priceVal}"
+                                        onfocus="handleCellFocus(this)"
+                                        onblur="handleButcherItemBlur(this, '${entry.id}', '${prod.key}', 'price')"
+                                        onkeydown="handleCellKeydown(event, this)"
+                                        class="butcher-sub-input"
+                                    >
+                                </div>
+                                <div class="text-[11px] font-semibold mt-1 ${subTotal > 0 ? 'text-slate-700' : 'text-slate-400'}">
+                                    = ${formatNumber(subTotal)} ₺
+                                </div>
+                            </td>
+                        `;
+                    });
+
+                    bodyHtml += `
+                        <td class="font-bold summary-sep ${rowPurchaseTotal > 0 ? 'text-slate-900' : 'text-slate-400'} whitespace-nowrap">
+                            ${formatNumber(rowPurchaseTotal)} ₺
+                        </td>
+                    `;
+
+                    bodyHtml += `
+                        <td class="!p-1 bg-emerald-50/30">
+                            <input
+                                type="text"
+                                inputmode="decimal"
+                                value="${formatNumber(payment)}"
+                                data-raw="${payment}"
+                                onfocus="handleCellFocus(this)"
+                                onblur="handleButcherPaymentBlur(this, '${entry.id}')"
+                                onkeydown="handleCellKeydown(event, this)"
+                                class="cell-input ${payment > 0 ? 'font-bold text-emerald-700' : 'text-slate-400'}"
+                            >
+                        </td>
+                    `;
+
+                    bodyHtml += `</tr>`;
+                });
+            }
+
+            tbody.innerHTML = bodyHtml;
+
+            const initialDebt = Number(butcherState.initialDebt) || 0;
+
+            const balanceValue = isAllPeriods
+                ? (initialDebt + viewPurchased - viewPaid)
+                : (viewPurchased - viewPaid);
+
+            document.getElementById('butcher-card-purchased-title').textContent =
+                isAllPeriods ? 'Toplam Alım Tutarı' : `${selectedPeriodLabel} Alım Tutarı`;
+            document.getElementById('butcher-card-purchased').textContent = `${formatNumber(viewPurchased)} ₺`;
+            document.getElementById('butcher-card-paid').textContent = `${formatNumber(viewPaid)} ₺`;
+
+            if (isAllPeriods) {
+                document.getElementById('butcher-card-purchased-sub').textContent = 'Tüm zamanlar toplam ürün alımı';
+                document.getElementById('butcher-card-paid-sub').textContent = 'Tüm zamanlar kasaba yapılan ödeme';
+                document.getElementById('butcher-card-balance-title').textContent = 'Kalan Borç';
+                document.getElementById('butcher-card-balance-sub').textContent =
+                    `Başlangıç Borcu (${formatNumber(initialDebt)} ₺) + Toplam Alım (${formatNumber(viewPurchased)} ₺) - Toplam Ödeme (${formatNumber(viewPaid)} ₺)`;
+            } else {
+                document.getElementById('butcher-card-purchased-sub').textContent = `${selectedPeriodLabel} alınan ürün tutarı`;
+                document.getElementById('butcher-card-paid-sub').textContent = `${selectedPeriodLabel} ödenen toplam para`;
+                document.getElementById('butcher-card-balance-title').textContent = `${selectedPeriodLabel} Farkı (Alım - Ödeme)`;
+                document.getElementById('butcher-card-balance-sub').textContent =
+                    `${selectedPeriodLabel} Alım (${formatNumber(viewPurchased)} ₺) - ${selectedPeriodLabel} Ödeme (${formatNumber(viewPaid)} ₺)`;
+            }
+
+            const balEl = document.getElementById('butcher-card-balance');
+            balEl.textContent = `${formatNumber(balanceValue)} ₺`;
+            balEl.className = `text-xl sm:text-2xl font-extrabold mt-1 ${balanceValue > 0 ? 'text-rose-700' : 'text-emerald-700'}`;
+        }
+
+        function handleButcherItemBlur(input, entryId, prodKey, field) {
+            const newValue = parseTurkishNumber(input.value);
+            const entry = butcherState.entries.find(e => e.id === entryId);
+            if (!entry) return;
+
+            if (!entry.items[prodKey]) {
+                const prod = butcherState.products.find(p => p.key === prodKey);
+                entry.items[prodKey] = { kg: 0, price: prod ? prod.defaultPrice : 0 };
+            }
+
+            entry.items[prodKey][field] = newValue;
+            saveButcherState();
+            renderButcher();
+        }
+
+        function handleButcherPaymentBlur(input, entryId) {
+            const newValue = parseTurkishNumber(input.value);
+            const entry = butcherState.entries.find(e => e.id === entryId);
+            if (entry) {
+                entry.payment = newValue;
+                saveButcherState();
+                renderButcher();
+            }
+        }
+
+        function handleAddButcherRow() {
+            const iso = document.getElementById('inp-butcher-date').value;
+            const payment = parseFloat(document.getElementById('inp-butcher-payment').value) || 0;
+
+            if (!iso) {
+                showToast('Lütfen bir tarih seçin.');
+                return;
+            }
+
+            const priorEntries = butcherState.entries
+                .filter(e => e.iso <= iso)
+                .sort((a, b) => a.iso.localeCompare(b.iso));
+
+            const items = {};
+            butcherState.products.forEach(prod => {
+                let applicablePrice = Number(prod.defaultPrice) || 0;
+                for (let i = priorEntries.length - 1; i >= 0; i--) {
+                    const pItem = priorEntries[i].items && priorEntries[i].items[prod.key];
+                    if (pItem && Number(pItem.price) > 0) {
+                        applicablePrice = Number(pItem.price);
+                        break;
+                    }
+                }
+                items[prod.key] = {
+                    kg: 0,
+                    price: applicablePrice
+                };
+            });
+
+            butcherState.entries.push({
+                id: 'butcher_' + Date.now(),
+                iso,
+                dateStr: isoToTurkishDate(iso),
+                items,
+                payment
+            });
+
+            document.getElementById('inp-butcher-payment').value = '0';
+            saveButcherState();
+            closeModal('modal-butcher-add-row');
+            syncButcherPeriodSelect();
+            document.getElementById('butcher-period-select').value = iso.slice(0, 7);
+            renderButcher();
+            showToast('Yeni kasap kaydı eklendi.');
+        }
+
+        function handleAddButcherProduct() {
+            const label = document.getElementById('inp-butcher-prod-name').value.trim().toUpperCase();
+            const defaultPrice = parseFloat(document.getElementById('inp-butcher-prod-price').value) || 0;
+
+            if (!label) {
+                showToast('Lütfen ürün adı girin.');
+                return;
+            }
+
+            const key = 'prod_' + Date.now();
+            butcherState.products.push({ key, label, defaultPrice });
+
+            butcherState.entries.forEach(entry => {
+                entry.items[key] = { kg: 0, price: defaultPrice };
+            });
+
+            document.getElementById('inp-butcher-prod-name').value = '';
+            document.getElementById('inp-butcher-prod-price').value = '0';
+
+            saveButcherState();
+            closeModal('modal-butcher-add-prod');
+            renderButcher();
+            showToast(`"${label}" ürünü eklendi.`);
+        }
+
+        function openEditButcherProduct(prodKey) {
+            const prod = butcherState.products.find(p => p.key === prodKey);
+            if (!prod) return;
+
+            document.getElementById('edit-butcher-prod-key').value = prod.key;
+            document.getElementById('edit-butcher-prod-modal-title').textContent = prod.label;
+            document.getElementById('edit-butcher-prod-label').value = prod.label;
+            document.getElementById('edit-butcher-prod-price').value = Number(prod.defaultPrice) || 0;
+
+            const checkbox = document.getElementById('edit-butcher-apply-from-date');
+            checkbox.checked = false;
+            document.getElementById('butcher-effective-date-wrap').classList.add('hidden');
+            document.getElementById('edit-butcher-effective-date').value = new Date().toISOString().slice(0, 10);
+
+            openModal('modal-butcher-edit-prod');
+        }
+
+        function toggleButcherEffectiveDateInput() {
+            const checked = document.getElementById('edit-butcher-apply-from-date').checked;
+            const wrap = document.getElementById('butcher-effective-date-wrap');
+            if (checked) {
+                wrap.classList.remove('hidden');
+            } else {
+                wrap.classList.add('hidden');
+            }
+        }
+
+        function handleSaveButcherProductSettings() {
+            const key = document.getElementById('edit-butcher-prod-key').value;
+            const newLabel = document.getElementById('edit-butcher-prod-label').value.trim().toUpperCase();
+            const newPrice = parseFloat(document.getElementById('edit-butcher-prod-price').value) || 0;
+            const applyFromDate = document.getElementById('edit-butcher-apply-from-date').checked;
+            const effectiveDate = document.getElementById('edit-butcher-effective-date').value;
+
+            if (!newLabel) {
+                showToast('Lütfen ürün başlığı girin.');
+                return;
+            }
+
+            const prod = butcherState.products.find(p => p.key === key);
+            if (!prod) return;
+
+            prod.label = newLabel;
+
+            if (applyFromDate && effectiveDate) {
+                butcherState.entries.forEach(entry => {
+                    if (entry.iso >= effectiveDate) {
+                        if (!entry.items[key]) {
+                            entry.items[key] = { kg: 0, price: newPrice };
+                        } else {
+                            entry.items[key].price = newPrice;
+                        }
+                    }
+                });
+                prod.defaultPrice = newPrice;
+                showToast(`${newLabel} fiyatı ${isoToTurkishDate(effectiveDate)} tarihinden itibaren ${formatNumber(newPrice)} ₺ yapıldı.`);
+            } else {
+                prod.defaultPrice = newPrice;
+                butcherState.entries.forEach(entry => {
+                    if (!entry.items[key]) {
+                        entry.items[key] = { kg: 0, price: newPrice };
+                    } else {
+                        entry.items[key].price = newPrice;
+                    }
+                });
+                showToast(`${newLabel} ayarları güncellendi.`);
+            }
+
+            saveButcherState();
+            closeModal('modal-butcher-edit-prod');
+            renderButcher();
+        }
+
+        function handleDeleteButcherProduct() {
+            if (butcherState.products.length <= 1) {
+                showToast('En az bir ürün başlığı kalmalıdır.');
+                return;
+            }
+            const key = document.getElementById('edit-butcher-prod-key').value;
+            butcherState.products = butcherState.products.filter(p => p.key !== key);
+            butcherState.entries.forEach(entry => delete entry.items[key]);
+
+            saveButcherState();
+            closeModal('modal-butcher-edit-prod');
+            renderButcher();
+            showToast('Ürün başlığı silindi.');
+        }
+
+        function exportButcherCSV() {
+            const selectedPeriod = document.getElementById('butcher-period-select').value;
+            const sortedEntries = [...butcherState.entries]
+                .filter(entry => selectedPeriod === 'ALL' || (entry.iso && entry.iso.startsWith(selectedPeriod)))
+                .sort((a, b) => a.iso.localeCompare(b.iso));
+
+            const headers = [
+                'TARİH',
+                ...butcherState.products.flatMap(p => [`${p.label} (KG)`, `${p.label} BİRİM FİYAT (₺)`, `${p.label} TUTAR (₺)`]),
+                'GÜNLÜK ALIM TOPLAMI (₺)',
+                'YAPILAN ÖDEME (₺)'
+            ];
+            const lines = [headers.join(';')];
+
+            sortedEntries.forEach(entry => {
+                let rowPurchase = 0;
+                const prodCells = [];
+
+                butcherState.products.forEach(p => {
+                    const cell = entry.items[p.key] || { kg: 0, price: 0 };
+                    const sub = (Number(cell.kg) || 0) * (Number(cell.price) || 0);
+                    rowPurchase += sub;
+                    prodCells.push(
+                        String(cell.kg || 0).replace('.', ','),
+                        String(cell.price || 0).replace('.', ','),
+                        String(sub).replace('.', ',')
+                    );
+                });
+
+                const payment = Number(entry.payment) || 0;
+                lines.push([
+                    entry.dateStr,
+                    ...prodCells,
+                    String(rowPurchase).replace('.', ','),
+                    String(payment).replace('.', ',')
+                ].join(';'));
+            });
+
+            const csvContent = '\uFEFF' + lines.join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Sirin_Kose_Kasap_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast('Kasap Excel / CSV dosyası indirildi.');
+        }
+
+        /* =========================================================================
+           4. SHARED DELETE CONFIRMATION & MODAL HANDLERS
+           ========================================================================= */
+        function askDeleteRow(targetModule, id, dateLabel) {
+            document.getElementById('confirm-delete-target').value = targetModule;
+            document.getElementById('confirm-delete-id').value = id;
+            document.getElementById('confirm-delete-text').textContent = `${dateLabel} tarihli günü silmek istediğinize emin misiniz?`;
+            openModal('modal-confirm-delete');
+        }
+
+        function executeConfirmDelete() {
+            const target = document.getElementById('confirm-delete-target').value;
+            const id = document.getElementById('confirm-delete-id').value;
+
+            if (target === 'finance') {
+                financeState.rows = financeState.rows.filter(r => r.id !== id);
+                saveFinanceState();
+                renderFinance();
+                showToast('Gün silindi.');
+            } else if (target === 'butcher') {
+                butcherState.entries = butcherState.entries.filter(e => e.id !== id);
+                saveButcherState();
+                renderButcher();
+                showToast('Kasap kaydı silindi.');
+            }
+            closeModal('modal-confirm-delete');
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+
+            if (modalId === 'modal-add-day') {
+                const sorted = [...financeState.rows].sort((a, b) => a.iso.localeCompare(b.iso));
+                if (sorted.length > 0) {
+                    const nextDate = new Date(sorted[sorted.length - 1].iso + 'T12:00:00');
+                    nextDate.setDate(nextDate.getDate() + 1);
+                    document.getElementById('inp-day-date').value = nextDate.toISOString().slice(0, 10);
+                } else {
+                    document.getElementById('inp-day-date').value = '2026-12-12';
+                }
+            } else if (modalId === 'modal-butcher-add-row') {
+                document.getElementById('inp-butcher-date').value = new Date().toISOString().slice(0, 10);
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                [
+                    'modal-add-day', 'modal-gen-month', 'modal-add-col', 'modal-edit-col',
+                    'modal-confirm-delete', 'modal-butcher-add-row',
+                    'modal-butcher-add-prod', 'modal-butcher-edit-prod'
+                ].forEach(closeModal);
+            }
+        });
+
+        // Initial render on load
+        updateDetailsToolbarUI();
+        renderFinance();
+    </script>
 </body>
 </html>
