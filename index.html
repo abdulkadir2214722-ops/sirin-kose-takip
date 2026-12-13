@@ -9,6 +9,9 @@
     <!-- jsPDF & autoTable for direct PDF report generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <!-- Firebase SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <style>
         /* Base page surface and clean system font stack */
         body {
@@ -916,6 +919,118 @@
 
     <script>
         /* =========================================================================
+           0. FIREBASE REALTIME DATABASE CONNECTION & SYNC
+           ========================================================================= */
+        const firebaseConfig = {
+            apiKey: "AIzaSyDs1R5-cyib5pffWdRS_GYk4Q2ZWLb8120",
+            authDomain: "sirin-kose-takip-356c6.firebaseapp.com",
+            databaseURL: "https://sirin-kose-takip-356c6-default-rtdb.firebaseio.com",
+            projectId: "sirin-kose-takip-356c6",
+            storageBucket: "sirin-kose-takip-356c6.firebasestorage.app",
+            messagingSenderId: "173284058556",
+            appId: "1:173284058556:web:fb30e85e1d2bf8bf0137b9",
+            measurementId: "G-1TPPHS0X7Z"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.database();
+        const FIREBASE_ROOT_REF = db.ref('sirinKoseData');
+
+        let isApplyingRemoteSync = false;
+        let firebaseSyncTimer = null;
+
+        function refreshAllActiveViews() {
+            summaryRangeState.startIso = '';
+            summaryRangeState.endIso = '';
+            initSummaryRangeIfNeeded();
+            renderSummary();
+            renderFinance();
+            renderButcher();
+            renderVeresiye();
+        }
+
+        function scheduleFirebaseSync() {
+            if (isApplyingRemoteSync) return;
+            if (firebaseSyncTimer) clearTimeout(firebaseSyncTimer);
+
+            firebaseSyncTimer = setTimeout(() => {
+                try {
+                    FIREBASE_ROOT_REF.set({
+                        updatedAt: Date.now(),
+                        finance: financeState,
+                        butcher: butcherState,
+                        veresiye: {
+                            openBusinessId: veresiyeState.openBusinessId,
+                            lastSelectedBusinessId: veresiyeState.lastSelectedBusinessId,
+                            viewMode: veresiyeState.viewMode,
+                            selectedWeekKey: veresiyeState.selectedWeekKey,
+                            selectedMonthKey: veresiyeState.selectedMonthKey,
+                            businesses: veresiyeState.businesses
+                        }
+                    }).catch(err => {
+                        console.error('Firebase yazma hatası:', err);
+                    });
+                } catch (err) {
+                    console.error('Firebase senkronizasyon hatası:', err);
+                }
+            }, 250);
+        }
+
+        function startFirebaseRealtimeListener() {
+            FIREBASE_ROOT_REF.on('value', (snapshot) => {
+                const remote = snapshot.val();
+                if (!remote || typeof remote !== 'object') return;
+
+                let changed = false;
+
+                if (remote.finance && Array.isArray(remote.finance.columns) && Array.isArray(remote.finance.rows)) {
+                    const serialized = JSON.stringify(remote.finance);
+                    if (serialized !== JSON.stringify(financeState)) {
+                        financeState = remote.finance;
+                        localStorage.setItem(FINANCE_STORAGE_KEY, serialized);
+                        changed = true;
+                    }
+                }
+
+                if (remote.butcher && Array.isArray(remote.butcher.products) && Array.isArray(remote.butcher.entries)) {
+                    const serialized = JSON.stringify(remote.butcher);
+                    if (serialized !== JSON.stringify(butcherState)) {
+                        butcherState = remote.butcher;
+                        localStorage.setItem(BUTCHER_STORAGE_KEY, serialized);
+                        changed = true;
+                    }
+                }
+
+                if (remote.veresiye && Array.isArray(remote.veresiye.businesses)) {
+                    const nextVeresiye = {
+                        openBusinessId: remote.veresiye.openBusinessId || null,
+                        lastSelectedBusinessId: remote.veresiye.lastSelectedBusinessId || remote.veresiye.businesses[0]?.id || null,
+                        viewMode: remote.veresiye.viewMode || 'weekly',
+                        selectedWeekKey: remote.veresiye.selectedWeekKey || '',
+                        selectedMonthKey: remote.veresiye.selectedMonthKey || '',
+                        businesses: remote.veresiye.businesses
+                    };
+                    const serialized = JSON.stringify(nextVeresiye);
+                    if (serialized !== JSON.stringify(veresiyeState)) {
+                        veresiyeState = nextVeresiye;
+                        localStorage.setItem(VERESİYE_STORAGE_KEY, serialized);
+                        changed = true;
+                    }
+                }
+
+                if (changed) {
+                    isApplyingRemoteSync = true;
+                    refreshAllActiveViews();
+                    setTimeout(() => {
+                        isApplyingRemoteSync = false;
+                    }, 100);
+                }
+            });
+        }
+
+        /* =========================================================================
            1. SHARED HELPERS, DRAWER NAVIGATION, JSON BACKUP & PDF GENERATOR
            ========================================================================= */
         const FINANCE_STORAGE_KEY = 'sirin_kose_mehmet_usta_finance_v2';
@@ -951,9 +1066,6 @@
             return `${parts[2]}.${parts[1]}.${parts[0]}`;
         }
 
-        /**
-         * Parses user input in DD.MM.YYYY or YYYY-MM-DD into YYYY-MM-DD ISO string.
-         */
         function parseFlexibleDateToIso(rawVal) {
             const trimmed = String(rawVal || '').trim();
             if (!trimmed) return '';
@@ -985,9 +1097,6 @@
             return `${y}-${m}-${d}`;
         }
 
-        /**
-         * Safely transliterates Turkish diacritics for standard Helvetica PDF output.
-         */
         function toPdfSafeText(str) {
             return String(str ?? '')
                 .replace(/ğ/g, 'g').replace(/Ğ/g, 'G')
@@ -1017,9 +1126,6 @@
             }
         }
 
-        /**
-         * Exports all localStorage application state as a downloadable .json backup file.
-         */
         function exportJsonBackup() {
             try {
                 saveFinanceState();
@@ -1058,9 +1164,6 @@
             }
         }
 
-        /**
-         * Opens the hidden file input to pick a .json backup file.
-         */
         function triggerImportJsonBackup() {
             const fileInput = document.getElementById('json-backup-file-input');
             if (!fileInput) return;
@@ -1068,9 +1171,6 @@
             fileInput.click();
         }
 
-        /**
-         * Restores finance, butcher, and veresiye state from an uploaded .json file.
-         */
         function handleImportJsonBackup(event) {
             const file = event?.target?.files?.[0];
             if (!file) return;
@@ -1117,13 +1217,8 @@
                         return;
                     }
 
-                    summaryRangeState.startIso = '';
-                    summaryRangeState.endIso = '';
-                    initSummaryRangeIfNeeded();
-                    renderSummary();
-                    renderFinance();
-                    renderButcher();
-                    renderVeresiye();
+                    refreshAllActiveViews();
+                    scheduleFirebaseSync();
 
                     closeDrawer();
                     showToast('Yedek (.json) başarıyla yüklendi.');
@@ -1385,6 +1480,7 @@
         function saveFinanceState() {
             try {
                 localStorage.setItem(FINANCE_STORAGE_KEY, JSON.stringify(financeState));
+                scheduleFirebaseSync();
             } catch (e) {
                 console.error('Gelir-gider verisi kaydedilemedi:', e);
             }
@@ -2046,10 +2142,6 @@
             renderSummary();
         }
 
-        /**
-         * Computes daily average net revenue and daily average net profit
-         * for active days in the selected period using total / activeDays.
-         */
         function computeDailyAverages(rows) {
             let activeDays = 0;
             let totalCiro = 0;
@@ -2346,6 +2438,7 @@
         function saveButcherState() {
             try {
                 localStorage.setItem(BUTCHER_STORAGE_KEY, JSON.stringify(butcherState));
+                scheduleFirebaseSync();
             } catch (e) {
                 console.error('Kasap verisi kaydedilemedi:', e);
             }
@@ -2916,6 +3009,7 @@
         function saveVeresiyeState() {
             try {
                 localStorage.setItem(VERESİYE_STORAGE_KEY, JSON.stringify(veresiyeState));
+                scheduleFirebaseSync();
             } catch (e) {
                 console.error('Veresiye verisi kaydedilemedi:', e);
             }
@@ -3266,7 +3360,6 @@
 
                     return `
                         <tr class="${rowBg} hover:bg-blue-50/30">
-                            <!-- Fixed read-only date text -->
                             <td class="font-semibold text-slate-900 whitespace-nowrap select-none">
                                 ${entry.dateStr}
                             </td>
@@ -3307,7 +3400,6 @@
                             ${activeBiz.name}
                         </button>
 
-                        <!-- Weekly / Monthly / All view selector -->
                         <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 border border-slate-300">
                             <button
                                 type="button"
@@ -3332,7 +3424,6 @@
                             </button>
                         </div>
 
-                        <!-- Period dropdown -->
                         <select
                             aria-label="Dönem Seçimi"
                             onchange="setVeresiyeSelectedPeriod(this.value)"
@@ -3361,7 +3452,6 @@
                     </div>
                 </div>
 
-                <!-- Period summary strip -->
                 <div class="px-4 py-2.5 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span class="font-bold text-slate-700">
                         Dönem: <span class="text-blue-700">${periodObj.label}</span>
@@ -3373,7 +3463,6 @@
                     </div>
                 </div>
 
-                <!-- New entry row (Tarih | Yemek Tutarı | Yapılan Ödeme) -->
                 <form onsubmit="handleAddVeresiyeEntry(event, '${activeBiz.id}')" class="p-3.5 bg-amber-50/40 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Tarih</label>
@@ -3416,7 +3505,6 @@
                     </button>
                 </form>
 
-                <!-- 3-Column Table: Tarih | Yemek Tutarı | Yapılan Ödeme -->
                 <div class="overflow-x-auto">
                     <table class="app-table">
                         <thead>
@@ -3608,6 +3696,7 @@
             renderButcher();
             renderVeresiye();
             showView('home');
+            startFirebaseRealtimeListener();
         }
 
         if (document.readyState === 'loading') {
