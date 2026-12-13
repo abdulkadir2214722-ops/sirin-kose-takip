@@ -1,48 +1,23 @@
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Şirin Köşe Döner Izgara Salonu</title>
-
-    <!-- PWA & Mobile App Meta Tags (Android Chrome & iOS Safari) -->
-    <meta name="application-name" content="Şirin Köşe Döner Izgara Salonu">
-    <meta name="apple-mobile-web-app-title" content="Şirin Köşe Döner Izgara Salonu">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#111827">
-    <meta name="format-detection" content="telephone=no">
-
-    <!-- Tailwind CSS for responsive layout and clean utility styling -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şirin Köşe Döner Izgara Salonu - Mehmet Usta'nın Yeri</title>
+    <!-- Tailwind CSS for responsive layout and utility styling -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- jsPDF & autoTable for direct PDF report generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <style>
-        :root {
-            --safe-top: env(safe-area-inset-top, 0px);
-            --safe-bottom: env(safe-area-inset-bottom, 0px);
-            --safe-left: env(safe-area-inset-left, 0px);
-            --safe-right: env(safe-area-inset-right, 0px);
-        }
-
-        * {
-            -webkit-tap-highlight-color: transparent;
-            box-sizing: border-box;
-        }
-
-        /* Base page surface and mobile-friendly typography */
+        /* Base page surface and clean system font stack */
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(180deg, #eef2f6 0%, #f8fafc 220px, #f8fafc 100%);
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8fafc;
             color: #0f172a;
             margin: 0;
-            padding-top: var(--safe-top);
-            padding-bottom: var(--safe-bottom);
-            padding-left: var(--safe-left);
-            padding-right: var(--safe-right);
-            min-height: 100dvh;
+            padding: 0;
             overflow-x: hidden;
         }
 
@@ -55,8 +30,8 @@
 
         .app-table th,
         .app-table td {
-            padding: 10px 8px;
-            font-size: 13px;
+            padding: 10px 10px;
+            font-size: 13.5px;
             text-align: center !important;
             vertical-align: middle !important;
             border-bottom: 1px solid #e2e8f0;
@@ -70,7 +45,7 @@
         .app-table.detail-mode th,
         .app-table.detail-mode td {
             padding: 7px 6px;
-            font-size: 12px;
+            font-size: 12.5px;
         }
 
         .app-table th {
@@ -85,29 +60,21 @@
             letter-spacing: 0.025em;
         }
 
-        /* Touch-friendly editable inputs (15px-16px on mobile avoids iOS auto-zoom) */
+        /* Centered editable inputs inside table cells */
         .cell-input {
             width: 100%;
-            min-width: 66px;
-            height: 36px;
+            min-width: 60px;
+            height: 32px;
             background: transparent;
             border: 1px solid transparent;
-            border-radius: 8px;
+            border-radius: 6px;
             padding: 2px 6px;
             text-align: center !important;
-            font-size: 15px;
+            font-size: inherit;
             font-weight: 600;
             color: inherit;
             font-variant-numeric: tabular-nums;
-            transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        @media (min-width: 640px) {
-            .cell-input {
-                min-width: 58px;
-                height: 32px;
-                font-size: 13.5px;
-            }
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
         .cell-input:hover {
@@ -124,26 +91,18 @@
 
         /* Compact inputs for Butcher kg and unit price */
         .butcher-sub-input {
-            width: 72px;
-            height: 34px;
+            width: 68px;
+            height: 28px;
             background-color: #ffffff;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            border-radius: 6px;
             padding: 2px 4px;
             text-align: center !important;
-            font-size: 14px;
+            font-size: 12px;
             font-weight: 600;
             color: #0f172a;
             font-variant-numeric: tabular-nums;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        @media (min-width: 640px) {
-            .butcher-sub-input {
-                width: 68px;
-                height: 28px;
-                font-size: 12px;
-            }
         }
 
         .butcher-sub-input:hover {
@@ -162,89 +121,355 @@
             border-left: 2px solid #94a3b8 !important;
         }
 
-        /* Smooth horizontal scroll on mobile tables */
-        .table-scroll-wrap {
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: thin;
+        /* Slide-out drawer smooth transition and high z-index layering */
+        #drawer-backdrop {
+            z-index: 90;
+            transition: opacity 0.2s ease;
+        }
+
+        #drawer-sidebar {
+            z-index: 100;
+            width: 15.5rem;
+            max-width: 80vw;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
     </style>
 </head>
-<body class="min-h-[100dvh] flex flex-col">
+<body class="min-h-screen flex flex-col">
 
     <!-- Toast notification container -->
-    <div id="toast-box" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
+    <div id="toast-box" class="fixed bottom-4 right-4 z-[120] flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- TOP BLACK & GOLD SIGNBOARD HEADER -->
-    <header class="bg-white/75 backdrop-blur-md border-b border-slate-200/90 px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sticky top-0 z-30">
-        <div class="max-w-4xl mx-auto bg-[#111827] border-2 border-[#facc15] rounded-2xl px-4 sm:px-6 py-3 sm:py-4 shadow-md flex flex-row items-center justify-center gap-3 text-left sm:text-center">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#facc15] text-[#111827] flex items-center justify-center shrink-0 shadow-xs">
-                <!-- Flame emblem SVG -->
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-                </svg>
+    <!-- Hidden file input for importing .json backup files -->
+    <input type="file" id="json-backup-file-input" accept=".json,application/json" class="hidden" onchange="handleImportJsonBackup(event)">
+
+    <!-- SLIDE-OUT SIDE DRAWER BACKDROP -->
+    <div id="drawer-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[1px] opacity-0 pointer-events-none"></div>
+
+    <!-- SLIDE-OUT SIDE DRAWER MENU -->
+    <aside id="drawer-sidebar" aria-label="Yan Menü" class="fixed top-0 left-0 bottom-0 bg-[#111827] text-slate-100 border-r-2 border-[#facc15]/60 -translate-x-full flex flex-col justify-between shadow-2xl overflow-y-auto">
+        <div>
+            <!-- Drawer Top Header -->
+            <div class="px-3.5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2 bg-[#0b0f19]">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-[#facc15] text-[#111827] flex items-center justify-center shrink-0">
+                        <!-- Flame emblem SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.6 2.2c.3-.3.8-.1.8.3.2 2.4 1.6 4.1 3.2 5.7 1.8 1.8 3.4 3.8 3.4 6.8 0 4.1-3.3 7-7.5 7S5 19.1 5 15c0-2.5 1.1-4.5 2.4-6 .3-.3.8-.1.8.3 0 1.4.8 2.4 1.9 2.4.2 0 .4-.1.5-.3-.7-2.6.2-5.9 2-9.2z"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-extrabold text-[#facc15] uppercase tracking-wider truncate">Menü</p>
+                </div>
+                <button type="button" id="drawer-close-btn" aria-label="Menüyü Kapat" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition cursor-pointer shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </div>
-            <div class="min-w-0">
-                <h1 class="text-sm sm:text-2xl font-extrabold tracking-wide text-[#facc15] uppercase leading-tight truncate sm:whitespace-normal">
-                    ŞİRİN KÖŞE DÖNER IZGARA SALONU
-                </h1>
-                <p class="text-[11px] sm:text-sm font-semibold text-yellow-200 tracking-wider mt-0.5">
-                    Mehmet Usta'nın Yeri
-                </p>
-            </div>
+
+            <!-- Drawer Navigation Links + JSON Backup Options -->
+            <nav class="p-2.5 space-y-1.5">
+                <button type="button" id="nav-home" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer bg-[#facc15] text-[#111827] shadow-xs">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span class="truncate">Ana Ekran / Tabela</span>
+                </button>
+
+                <button type="button" id="nav-summary" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-200 hover:bg-slate-800/90 hover:text-[#facc15]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <span class="truncate">Özet</span>
+                </button>
+
+                <button type="button" id="nav-finance" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-200 hover:bg-slate-800/90 hover:text-[#facc15]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <span class="truncate">Gelir &amp; Gider Takibi</span>
+                </button>
+
+                <button type="button" id="nav-butcher" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-200 hover:bg-slate-800/90 hover:text-[#facc15]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="truncate">Kasap Takibi</span>
+                </button>
+
+                <button type="button" id="nav-veresiye" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-200 hover:bg-slate-800/90 hover:text-[#facc15]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <span class="truncate">Veresiye Takibi</span>
+                </button>
+
+                <div class="pt-2 mt-2 border-t border-slate-800 space-y-1.5">
+                    <button type="button" id="nav-export-json" onclick="exportJsonBackup()" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-amber-300 hover:bg-slate-800/90 hover:text-[#facc15]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span class="truncate">Yedek İndir (.json)</span>
+                    </button>
+
+                    <button type="button" id="nav-import-json" onclick="triggerImportJsonBackup()" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-emerald-300 hover:bg-slate-800/90 hover:text-emerald-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span class="truncate">Yedek Yükle (.json)</span>
+                    </button>
+                </div>
+            </nav>
         </div>
 
-        <!-- MODULE SWITCHER TABS -->
-        <nav aria-label="Modül Seçimi" class="max-w-md mx-auto mt-3 grid grid-cols-2 gap-1.5 bg-slate-200/85 p-1 rounded-xl border border-slate-300/80">
-            <button type="button" id="tab-btn-finance" onclick="switchModule('finance')" class="py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs">
-                Gelir & Gider Takibi
-            </button>
-            <button type="button" id="tab-btn-butcher" onclick="switchModule('butcher')" class="py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900">
-                Kasap Takibi
-            </button>
-        </nav>
+        <div class="px-3.5 py-3 border-t border-slate-800 text-[11px] text-slate-400">
+            Şirin Köşe Döner Izgara Salonu
+        </div>
+    </aside>
+
+    <!-- TOP APP BAR WITH LEFT-ALIGNED HAMBURGER MENU BUTTON -->
+    <header class="sticky top-0 z-50 bg-[#111827] border-b border-[#facc15]/40 px-3.5 sm:px-6 py-2.5 shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" id="drawer-toggle-btn" aria-label="Menüyü Aç" class="relative z-50 w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 border border-[#facc15]/50 text-[#facc15] flex items-center justify-center transition cursor-pointer shrink-0">
+                    <!-- Three-line hamburger icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <span class="text-xs sm:text-sm font-extrabold tracking-wide text-[#facc15] uppercase truncate">
+                    ŞİRİN KÖŞE DÖNER IZGARA SALONU
+                </span>
+            </div>
+
+            <span id="topbar-active-badge" class="text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-lg bg-[#facc15]/15 text-[#facc15] border border-[#facc15]/40 whitespace-nowrap shrink-0">
+                Ana Ekran / Tabela
+            </span>
+        </div>
     </header>
+
+    <!-- ===================================================================== -->
+    <!-- ANA EKRAN / TABELA (MINIMALIST FLAME LOGO SIGNBOARD ONLY)           -->
+    <!-- ===================================================================== -->
+    <section id="view-home" class="flex-1 w-full bg-[#111827] flex items-center justify-center px-4 sm:px-8 py-8 sm:py-12">
+        <div class="w-full max-w-5xl mx-auto flex items-center justify-center">
+            <div class="w-full bg-[#111827] border-2 border-[#facc15] rounded-3xl px-6 sm:px-12 py-12 sm:py-16 shadow-2xl text-center">
+                <div class="flex flex-col items-center justify-center gap-5 sm:gap-6">
+                    <!-- Flame-only Emblem SVG -->
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-[#facc15] to-amber-500 text-[#111827] flex items-center justify-center shadow-lg border-2 border-yellow-200/80">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none">
+                            <path d="M34.5 7C35.2 6.3 36.4 6.8 36.4 7.8C36.8 14.2 40.6 18.8 44.8 23.1C49.6 28 53 33.4 53 40.5C53 51.27 44.27 59 32.5 59C20.73 59 12 51.27 12 40.5C12 33.8 15 28.4 18.6 24.4C19.3 23.6 20.6 24.1 20.6 25.2C20.6 29.1 22.9 31.8 25.8 31.8C26.4 31.8 26.9 31.4 27.1 30.8C25.2 23.6 27.8 15.2 34.5 7Z" fill="#111827"/>
+                            <path d="M32.5 34.5C36.9 38.2 39.5 41.8 39.5 46.2C39.5 50.34 36.36 53.5 32.5 53.5C28.64 53.5 25.5 50.34 25.5 46.2C25.5 43.3 26.8 40.9 28.7 39.2C28.5 41.4 29.8 42.9 31.6 42.9C33.4 42.9 34.4 40.1 32.5 34.5Z" fill="#facc15"/>
+                        </svg>
+                    </div>
+
+                    <div class="space-y-2 max-w-3xl">
+                        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black tracking-wide text-[#facc15] uppercase leading-tight">
+                            ŞİRİN KÖŞE DÖNER IZGARA SALONU
+                        </h1>
+                        <p class="text-lg sm:text-2xl font-bold text-yellow-100 tracking-wider">
+                            Mehmet Usta'nın Yeri
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ÖZET TAB (ONLY TWO TOP AVERAGE CARDS, DATE RANGE & SVG CHARTS)        -->
+    <!-- ===================================================================== -->
+    <main id="view-summary" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex-col gap-5">
+
+        <!-- Date Range & Quick Period Controls -->
+        <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col gap-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Finansal Özet ve Tarih Analizi</h2>
+                    <p id="summary-range-subtitle" class="text-xs text-slate-500 mt-0.5">Tüm kayıtlar inceleniyor</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="setSummaryQuickRange('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
+                        Tüm Kayıtlar
+                    </button>
+                    <button type="button" onclick="setSummaryQuickRange('W1')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
+                        16-22 Kasım
+                    </button>
+                    <button type="button" onclick="setSummaryQuickRange('W2')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
+                        23-29 Kasım
+                    </button>
+                    <button type="button" onclick="setSummaryQuickRange('W3')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
+                        30 Kasım-6 Aralık
+                    </button>
+                    <button type="button" onclick="setSummaryQuickRange('W4')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
+                        7-13 Aralık
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom Date Range Inputs (supports typing DD.MM.YYYY or YYYY-MM-DD and date picker) -->
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                <div>
+                    <label for="summary-start-date-text" class="block text-xs font-bold text-slate-700 mb-1">
+                        Başlangıç Tarihi (GG.AA.YYYY)
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                        <input
+                            type="text"
+                            id="summary-start-date-text"
+                            placeholder="16.11.2026"
+                            onkeydown="if(event.key==='Enter'){applySummaryCustomRange();}"
+                            onblur="syncSummaryDateFromText('start')"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                        <input
+                            type="date"
+                            id="summary-start-date-picker"
+                            aria-label="Başlangıç Tarihi Seçici"
+                            onchange="syncSummaryDateFromPicker('start')"
+                            class="border border-slate-300 rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 bg-slate-50 cursor-pointer"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label for="summary-end-date-text" class="block text-xs font-bold text-slate-700 mb-1">
+                        Bitiş Tarihi (GG.AA.YYYY)
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                        <input
+                            type="text"
+                            id="summary-end-date-text"
+                            placeholder="11.12.2026"
+                            onkeydown="if(event.key==='Enter'){applySummaryCustomRange();}"
+                            onblur="syncSummaryDateFromText('end')"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                        <input
+                            type="date"
+                            id="summary-end-date-picker"
+                            aria-label="Bitiş Tarihi Seçici"
+                            onchange="syncSummaryDateFromPicker('end')"
+                            class="border border-slate-300 rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 bg-slate-50 cursor-pointer"
+                        >
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 lg:col-span-2">
+                    <button type="button" onclick="applySummaryCustomRange()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg transition cursor-pointer">
+                        Tarih Aralığını Uygula
+                    </button>
+                    <button type="button" onclick="exportSummaryPDF()" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                        PDF İndir
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONLY TWO TOP METRIC CARDS: Günlük Ortalama Net Ciro & Günlük Ortalama Net Kâr -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-amber-50/70 rounded-xl border-2 border-amber-300 p-5 shadow-2xs text-center flex flex-col items-center justify-center">
+                <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-900">Günlük Ortalama Net Ciro</p>
+                <p id="sum-card-daily-avg-ciro" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">0 ₺</p>
+            </div>
+
+            <div class="bg-emerald-50/70 rounded-xl border-2 border-emerald-300 p-5 shadow-2xs text-center flex flex-col items-center justify-center">
+                <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-900">Günlük Ortalama Net Kâr</p>
+                <p id="sum-card-daily-avg-net" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2">0 ₺</p>
+            </div>
+        </section>
+
+        <!-- SVG Charts Grid: Ciro, Gider & Net Kar + Gider Dağılımı (No bottom detail table) -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Ciro, Gider ve Net Kâr Grafiği</h3>
+                        <p class="text-xs text-slate-400">Seçili tarih aralığındaki günlük performans</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+                        <span class="inline-flex items-center gap-1.5 text-slate-800">
+                            <span class="w-3 h-3 rounded-xs bg-blue-600 inline-block"></span> Ciro
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-rose-700">
+                            <span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> Gider
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-emerald-700">
+                            <span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> Net Kâr
+                        </span>
+                    </div>
+                </div>
+                <div id="summary-trend-chart-container" class="w-full overflow-x-auto"></div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between">
+                <div class="mb-3">
+                    <h3 class="text-sm font-extrabold text-slate-900">Gider Dağılımı</h3>
+                    <p id="summary-expense-total-label" class="text-xs text-slate-400">Seçili aralık toplam gideri: 0 ₺</p>
+                </div>
+                <div id="summary-expense-chart-container" class="w-full space-y-2.5"></div>
+            </div>
+        </section>
+    </main>
 
     <!-- ===================================================================== -->
     <!-- MODULE 1: GELİR & GİDER TAKİBİ                                        -->
     <!-- ===================================================================== -->
-    <main id="view-finance" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 flex flex-col gap-4 sm:gap-5">
+    <main id="view-finance" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex-col gap-5">
 
-        <!-- Summary Cards (Only days with CİRO > 0 count toward totals) -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Gün Sayısı</p>
-                <p id="fin-card-days" class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">0 Gün</p>
-                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Cirosu girilmiş aktif günler</p>
+        <!-- Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Gün Sayısı</p>
+                <p id="fin-card-days" class="text-2xl font-extrabold text-slate-800 mt-1">0 Gün</p>
+                <p class="text-xs text-slate-400 mt-1">Cirosu girilmiş aktif günler</p>
             </div>
 
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Gider</p>
-                <p id="fin-card-expense" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">0 ₺</p>
-                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Aktif günlerin toplam gideri</p>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Gider</p>
+                <p id="fin-card-expense" class="text-2xl font-extrabold text-rose-600 mt-1">0 ₺</p>
+                <p class="text-xs text-slate-400 mt-1">Aktif günlerin toplam gideri</p>
             </div>
 
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Ciro</p>
-                <p id="fin-card-ciro" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
-                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Seçili dönem toplam cirosu</p>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Ciro</p>
+                <p id="fin-card-ciro" class="text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
+                <p class="text-xs text-slate-400 mt-1">Seçili dönem toplam cirosu</p>
             </div>
 
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Net Kâr</p>
-                <div class="flex flex-wrap items-baseline justify-center gap-1.5 mt-1">
-                    <p id="fin-card-net" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0 ₺</p>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Net Kâr</p>
+                <div class="flex items-baseline justify-center gap-2 mt-1">
+                    <p id="fin-card-net" class="text-2xl font-extrabold text-emerald-600">0 ₺</p>
                     <span id="fin-card-margin" class="text-xs font-bold text-slate-400">(%0)</span>
                 </div>
-                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Ciro - Toplam Gider</p>
+                <p class="text-xs text-slate-400 mt-1">Ciro - Toplam Gider</p>
             </div>
         </section>
 
         <!-- Period & Day Controls -->
-        <section class="bg-white rounded-xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
+        <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
                 <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2">
                     <label for="period-select" class="text-xs font-bold uppercase text-slate-500">Dönem:</label>
-                    <select id="period-select" onchange="renderFinance()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
+                    <select id="period-select" onchange="renderFinance()" class="bg-transparent text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
                         <option value="ALL">Tüm Zamanlar</option>
                     </select>
                 </div>
@@ -257,15 +482,15 @@
                 </button>
             </div>
 
-            <button type="button" onclick="exportFinanceCSV()" class="w-full sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                Excel / CSV İndir
+            <button type="button" onclick="exportFinancePDF()" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                PDF İndir
             </button>
         </section>
 
-        <!-- Income & Expense Table (4 columns by default, expandable expense detail view) -->
-        <section class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col">
-            <div class="bg-slate-50 border-b border-slate-200 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-                <div class="flex flex-wrap items-center gap-2">
+        <!-- Income & Expense Table -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col">
+            <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
                     <button type="button" id="btn-toggle-details" onclick="toggleExpenseDetails()" class="inline-flex items-center gap-2 bg-white hover:bg-blue-50 text-slate-800 hover:text-blue-700 border border-slate-300 hover:border-blue-300 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer shadow-2xs">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="8" y1="6" x2="21" y2="6"></line>
@@ -288,7 +513,7 @@
                 </span>
             </div>
 
-            <div class="overflow-x-auto table-scroll-wrap">
+            <div class="overflow-x-auto">
                 <table id="main-finance-table" class="app-table">
                     <thead id="fin-table-head"></thead>
                     <tbody id="fin-table-body"></tbody>
@@ -300,41 +525,41 @@
     <!-- ===================================================================== -->
     <!-- MODULE 2: KASAP TAKİBİ                                                -->
     <!-- ===================================================================== -->
-    <main id="view-butcher" class="hidden flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 flex-col gap-4 sm:gap-5">
+    <main id="view-butcher" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex-col gap-5">
 
         <!-- Butcher Summary Cards -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-                <p id="butcher-card-purchased-title" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Alım Tutarı</p>
-                <p id="butcher-card-purchased" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
-                <p id="butcher-card-purchased-sub" class="text-[11px] sm:text-xs text-slate-400 mt-1">Tüm zamanlar toplam ürün alımı</p>
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
+                <p id="butcher-card-purchased-title" class="text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Alım Tutarı</p>
+                <p id="butcher-card-purchased" class="text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
+                <p id="butcher-card-purchased-sub" class="text-xs text-slate-400 mt-1">Tüm zamanlar toplam ürün alımı</p>
             </div>
 
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs text-center">
-                <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Ödenen Toplam Para</p>
-                <p id="butcher-card-paid" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">0 ₺</p>
-                <p id="butcher-card-paid-sub" class="text-[11px] sm:text-xs text-slate-400 mt-1">Tüm zamanlar kasaba yapılan ödeme</p>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Ödenen Toplam Para</p>
+                <p id="butcher-card-paid" class="text-2xl font-extrabold text-emerald-600 mt-1">0 ₺</p>
+                <p id="butcher-card-paid-sub" class="text-xs text-slate-400 mt-1">Tüm zamanlar kasaba yapılan ödeme</p>
             </div>
 
-            <div class="bg-amber-50/70 rounded-xl border-2 border-amber-300 p-3.5 sm:p-4 shadow-2xs text-center">
-                <p id="butcher-card-balance-title" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-800">Kalan Borç</p>
-                <p id="butcher-card-balance" class="text-xl sm:text-2xl font-extrabold text-rose-700 mt-1">0 ₺</p>
-                <p id="butcher-card-balance-sub" class="text-[11px] sm:text-xs text-amber-700/80 mt-1">Başlangıç Borcu + Toplam Alım - Toplam Ödeme</p>
+            <div class="bg-amber-50/70 rounded-xl border-2 border-amber-300 p-4 shadow-2xs text-center">
+                <p id="butcher-card-balance-title" class="text-xs font-bold uppercase tracking-wider text-amber-800">Kalan Borç</p>
+                <p id="butcher-card-balance" class="text-2xl font-extrabold text-rose-700 mt-1">0 ₺</p>
+                <p id="butcher-card-balance-sub" class="text-xs text-amber-700/80 mt-1">Başlangıç Borcu + Toplam Alım - Toplam Ödeme</p>
             </div>
         </section>
 
-        <!-- Butcher Controls: Period Selector, Compact Başlangıç Borcu Box, Add Row, Add Product -->
-        <section class="bg-white rounded-xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
+        <!-- Butcher Controls -->
+        <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
                 <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2">
                     <label for="butcher-period-select" class="text-xs font-bold uppercase text-slate-500">Dönem:</label>
-                    <select id="butcher-period-select" onchange="renderButcher()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
+                    <select id="butcher-period-select" onchange="renderButcher()" class="bg-transparent text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
                         <option value="ALL">Tüm Zamanlar</option>
                     </select>
                 </div>
 
                 <!-- Compact inline Başlangıç Borcu input -->
-                <div class="flex items-center gap-1.5 bg-amber-50/80 border border-amber-300 rounded-lg px-2.5 py-1.5" title="Kasaba olan başlangıç borcu (tek seferlik giriş veya düzenleme)">
+                <div class="flex items-center gap-1.5 bg-amber-50/80 border border-amber-300 rounded-lg px-2.5 py-1.5" title="Kasaba olan başlangıç borcu">
                     <label for="butcher-inline-initial" class="text-xs font-bold text-amber-900 whitespace-nowrap cursor-pointer">Başlangıç Borcu</label>
                     <input
                         type="text"
@@ -345,7 +570,7 @@
                         onfocus="handleCellFocus(this)"
                         onblur="handleButcherInlineInitialBlur(this)"
                         onkeydown="handleCellKeydown(event, this)"
-                        class="w-24 h-8 sm:h-7 bg-white border border-amber-300 rounded-md px-2 text-sm sm:text-xs font-extrabold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-amber-400"
+                        class="w-24 h-7 bg-white border border-amber-300 rounded-md px-2 text-xs font-extrabold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-amber-400"
                     >
                     <span class="text-xs font-bold text-amber-900">₺</span>
                 </div>
@@ -358,14 +583,14 @@
                 </button>
             </div>
 
-            <button type="button" onclick="exportButcherCSV()" class="w-full sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                Kasap Excel / CSV İndir
+            <button type="button" onclick="exportButcherPDF()" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                PDF İndir
             </button>
         </section>
 
-        <!-- Butcher Table (No per-row remaining debt column) -->
-        <section class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
-            <div class="overflow-x-auto table-scroll-wrap">
+        <!-- Butcher Table -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
+            <div class="overflow-x-auto">
                 <table class="app-table">
                     <thead id="butcher-table-head"></thead>
                     <tbody id="butcher-table-body"></tbody>
@@ -375,11 +600,74 @@
     </main>
 
     <!-- ===================================================================== -->
+    <!-- MODULE 3: VERESİYE TAKİBİ                                             -->
+    <!-- ===================================================================== -->
+    <main id="view-veresiye" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex-col gap-5">
+
+        <!-- Business Summary Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Yemek (Borç)</p>
+                <p id="veresiye-card-meal" class="text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
+                <p class="text-xs text-slate-400 mt-1">Verilen veresiye yemek tutarı</p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Ödeme</p>
+                <p id="veresiye-card-paid" class="text-2xl font-extrabold text-emerald-600 mt-1">0 ₺</p>
+                <p class="text-xs text-slate-400 mt-1">İşletmeden tahsil edilen tutar</p>
+            </div>
+
+            <div class="bg-amber-50/70 rounded-xl border-2 border-amber-300 p-4 shadow-2xs text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-800">Kalan Borç</p>
+                <p id="veresiye-card-balance" class="text-2xl font-extrabold text-rose-700 mt-1">0 ₺</p>
+                <p id="veresiye-card-balance-sub" class="text-xs text-amber-700/80 mt-1">Başlangıç Borcu + Yemek - Ödeme</p>
+            </div>
+        </section>
+
+        <!-- Business Buttons + Add Business + Small Başlangıç Borcu -->
+        <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col gap-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="openModal('modal-veresiye-add-biz')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                        + Yeni İşletme Ekle
+                    </button>
+
+                    <!-- Small inline Başlangıç Borcu input -->
+                    <div id="veresiye-inline-initial-box" class="flex items-center gap-1.5 bg-amber-50/80 border border-amber-300 rounded-lg px-2.5 py-1.5" title="Seçili işletmenin başlangıç borcu">
+                        <label for="veresiye-inline-initial" class="text-xs font-bold text-amber-900 whitespace-nowrap cursor-pointer">Başlangıç Borcu</label>
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            id="veresiye-inline-initial"
+                            value="0"
+                            data-raw="0"
+                            onfocus="handleCellFocus(this)"
+                            onblur="handleVeresiyeInlineInitialBlur(this)"
+                            onkeydown="handleCellKeydown(event, this)"
+                            class="w-24 h-7 bg-white border border-amber-300 rounded-md px-2 text-xs font-extrabold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-amber-400"
+                        >
+                        <span class="text-xs font-bold text-amber-900">₺</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clickable Business Buttons (Only Business Name, No Debt Numbers or Helper Text) -->
+            <div class="pt-2 border-t border-slate-100">
+                <div id="veresiye-business-buttons" class="flex flex-wrap items-center gap-2"></div>
+            </div>
+        </section>
+
+        <!-- Toggleable Business Detail Panel (Empty when closed, no warning text) -->
+        <section id="veresiye-detail-panel" class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden"></section>
+    </main>
+
+    <!-- ===================================================================== -->
     <!-- MODALS                                                                -->
     <!-- ===================================================================== -->
 
     <!-- Modal: Add Single Day (Finance) -->
-    <div id="modal-add-day" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div id="modal-add-day" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
             <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Gün Ekle</h2>
             <div class="space-y-3">
@@ -400,15 +688,15 @@
     </div>
 
     <!-- Modal: Generate Days for a Month (Finance) -->
-    <div id="modal-gen-month" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div id="modal-gen-month" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
             <h2 class="text-base font-bold text-slate-900 mb-3">Ayın Günlerini Oluştur</h2>
             <div class="grid grid-cols-2 gap-3 mb-3">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Yıl</label>
                     <select id="inp-gen-year" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm">
-                        <option value="2026">2026</option>
-                        <option value="2027" selected>2027</option>
+                        <option value="2026" selected>2026</option>
+                        <option value="2027">2027</option>
                         <option value="2028">2028</option>
                     </select>
                 </div>
@@ -426,7 +714,7 @@
                         <option value="9">Eylül</option>
                         <option value="10">Ekim</option>
                         <option value="11">Kasım</option>
-                        <option value="12">Aralık</option>
+                        <option value="12" selected>Aralık</option>
                     </select>
                 </div>
             </div>
@@ -442,7 +730,7 @@
     </div>
 
     <!-- Modal: Add Expense Column (Finance) -->
-    <div id="modal-add-col" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div id="modal-add-col" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
             <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Gider Başlığı Ekle</h2>
             <div class="space-y-3">
@@ -466,8 +754,8 @@
         </div>
     </div>
 
-    <!-- Modal: Edit Expense Column & Bulk Update (Finance) -->
-    <div id="modal-edit-col" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <!-- Modal: Edit Expense Column, Bulk Update & "Bu tarihten itibaren uygula" -->
+    <div id="modal-edit-col" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
             <h2 class="text-base font-bold text-slate-900 mb-3">Gider Sütununu Düzenle</h2>
             <input type="hidden" id="edit-col-key">
@@ -479,11 +767,27 @@
                         <button type="button" onclick="handleRenameColumn()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">Kaydet</button>
                     </div>
                 </div>
-                <div class="pt-3 border-t border-slate-200">
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Seçili Dönemdeki Tüm Günlere Toplu Tutar Ata</label>
+                <div class="pt-3 border-t border-slate-200 space-y-2.5">
+                    <label class="block text-xs font-semibold text-slate-700">Toplu Tutar Güncelle (₺)</label>
                     <div class="flex gap-2">
-                        <input type="number" id="edit-col-bulk-val" placeholder="Örn: 350" step="any" class="flex-1 border border-slate-300 rounded-lg px-3 py-1.5 text-sm">
-                        <button type="button" onclick="handleBulkUpdateColumn()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">Uygula</button>
+                        <input type="number" id="edit-col-bulk-val" placeholder="Örn: 8500" step="any" class="flex-1 border border-slate-300 rounded-lg px-3 py-1.5 text-sm">
+                        <button type="button" onclick="handleBulkUpdateColumn()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg cursor-pointer">Uygula</button>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                        <label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+                            <input type="checkbox" id="edit-col-apply-from-date" onchange="toggleFinanceColEffectiveDateInput()" class="rounded border-slate-300 text-blue-600">
+                            <span>Bu tarihten itibaren uygula</span>
+                        </label>
+                        <div id="finance-col-effective-date-wrap" class="hidden">
+                            <label for="edit-col-effective-date" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                                Başlangıç Tarihi (Seçilen tarih ve sonrası güncellenir, öncekiler korunur)
+                            </label>
+                            <input type="date" id="edit-col-effective-date" class="w-full border border-slate-300 bg-white rounded-lg px-2.5 py-1.5 text-xs font-semibold">
+                        </div>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">
+                            İşaretlenmezse seçili dönemdeki tüm günlere uygulanır.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -494,8 +798,8 @@
         </div>
     </div>
 
-    <!-- Modal: Delete Confirmation (Shared) -->
-    <div id="modal-confirm-delete" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <!-- Modal: Delete Confirmation -->
+    <div id="modal-confirm-delete" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
             <h2 class="text-base font-bold text-slate-900 mb-2">Kaydı Sil</h2>
             <p id="confirm-delete-text" class="text-sm text-slate-600 mb-5"></p>
@@ -509,7 +813,7 @@
     </div>
 
     <!-- Modal: Add Butcher Date / Transaction -->
-    <div id="modal-butcher-add-row" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div id="modal-butcher-add-row" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
             <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Tarih / İşlem Ekle</h2>
             <div class="space-y-3">
@@ -530,7 +834,7 @@
     </div>
 
     <!-- Modal: Add Butcher Product -->
-    <div id="modal-butcher-add-prod" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div id="modal-butcher-add-prod" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
             <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Ürün Ekle</h2>
             <div class="space-y-3">
@@ -551,7 +855,7 @@
     </div>
 
     <!-- Modal: Edit Butcher Product Header, Unit Price & "Bu tarihten itibaren uygula" -->
-    <div id="modal-butcher-edit-prod" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div id="modal-butcher-edit-prod" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
             <h2 id="edit-butcher-prod-modal-title" class="text-base font-bold text-slate-900 uppercase mb-3">Ürün Ayarları</h2>
             <input type="hidden" id="edit-butcher-prod-key">
@@ -590,67 +894,45 @@
         </div>
     </div>
 
+    <!-- Modal: Add Business Account (Veresiye) -->
+    <div id="modal-veresiye-add-biz" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-3">Yeni İşletme Ekle</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">İşletme Adı (Örn: Demir Otomotiv)</label>
+                    <input type="text" id="inp-veresiye-biz-name" placeholder="Demir Otomotiv" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Başlangıç Borcu (₺)</label>
+                    <input type="number" id="inp-veresiye-biz-initial" value="0" min="0" step="any" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" onclick="closeModal('modal-veresiye-add-biz')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
+                <button type="button" onclick="handleAddVeresiyeBusiness()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Ekle</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         /* =========================================================================
-           0. PWA MANIFEST & YELLOW-BLACK FLAME ICON SETUP (ANDROID & IOS)
+           1. SHARED HELPERS, DRAWER NAVIGATION, JSON BACKUP & PDF GENERATOR
            ========================================================================= */
-        (function setupPWAIdentity() {
-            try {
-                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                    <rect width="512" height="512" rx="112" fill="#111827"/>
-                    <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#facc15" stroke-width="14"/>
-                    <g transform="translate(88, 88) scale(14)" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-                    </g>
-                </svg>`;
-                const iconUrl = 'data:image/svg+xml,' + encodeURIComponent(svgIcon);
-
-                const appleTouchLink = document.createElement('link');
-                appleTouchLink.rel = 'apple-touch-icon';
-                appleTouchLink.href = iconUrl;
-                document.head.appendChild(appleTouchLink);
-
-                const manifestData = {
-                    name: 'Şirin Köşe Döner Izgara Salonu',
-                    short_name: 'Şirin Köşe Döner Izgara Salonu',
-                    start_url: '.',
-                    scope: '.',
-                    display: 'standalone',
-                    background_color: '#f8fafc',
-                    theme_color: '#111827',
-                    orientation: 'portrait-primary',
-                    icons: [
-                        {
-                            src: iconUrl,
-                            sizes: '512x512',
-                            type: 'image/svg+xml',
-                            purpose: 'any maskable'
-                        }
-                    ]
-                };
-
-                const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-                const manifestUrl = URL.createObjectURL(manifestBlob);
-                const manifestLink = document.createElement('link');
-                manifestLink.rel = 'manifest';
-                manifestLink.href = manifestUrl;
-                document.head.appendChild(manifestLink);
-            } catch (err) {
-                console.error('PWA manifest kurulumu atlandı:', err);
-            }
-        })();
-
-        /* =========================================================================
-           1. SHARED HELPERS & PERSISTENCE KEYS
-           ========================================================================= */
-        const FINANCE_STORAGE_KEY = 'sirin_kose_mehmet_usta_finance_v1';
-        const BUTCHER_STORAGE_KEY = 'sirin_kose_mehmet_usta_butcher_v1';
+        const FINANCE_STORAGE_KEY = 'sirin_kose_mehmet_usta_finance_v2';
+        const BUTCHER_STORAGE_KEY = 'sirin_kose_mehmet_usta_butcher_v2';
+        const VERESİYE_STORAGE_KEY = 'sirin_kose_mehmet_usta_veresiye_v2';
 
         const MONTH_NAMES = {
             '01': 'Ocak', '02': 'Şubat', '03': 'Mart', '04': 'Nisan',
             '05': 'Mayıs', '06': 'Haziran', '07': 'Temmuz', '08': 'Ağustos',
             '09': 'Eylül', '10': 'Ekim', '11': 'Kasım', '12': 'Aralık'
         };
+
+        const TURKISH_MONTH_LABELS_NOMINATIVE = [
+            'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+            'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+        ];
 
         function formatNumber(num) {
             const val = Number(num) || 0;
@@ -665,9 +947,58 @@
         }
 
         function isoToTurkishDate(iso) {
-            const parts = iso.split('-');
+            const parts = String(iso || '').split('-');
             if (parts.length !== 3) return iso;
             return `${parts[2]}.${parts[1]}.${parts[0]}`;
+        }
+
+        /**
+         * Parses user input in DD.MM.YYYY or YYYY-MM-DD into YYYY-MM-DD ISO string.
+         */
+        function parseFlexibleDateToIso(rawVal) {
+            const trimmed = String(rawVal || '').trim();
+            if (!trimmed) return '';
+            if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+                return trimmed;
+            }
+            const dotMatch = trimmed.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+            if (dotMatch) {
+                const dd = dotMatch[1].padStart(2, '0');
+                const mm = dotMatch[2].padStart(2, '0');
+                const yyyy = dotMatch[3];
+                return `${yyyy}-${mm}-${dd}`;
+            }
+            return '';
+        }
+
+        function parseIsoDateLocal(isoStr) {
+            const parts = String(isoStr || '').split('-').map(Number);
+            if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) {
+                return new Date();
+            }
+            return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+        }
+
+        function formatDateToIso(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        /**
+         * Safely transliterates Turkish diacritics for standard Helvetica PDF output.
+         */
+        function toPdfSafeText(str) {
+            return String(str ?? '')
+                .replace(/ğ/g, 'g').replace(/Ğ/g, 'G')
+                .replace(/ü/g, 'u').replace(/Ü/g, 'U')
+                .replace(/ş/g, 's').replace(/Ş/g, 'S')
+                .replace(/ı/g, 'i').replace(/İ/g, 'I')
+                .replace(/ö/g, 'o').replace(/Ö/g, 'O')
+                .replace(/ç/g, 'c').replace(/Ç/g, 'C')
+                .replace(/₺/g, 'TL')
+                .replace(/—/g, '-');
         }
 
         function showToast(message) {
@@ -683,51 +1014,304 @@
                     setTimeout(() => toast.remove(), 300);
                 }, 2200);
             } catch (err) {
-                console.error('Toast error:', err);
+                console.error('Toast hatası:', err);
             }
         }
 
-        function switchModule(moduleName) {
-            const finView = document.getElementById('view-finance');
-            const butView = document.getElementById('view-butcher');
-            const finBtn = document.getElementById('tab-btn-finance');
-            const butBtn = document.getElementById('tab-btn-butcher');
+        /**
+         * Exports all localStorage application state as a downloadable .json backup file.
+         */
+        function exportJsonBackup() {
+            try {
+                saveFinanceState();
+                saveButcherState();
+                saveVeresiyeState();
 
-            if (moduleName === 'butcher') {
-                finView.classList.add('hidden');
-                butView.classList.remove('hidden');
-                butView.classList.add('flex');
+                const payload = {
+                    app: 'SirinKoseDonerIzgaraSalonu',
+                    version: 2,
+                    exportedAt: new Date().toISOString(),
+                    data: {
+                        [FINANCE_STORAGE_KEY]: financeState,
+                        [BUTCHER_STORAGE_KEY]: butcherState,
+                        [VERESİYE_STORAGE_KEY]: veresiyeState
+                    }
+                };
 
-                butBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs';
-                finBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
-                renderButcher();
-            } else {
-                butView.classList.add('hidden');
-                butView.classList.remove('flex');
-                finView.classList.remove('hidden');
+                const jsonStr = JSON.stringify(payload, null, 2);
+                const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const stamp = new Date().toISOString().slice(0, 10);
 
-                finBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs';
-                butBtn.className = 'py-2.5 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `Sirin_Kose_Yedek_${stamp}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+                closeDrawer();
+                showToast('Yedek (.json) dosyası indirildi.');
+            } catch (err) {
+                console.error('JSON yedek dışa aktarma hatası:', err);
+                showToast('Yedek dosyası indirilemedi.');
+            }
+        }
+
+        /**
+         * Opens the hidden file input to pick a .json backup file.
+         */
+        function triggerImportJsonBackup() {
+            const fileInput = document.getElementById('json-backup-file-input');
+            if (!fileInput) return;
+            fileInput.value = '';
+            fileInput.click();
+        }
+
+        /**
+         * Restores finance, butcher, and veresiye state from an uploaded .json file.
+         */
+        function handleImportJsonBackup(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(String(e.target?.result || ''));
+                    const source = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+
+                    const nextFinance = source[FINANCE_STORAGE_KEY] || source.finance;
+                    const nextButcher = source[BUTCHER_STORAGE_KEY] || source.butcher;
+                    const nextVeresiye = source[VERESİYE_STORAGE_KEY] || source.veresiye;
+
+                    let restoredAny = false;
+
+                    if (nextFinance && Array.isArray(nextFinance.columns) && Array.isArray(nextFinance.rows)) {
+                        financeState = nextFinance;
+                        saveFinanceState();
+                        restoredAny = true;
+                    }
+
+                    if (nextButcher && Array.isArray(nextButcher.products) && Array.isArray(nextButcher.entries)) {
+                        butcherState = nextButcher;
+                        saveButcherState();
+                        restoredAny = true;
+                    }
+
+                    if (nextVeresiye && Array.isArray(nextVeresiye.businesses)) {
+                        veresiyeState = {
+                            openBusinessId: nextVeresiye.openBusinessId || null,
+                            lastSelectedBusinessId: nextVeresiye.lastSelectedBusinessId || nextVeresiye.businesses[0]?.id || null,
+                            viewMode: nextVeresiye.viewMode || 'weekly',
+                            selectedWeekKey: nextVeresiye.selectedWeekKey || '',
+                            selectedMonthKey: nextVeresiye.selectedMonthKey || '',
+                            businesses: nextVeresiye.businesses
+                        };
+                        saveVeresiyeState();
+                        restoredAny = true;
+                    }
+
+                    if (!restoredAny) {
+                        showToast('Geçersiz yedek dosyası formatı.');
+                        return;
+                    }
+
+                    summaryRangeState.startIso = '';
+                    summaryRangeState.endIso = '';
+                    initSummaryRangeIfNeeded();
+                    renderSummary();
+                    renderFinance();
+                    renderButcher();
+                    renderVeresiye();
+
+                    closeDrawer();
+                    showToast('Yedek (.json) başarıyla yüklendi.');
+                } catch (err) {
+                    console.error('JSON yedek yükleme hatası:', err);
+                    showToast('JSON dosyası okunamadı.');
+                }
+            };
+            reader.readAsText(file, 'utf-8');
+        }
+
+        function openDrawer() {
+            const sidebar = document.getElementById('drawer-sidebar');
+            const backdrop = document.getElementById('drawer-backdrop');
+            if (sidebar) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+            }
+            if (backdrop) {
+                backdrop.classList.remove('opacity-0', 'pointer-events-none');
+                backdrop.classList.add('opacity-100', 'pointer-events-auto');
+            }
+        }
+
+        function closeDrawer() {
+            const sidebar = document.getElementById('drawer-sidebar');
+            const backdrop = document.getElementById('drawer-backdrop');
+            if (sidebar) {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+            }
+            if (backdrop) {
+                backdrop.classList.add('opacity-0', 'pointer-events-none');
+                backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        }
+
+        function showView(viewName) {
+            const views = {
+                home: document.getElementById('view-home'),
+                summary: document.getElementById('view-summary'),
+                finance: document.getElementById('view-finance'),
+                butcher: document.getElementById('view-butcher'),
+                veresiye: document.getElementById('view-veresiye')
+            };
+
+            const badgeLabels = {
+                home: 'Ana Ekran / Tabela',
+                summary: 'Özet',
+                finance: 'Gelir & Gider Takibi',
+                butcher: 'Kasap Takibi',
+                veresiye: 'Veresiye Takibi'
+            };
+
+            Object.entries(views).forEach(([key, el]) => {
+                if (!el) return;
+                if (key === viewName) {
+                    el.classList.remove('hidden');
+                    if (key !== 'home') {
+                        el.classList.add('flex');
+                    }
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+
+            const navIds = {
+                home: 'nav-home',
+                summary: 'nav-summary',
+                finance: 'nav-finance',
+                butcher: 'nav-butcher',
+                veresiye: 'nav-veresiye'
+            };
+
+            Object.entries(navIds).forEach(([key, btnId]) => {
+                const btn = document.getElementById(btnId);
+                if (!btn) return;
+                if (key === viewName) {
+                    btn.className = 'w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer bg-[#facc15] text-[#111827] shadow-xs';
+                } else {
+                    btn.className = 'w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-200 hover:bg-slate-800/90 hover:text-[#facc15]';
+                }
+            });
+
+            const topBadge = document.getElementById('topbar-active-badge');
+            if (topBadge) {
+                topBadge.textContent = badgeLabels[viewName] || 'Ana Ekran / Tabela';
+            }
+
+            if (viewName === 'summary') {
+                renderSummary();
+            } else if (viewName === 'finance') {
                 renderFinance();
+            } else if (viewName === 'butcher') {
+                renderButcher();
+            } else if (viewName === 'veresiye') {
+                renderVeresiye();
+            }
+        }
+
+        function selectDrawerModule(moduleName) {
+            showView(moduleName);
+            closeDrawer();
+        }
+
+        function downloadReportPDF({ moduleTitle, periodLabel, summaryLine, headers, rows, filename, landscape = false }) {
+            try {
+                const jspdfLib = window.jspdf;
+                if (!jspdfLib || typeof jspdfLib.jsPDF !== 'function') {
+                    showToast('PDF kütüphanesi yüklenemedi.');
+                    return false;
+                }
+
+                const doc = new jspdfLib.jsPDF({
+                    orientation: landscape ? 'landscape' : 'portrait',
+                    unit: 'pt',
+                    format: 'a4'
+                });
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(14);
+                doc.setTextColor(17, 24, 39);
+                doc.text(toPdfSafeText("Sirin Kose Doner Izgara Salonu - Mehmet Usta'nin Yeri"), 36, 38);
+
+                doc.setFontSize(11);
+                doc.setTextColor(30, 64, 175);
+                doc.text(toPdfSafeText(`${moduleTitle}  |  ${periodLabel}`), 36, 56);
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(9.5);
+                doc.setTextColor(55, 65, 81);
+                doc.text(toPdfSafeText(summaryLine), 36, 74);
+
+                const safeHeaders = headers.map(h => toPdfSafeText(h));
+                const safeRows = rows.map(r => r.map(cell => toPdfSafeText(cell)));
+
+                if (typeof doc.autoTable === 'function') {
+                    doc.autoTable({
+                        head: [safeHeaders],
+                        body: safeRows,
+                        startY: 88,
+                        styles: {
+                            font: 'helvetica',
+                            fontSize: landscape ? 7.5 : 9,
+                            cellPadding: 4,
+                            halign: 'center',
+                            valign: 'middle',
+                            textColor: [15, 23, 42]
+                        },
+                        headStyles: {
+                            fillColor: [17, 24, 39],
+                            textColor: [250, 204, 21],
+                            fontStyle: 'bold'
+                        },
+                        alternateRowStyles: {
+                            fillColor: [248, 250, 252]
+                        },
+                        margin: { left: 30, right: 30 }
+                    });
+                }
+
+                doc.save(filename);
+                return true;
+            } catch (err) {
+                console.error('PDF oluşturma hatası:', err);
+                showToast('PDF oluşturulurken bir hata oluştu.');
+                return false;
             }
         }
 
         /* =========================================================================
-           2. MODULE 1: GELİR & GİDER TAKİBİ
+           2. MODULE 1: GELİR & GİDER TAKİBİ (23 DAYS FROM 16.11.2026 TO 11.12.2026)
            ========================================================================= */
         const DEFAULT_FINANCE_COLUMNS = [
             { key: 'et', label: 'ET', defaultVal: 8000 },
             { key: 'tavuk', label: 'TAVUK', defaultVal: 1500 },
             { key: 'ekmek', label: 'EKMEK', defaultVal: 500 },
-            { key: 'lavas', label: 'LAVAŞ', defaultVal: 400 },
-            { key: 'komur', label: 'KÖMÜR', defaultVal: 300 },
-            { key: 'maas', label: 'MAAŞ', defaultVal: 7000 },
+            { key: 'lavas', label: 'LAVAS', defaultVal: 400 },
+            { key: 'komur', label: 'KOMUR', defaultVal: 300 },
+            { key: 'maas', label: 'MAAS', defaultVal: 7000 },
             { key: 'market', label: 'MARKET', defaultVal: 1000 },
             { key: 'ambalaj', label: 'AMBALAJ', defaultVal: 400 },
             { key: 'ttlitemz', label: 'TTLI.TEMZ', defaultVal: 500 },
-            { key: 'kira', label: 'KİRA', defaultVal: 3900 },
+            { key: 'kira', label: 'KIRA', defaultVal: 3900 },
             { key: 'muhasebe', label: 'MUHASEBE', defaultVal: 2300 },
-            { key: 'esd', label: 'E - S - D', defaultVal: 700 }
+            { key: 'esd', label: 'E-S-D', defaultVal: 700 }
         ];
 
         const INITIAL_FINANCE_DAYS = [
@@ -785,7 +1369,7 @@
                     return initial;
                 }
                 const parsed = JSON.parse(raw);
-                if (!parsed || !Array.isArray(parsed.columns) || !Array.isArray(parsed.rows)) {
+                if (!parsed || !Array.isArray(parsed.columns) || parsed.columns.length === 0 || !Array.isArray(parsed.rows) || parsed.rows.length === 0) {
                     const initial = buildInitialFinanceState();
                     localStorage.setItem(FINANCE_STORAGE_KEY, JSON.stringify(initial));
                     return initial;
@@ -828,6 +1412,8 @@
             const modeBadge = document.getElementById('table-mode-badge');
             const tableEl = document.getElementById('main-finance-table');
 
+            if (!toggleBtn || !toggleText || !addColBtn || !modeBadge || !tableEl) return;
+
             if (showExpenseDetails) {
                 toggleText.textContent = 'Gider Detaylarını Kapat';
                 toggleBtn.classList.remove('bg-white', 'text-slate-800', 'border-slate-300');
@@ -851,6 +1437,7 @@
 
         function syncPeriodSelect() {
             const select = document.getElementById('period-select');
+            if (!select) return;
             const current = select.value || 'ALL';
             const periods = new Set();
 
@@ -872,7 +1459,7 @@
         }
 
         function getFilteredFinanceRows() {
-            const selectedPeriod = document.getElementById('period-select').value;
+            const selectedPeriod = document.getElementById('period-select')?.value || 'ALL';
             return financeState.rows
                 .filter(row => selectedPeriod === 'ALL' || row.iso.startsWith(selectedPeriod))
                 .sort((a, b) => a.iso.localeCompare(b.iso));
@@ -881,7 +1468,7 @@
         function calculateRowExpense(row) {
             let total = 0;
             financeState.columns.forEach(col => {
-                total += Number(row.expenses[col.key]) || 0;
+                total += Number(row.expenses && row.expenses[col.key]) || 0;
             });
             return total;
         }
@@ -891,6 +1478,8 @@
 
             const thead = document.getElementById('fin-table-head');
             const tbody = document.getElementById('fin-table-body');
+            if (!thead || !tbody) return;
+
             const rows = getFilteredFinanceRows();
 
             let headHtml = `<tr>`;
@@ -899,7 +1488,7 @@
             if (showExpenseDetails) {
                 financeState.columns.forEach(col => {
                     headHtml += `
-                        <th onclick="openEditColModal('${col.key}')" title="Başlığı düzenlemek veya toplu değer atamak için tıklayın" class="cursor-pointer hover:bg-slate-200 transition whitespace-nowrap">
+                        <th onclick="openEditColModal('${col.key}')" title="Başlığı düzenlemek veya tarih bazlı/toplu tutar atamak için tıklayın" class="cursor-pointer hover:bg-slate-200 transition whitespace-nowrap">
                             ${col.label}
                         </th>
                     `;
@@ -959,7 +1548,7 @@
 
                 if (showExpenseDetails) {
                     financeState.columns.forEach(col => {
-                        const val = Number(row.expenses[col.key]) || 0;
+                        const val = Number(row.expenses && row.expenses[col.key]) || 0;
                         bodyHtml += `
                             <td class="!p-1">
                                 <input
@@ -1016,7 +1605,7 @@
 
             const netCardEl = document.getElementById('fin-card-net');
             netCardEl.textContent = `${formatNumber(totalNet)} ₺`;
-            netCardEl.className = `text-xl sm:text-2xl font-extrabold ${totalNet >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+            netCardEl.className = `text-2xl font-extrabold ${totalNet >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
 
             const margin = totalCiro > 0 ? ((totalNet / totalCiro) * 100).toFixed(1) : '0';
             document.getElementById('fin-card-margin').textContent = `(%${margin})`;
@@ -1039,6 +1628,7 @@
             const newValue = parseTurkishNumber(input.value);
             const row = financeState.rows.find(r => r.id === rowId);
             if (row) {
+                if (!row.expenses) row.expenses = {};
                 row.expenses[colKey] = newValue;
                 saveFinanceState();
                 renderFinance();
@@ -1141,6 +1731,7 @@
             const key = 'col_' + Date.now();
             financeState.columns.push({ key, label, defaultVal });
             financeState.rows.forEach(row => {
+                if (!row.expenses) row.expenses = {};
                 row.expenses[key] = applyExisting ? defaultVal : 0;
             });
 
@@ -1159,7 +1750,28 @@
             document.getElementById('edit-col-key').value = col.key;
             document.getElementById('edit-col-label').value = col.label;
             document.getElementById('edit-col-bulk-val').value = '';
+
+            const fromDateCheckbox = document.getElementById('edit-col-apply-from-date');
+            if (fromDateCheckbox) fromDateCheckbox.checked = false;
+
+            const dateWrap = document.getElementById('finance-col-effective-date-wrap');
+            if (dateWrap) dateWrap.classList.add('hidden');
+
+            const dateInput = document.getElementById('edit-col-effective-date');
+            if (dateInput) dateInput.value = '2026-12-12';
+
             openModal('modal-edit-col');
+        }
+
+        function toggleFinanceColEffectiveDateInput() {
+            const checkbox = document.getElementById('edit-col-apply-from-date');
+            const dateWrap = document.getElementById('finance-col-effective-date-wrap');
+            if (!checkbox || !dateWrap) return;
+            if (checkbox.checked) {
+                dateWrap.classList.remove('hidden');
+            } else {
+                dateWrap.classList.add('hidden');
+            }
         }
 
         function handleRenameColumn() {
@@ -1183,12 +1795,33 @@
             if (rawInput === '') return;
 
             const newVal = parseFloat(rawInput) || 0;
+            const col = financeState.columns.find(c => c.key === key);
+            const fromDateCheckbox = document.getElementById('edit-col-apply-from-date');
+            const effectiveDate = document.getElementById('edit-col-effective-date')?.value || '';
+
+            if (fromDateCheckbox && fromDateCheckbox.checked && effectiveDate) {
+                let updatedCount = 0;
+                financeState.rows.forEach(row => {
+                    if (row.iso >= effectiveDate) {
+                        if (!row.expenses) row.expenses = {};
+                        row.expenses[key] = newVal;
+                        updatedCount++;
+                    }
+                });
+                if (col) col.defaultVal = newVal;
+                saveFinanceState();
+                closeModal('modal-edit-col');
+                renderFinance();
+                showToast(`${isoToTurkishDate(effectiveDate)} tarihinden itibaren ${updatedCount} gün güncellendi.`);
+                return;
+            }
+
             const targetRows = getFilteredFinanceRows();
             targetRows.forEach(row => {
+                if (!row.expenses) row.expenses = {};
                 row.expenses[key] = newVal;
             });
 
-            const col = financeState.columns.find(c => c.key === key);
             if (col) col.defaultVal = newVal;
 
             saveFinanceState();
@@ -1204,7 +1837,9 @@
             }
             const key = document.getElementById('edit-col-key').value;
             financeState.columns = financeState.columns.filter(c => c.key !== key);
-            financeState.rows.forEach(row => delete row.expenses[key]);
+            financeState.rows.forEach(row => {
+                if (row.expenses) delete row.expenses[key];
+            });
 
             saveFinanceState();
             closeModal('modal-edit-col');
@@ -1212,40 +1847,455 @@
             showToast('Gider başlığı silindi.');
         }
 
-        function exportFinanceCSV() {
+        function exportFinancePDF() {
+            const periodSelect = document.getElementById('period-select');
+            const selectedPeriod = periodSelect ? periodSelect.value : 'ALL';
+            const isAllPeriods = selectedPeriod === 'ALL';
+            const periodLabel = isAllPeriods
+                ? 'Tüm Zamanlar'
+                : (periodSelect.selectedOptions[0]?.textContent || selectedPeriod);
+
             const rows = getFilteredFinanceRows();
-            if (rows.length === 0) return;
+            if (rows.length === 0) {
+                showToast('İndirilecek gelir-gider kaydı bulunamadı.');
+                return;
+            }
 
-            const headers = ['TARİH', ...financeState.columns.map(c => c.label), 'TOPLAM GİDER', 'CİRO', 'NET KAR'];
-            const lines = [headers.join(';')];
+            const headers = [
+                'TARİH',
+                ...financeState.columns.map(c => c.label),
+                'TOPLAM GİDER',
+                'CİRO',
+                'NET KAR'
+            ];
 
-            rows.forEach(row => {
+            let activeDayCount = 0;
+            let totalExpense = 0;
+            let totalCiro = 0;
+            let totalNet = 0;
+
+            const pdfRows = rows.map(row => {
                 const exp = calculateRowExpense(row);
                 const ciro = Number(row.ciro) || 0;
-                const net = ciro > 0 ? (ciro - exp) : 0;
-                const cells = [
+                const isActive = ciro > 0;
+                const net = isActive ? (ciro - exp) : 0;
+
+                if (isActive) {
+                    activeDayCount++;
+                    totalExpense += exp;
+                    totalCiro += ciro;
+                    totalNet += net;
+                }
+
+                return [
                     row.dateStr,
-                    ...financeState.columns.map(c => String(row.expenses[c.key] || 0).replace('.', ',')),
-                    String(exp).replace('.', ','),
-                    String(ciro).replace('.', ','),
-                    ciro > 0 ? String(net).replace('.', ',') : ''
+                    ...financeState.columns.map(c => formatNumber(Number(row.expenses && row.expenses[c.key]) || 0)),
+                    formatNumber(exp),
+                    formatNumber(ciro),
+                    isActive ? formatNumber(net) : '-'
                 ];
-                lines.push(cells.join(';'));
             });
 
-            const csvContent = '\uFEFF' + lines.join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `Sirin_Kose_Gelir_Gider_${new Date().toISOString().slice(0, 10)}.csv`;
-            link.click();
-            URL.revokeObjectURL(url);
-            showToast('Gelir-Gider Excel / CSV dosyası indirildi.');
+            const margin = totalCiro > 0 ? ((totalNet / totalCiro) * 100).toFixed(1) : '0';
+            const summaryLine = `Aktif Gun: ${activeDayCount}  |  Toplam Gider: ${formatNumber(totalExpense)} TL  |  Toplam Ciro: ${formatNumber(totalCiro)} TL  |  Net Kar: ${formatNumber(totalNet)} TL (%${margin})`;
+            const fileDate = new Date().toISOString().slice(0, 10);
+            const filename = `Sirin_Kose_Gelir_Gider_${selectedPeriod}_${fileDate}.pdf`;
+
+            const ok = downloadReportPDF({
+                moduleTitle: 'Gelir & Gider Takibi',
+                periodLabel,
+                summaryLine,
+                headers,
+                rows: pdfRows,
+                filename,
+                landscape: true
+            });
+
+            if (ok) {
+                showToast('Gelir-Gider PDF dosyası indirildi.');
+            }
         }
 
         /* =========================================================================
-           3. MODULE 2: KASAP TAKİBİ
+           3. ÖZET TAB (DAILY AVERAGES, DATE RANGE FILTER & SVG CHARTS)
+           ========================================================================= */
+        let summaryRangeState = {
+            startIso: '',
+            endIso: '',
+            label: 'Tüm Kayıtlar'
+        };
+
+        function initSummaryRangeIfNeeded() {
+            const sorted = [...financeState.rows].sort((a, b) => a.iso.localeCompare(b.iso));
+            if (sorted.length === 0) return;
+
+            if (!summaryRangeState.startIso || !summaryRangeState.endIso) {
+                summaryRangeState.startIso = sorted[0].iso;
+                summaryRangeState.endIso = sorted[sorted.length - 1].iso;
+                summaryRangeState.label = 'Tüm Kayıtlar';
+            }
+
+            const startText = document.getElementById('summary-start-date-text');
+            const endText = document.getElementById('summary-end-date-text');
+            const startPicker = document.getElementById('summary-start-date-picker');
+            const endPicker = document.getElementById('summary-end-date-picker');
+
+            if (startText && document.activeElement !== startText) {
+                startText.value = isoToTurkishDate(summaryRangeState.startIso);
+            }
+            if (endText && document.activeElement !== endText) {
+                endText.value = isoToTurkishDate(summaryRangeState.endIso);
+            }
+            if (startPicker) startPicker.value = summaryRangeState.startIso;
+            if (endPicker) endPicker.value = summaryRangeState.endIso;
+        }
+
+        function syncSummaryDateFromPicker(which) {
+            const picker = document.getElementById(which === 'start' ? 'summary-start-date-picker' : 'summary-end-date-picker');
+            const textInp = document.getElementById(which === 'start' ? 'summary-start-date-text' : 'summary-end-date-text');
+            if (!picker || !picker.value) return;
+
+            if (which === 'start') {
+                summaryRangeState.startIso = picker.value;
+            } else {
+                summaryRangeState.endIso = picker.value;
+            }
+            summaryRangeState.label = `${isoToTurkishDate(summaryRangeState.startIso)} - ${isoToTurkishDate(summaryRangeState.endIso)}`;
+            if (textInp) textInp.value = isoToTurkishDate(picker.value);
+            renderSummary();
+        }
+
+        function syncSummaryDateFromText(which) {
+            const textInp = document.getElementById(which === 'start' ? 'summary-start-date-text' : 'summary-end-date-text');
+            const picker = document.getElementById(which === 'start' ? 'summary-start-date-picker' : 'summary-end-date-picker');
+            if (!textInp) return;
+
+            const parsedIso = parseFlexibleDateToIso(textInp.value);
+            if (!parsedIso) {
+                textInp.value = isoToTurkishDate(which === 'start' ? summaryRangeState.startIso : summaryRangeState.endIso);
+                return;
+            }
+
+            if (which === 'start') {
+                summaryRangeState.startIso = parsedIso;
+            } else {
+                summaryRangeState.endIso = parsedIso;
+            }
+            textInp.value = isoToTurkishDate(parsedIso);
+            if (picker) picker.value = parsedIso;
+            summaryRangeState.label = `${isoToTurkishDate(summaryRangeState.startIso)} - ${isoToTurkishDate(summaryRangeState.endIso)}`;
+            renderSummary();
+        }
+
+        function applySummaryCustomRange() {
+            const startText = document.getElementById('summary-start-date-text');
+            const endText = document.getElementById('summary-end-date-text');
+            const startIso = parseFlexibleDateToIso(startText ? startText.value : '');
+            const endIso = parseFlexibleDateToIso(endText ? endText.value : '');
+
+            if (!startIso || !endIso) {
+                showToast('Lütfen geçerli başlangıç ve bitiş tarihi girin (Örn: 16.11.2026).');
+                return;
+            }
+
+            if (startIso > endIso) {
+                summaryRangeState.startIso = endIso;
+                summaryRangeState.endIso = startIso;
+            } else {
+                summaryRangeState.startIso = startIso;
+                summaryRangeState.endIso = endIso;
+            }
+
+            summaryRangeState.label = `${isoToTurkishDate(summaryRangeState.startIso)} - ${isoToTurkishDate(summaryRangeState.endIso)}`;
+            renderSummary();
+            showToast(`Tarih aralığı güncellendi: ${summaryRangeState.label}`);
+        }
+
+        function setSummaryQuickRange(preset) {
+            const sorted = [...financeState.rows].sort((a, b) => a.iso.localeCompare(b.iso));
+            if (sorted.length === 0) return;
+
+            const calendarWeeks = {
+                W1: { startIso: '2026-11-16', endIso: '2026-11-22', label: '16-22 Kasım 2026 (Pzt-Paz)' },
+                W2: { startIso: '2026-11-23', endIso: '2026-11-29', label: '23-29 Kasım 2026 (Pzt-Paz)' },
+                W3: { startIso: '2026-11-30', endIso: '2026-12-06', label: '30 Kasım-6 Aralık 2026 (Pzt-Paz)' },
+                W4: { startIso: '2026-12-07', endIso: '2026-12-13', label: '7-13 Aralık 2026 (Pzt-Paz)' }
+            };
+
+            if (preset === 'ALL') {
+                summaryRangeState.startIso = sorted[0].iso;
+                summaryRangeState.endIso = sorted[sorted.length - 1].iso;
+                summaryRangeState.label = 'Tüm Kayıtlar';
+            } else if (calendarWeeks[preset]) {
+                const wk = calendarWeeks[preset];
+                summaryRangeState.startIso = wk.startIso;
+                summaryRangeState.endIso = wk.endIso;
+                summaryRangeState.label = wk.label;
+            } else {
+                const matching = sorted.filter(r => r.iso.startsWith(preset));
+                if (matching.length > 0) {
+                    summaryRangeState.startIso = matching[0].iso;
+                    summaryRangeState.endIso = matching[matching.length - 1].iso;
+                    const [y, m] = preset.split('-');
+                    summaryRangeState.label = `${MONTH_NAMES[m] || m} ${y}`;
+                } else {
+                    showToast('Bu dönem için kayıt bulunamadı.');
+                    return;
+                }
+            }
+
+            renderSummary();
+        }
+
+        /**
+         * Computes daily average net revenue and daily average net profit
+         * for active days in the selected period using total / activeDays.
+         */
+        function computeDailyAverages(rows) {
+            let activeDays = 0;
+            let totalCiro = 0;
+            let totalNet = 0;
+
+            rows.forEach(row => {
+                const ciro = Number(row.ciro) || 0;
+                if (ciro <= 0) return;
+
+                const exp = calculateRowExpense(row);
+                const net = ciro - exp;
+
+                activeDays += 1;
+                totalCiro += ciro;
+                totalNet += net;
+            });
+
+            if (activeDays === 0) {
+                return {
+                    activeDays: 0,
+                    dailyAvgCiro: 0,
+                    dailyAvgNet: 0
+                };
+            }
+
+            return {
+                activeDays,
+                dailyAvgCiro: totalCiro / activeDays,
+                dailyAvgNet: totalNet / activeDays
+            };
+        }
+
+        function renderSummaryTrendSVG(rows) {
+            const container = document.getElementById('summary-trend-chart-container');
+            if (!container) return;
+
+            const activeRows = rows.filter(r => (Number(r.ciro) || 0) > 0 || calculateRowExpense(r) > 0);
+            if (activeRows.length === 0) {
+                container.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Seçili tarih aralığında grafik verisi bulunmuyor.</div>`;
+                return;
+            }
+
+            const barGroupWidth = Math.max(44, Math.min(72, Math.floor(680 / activeRows.length)));
+            const chartW = Math.max(540, activeRows.length * barGroupWidth + 70);
+            const chartH = 240;
+            const padTop = 22;
+            const padBottom = 42;
+            const padLeft = 18;
+            const padRight = 18;
+            const plotH = chartH - padTop - padBottom;
+
+            let maxVal = 1000;
+            const series = activeRows.map(r => {
+                const ciro = Number(r.ciro) || 0;
+                const exp = calculateRowExpense(r);
+                const net = ciro - exp;
+                maxVal = Math.max(maxVal, ciro, exp, Math.abs(net));
+                const shortDate = r.dateStr ? r.dateStr.slice(0, 5) : r.iso.slice(5);
+                return { shortDate, ciro, exp, net };
+            });
+
+            const stepX = (chartW - padLeft - padRight) / series.length;
+            const barW = Math.min(18, Math.max(9, stepX * 0.28));
+
+            let gridLines = '';
+            for (let g = 0; g <= 3; g++) {
+                const y = padTop + (plotH / 3) * g;
+                gridLines += `<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${chartW - padRight}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />`;
+            }
+
+            let barsAndPoints = '';
+            const netCoords = [];
+
+            series.forEach((pt, idx) => {
+                const cx = padLeft + stepX * (idx + 0.5);
+                const ciroH = (pt.ciro / maxVal) * plotH;
+                const expH = (pt.exp / maxVal) * plotH;
+
+                const ciroY = padTop + plotH - ciroH;
+                const expY = padTop + plotH - expH;
+
+                const netNorm = Math.max(0, Math.min(1, (pt.net + maxVal * 0.2) / (maxVal * 1.2)));
+                const netY = padTop + plotH - netNorm * plotH;
+                netCoords.push(`${cx.toFixed(1)},${netY.toFixed(1)}`);
+
+                barsAndPoints += `
+                    <rect x="${(cx - barW - 1.5).toFixed(1)}" y="${ciroY.toFixed(1)}" width="${barW.toFixed(1)}" height="${ciroH.toFixed(1)}" rx="3" fill="#2563eb">
+                        <title>${pt.shortDate} - Ciro: ${formatNumber(pt.ciro)} ₺</title>
+                    </rect>
+                    <rect x="${(cx + 1.5).toFixed(1)}" y="${expY.toFixed(1)}" width="${barW.toFixed(1)}" height="${expH.toFixed(1)}" rx="3" fill="#f43f5e">
+                        <title>${pt.shortDate} - Gider: ${formatNumber(pt.exp)} ₺</title>
+                    </rect>
+                    <text x="${cx.toFixed(1)}" y="${chartH - 14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">${pt.shortDate}</text>
+                `;
+            });
+
+            const netPolyline = netCoords.length > 1
+                ? `<polyline fill="none" stroke="#059669" stroke-width="2.2" points="${netCoords.join(' ')}" />`
+                : '';
+
+            const netDots = series.map((pt, idx) => {
+                const [cx, cy] = netCoords[idx].split(',');
+                const dotColor = pt.net >= 0 ? '#059669' : '#dc2626';
+                return `
+                    <circle cx="${cx}" cy="${cy}" r="3.8" fill="${dotColor}" stroke="#ffffff" stroke-width="1.2">
+                        <title>${pt.shortDate} - Net Kâr: ${formatNumber(pt.net)} ₺</title>
+                    </circle>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${chartW} ${chartH}" class="w-full h-auto min-w-[460px]" role="img" aria-label="Ciro, Gider ve Net Kâr Grafiği">
+                    ${gridLines}
+                    ${barsAndPoints}
+                    ${netPolyline}
+                    ${netDots}
+                </svg>
+            `;
+        }
+
+        function renderSummaryExpenseChart(rows) {
+            const container = document.getElementById('summary-expense-chart-container');
+            const totalLabel = document.getElementById('summary-expense-total-label');
+            if (!container || !totalLabel) return;
+
+            const catTotals = financeState.columns.map(col => {
+                let sum = 0;
+                rows.forEach(r => {
+                    sum += Number(r.expenses && r.expenses[col.key]) || 0;
+                });
+                return { label: col.label, sum };
+            });
+
+            const grandExpense = catTotals.reduce((acc, c) => acc + c.sum, 0);
+            totalLabel.textContent = `Seçili aralık toplam gideri: ${formatNumber(grandExpense)} ₺`;
+
+            const topCats = [...catTotals].sort((a, b) => b.sum - a.sum).slice(0, 6);
+            const maxCat = Math.max(1, ...topCats.map(c => c.sum));
+
+            if (grandExpense <= 0) {
+                container.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Seçili aralıkta gider kaydı bulunmuyor.</div>`;
+                return;
+            }
+
+            container.innerHTML = topCats.map(cat => {
+                const pctWidth = Math.max(2, Math.round((cat.sum / maxCat) * 100));
+                const sharePct = ((cat.sum / grandExpense) * 100).toFixed(1);
+                return `
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+                            <span>${cat.label}</span>
+                            <span class="text-slate-900">${formatNumber(cat.sum)} ₺ <span class="text-[11px] font-semibold text-slate-400">(%${sharePct})</span></span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-rose-500 rounded-full" style="width: ${pctWidth}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSummary() {
+            initSummaryRangeIfNeeded();
+
+            const allSorted = [...financeState.rows].sort((a, b) => a.iso.localeCompare(b.iso));
+            const rangeRows = allSorted.filter(r => {
+                if (summaryRangeState.startIso && r.iso < summaryRangeState.startIso) return false;
+                if (summaryRangeState.endIso && r.iso > summaryRangeState.endIso) return false;
+                return true;
+            });
+
+            const subtitleEl = document.getElementById('summary-range-subtitle');
+            if (subtitleEl) {
+                subtitleEl.textContent = `Aktif Dönem: ${summaryRangeState.label} (${isoToTurkishDate(summaryRangeState.startIso)} – ${isoToTurkishDate(summaryRangeState.endIso)})`;
+            }
+
+            const dailyAvgs = computeDailyAverages(rangeRows);
+            document.getElementById('sum-card-daily-avg-ciro').textContent = `${formatNumber(Math.round(dailyAvgs.dailyAvgCiro))} ₺`;
+
+            const avgNetEl = document.getElementById('sum-card-daily-avg-net');
+            avgNetEl.textContent = `${formatNumber(Math.round(dailyAvgs.dailyAvgNet))} ₺`;
+            avgNetEl.className = `text-2xl sm:text-3xl font-extrabold mt-2 ${dailyAvgs.dailyAvgNet >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+
+            renderSummaryTrendSVG(rangeRows);
+            renderSummaryExpenseChart(rangeRows);
+        }
+
+        function exportSummaryPDF() {
+            initSummaryRangeIfNeeded();
+            const allSorted = [...financeState.rows].sort((a, b) => a.iso.localeCompare(b.iso));
+            const rangeRows = allSorted.filter(r => {
+                if (summaryRangeState.startIso && r.iso < summaryRangeState.startIso) return false;
+                if (summaryRangeState.endIso && r.iso > summaryRangeState.endIso) return false;
+                return true;
+            });
+
+            if (rangeRows.length === 0) {
+                showToast('İndirilecek özet kaydı bulunamadı.');
+                return;
+            }
+
+            const dailyAvgs = computeDailyAverages(rangeRows);
+            let totalCiro = 0;
+            let totalExpense = 0;
+            let totalNet = 0;
+
+            const pdfRows = rangeRows.map(r => {
+                const exp = calculateRowExpense(r);
+                const ciro = Number(r.ciro) || 0;
+                const isActive = ciro > 0;
+                const net = isActive ? (ciro - exp) : 0;
+                if (isActive) {
+                    totalCiro += ciro;
+                    totalExpense += exp;
+                    totalNet += net;
+                }
+                return [
+                    r.dateStr,
+                    `${formatNumber(exp)} TL`,
+                    `${formatNumber(ciro)} TL`,
+                    isActive ? `${formatNumber(net)} TL` : '-'
+                ];
+            });
+
+            const periodLabel = `${summaryRangeState.label} (${isoToTurkishDate(summaryRangeState.startIso)} - ${isoToTurkishDate(summaryRangeState.endIso)})`;
+            const summaryLine = `Gunluk Ort Net Ciro: ${formatNumber(Math.round(dailyAvgs.dailyAvgCiro))} TL  |  Gunluk Ort Net Kar: ${formatNumber(Math.round(dailyAvgs.dailyAvgNet))} TL  |  Toplam Ciro: ${formatNumber(totalCiro)} TL  |  Toplam Net Kar: ${formatNumber(totalNet)} TL`;
+            const fileDate = new Date().toISOString().slice(0, 10);
+
+            const ok = downloadReportPDF({
+                moduleTitle: 'Finansal Ozet Raporu',
+                periodLabel,
+                summaryLine,
+                headers: ['TARIH', 'TOPLAM GIDER', 'CIRO', 'NET KAR'],
+                rows: pdfRows,
+                filename: `Sirin_Kose_Ozet_${fileDate}.pdf`,
+                landscape: false
+            });
+
+            if (ok) {
+                showToast('Özet PDF raporu indirildi.');
+            }
+        }
+
+        /* =========================================================================
+           4. MODULE 2: KASAP TAKİBİ
            ========================================================================= */
         function buildInitialButcherState() {
             return {
@@ -1304,6 +2354,7 @@
 
         function syncButcherPeriodSelect() {
             const select = document.getElementById('butcher-period-select');
+            if (!select) return;
             const current = select.value || 'ALL';
             const periods = new Set();
 
@@ -1348,7 +2399,9 @@
 
             const thead = document.getElementById('butcher-table-head');
             const tbody = document.getElementById('butcher-table-body');
-            const selectedPeriod = document.getElementById('butcher-period-select').value;
+            if (!thead || !tbody) return;
+
+            const selectedPeriod = document.getElementById('butcher-period-select')?.value || 'ALL';
             const isAllPeriods = selectedPeriod === 'ALL';
             const selectedPeriodLabel = isAllPeriods
                 ? 'Tüm Zamanlar'
@@ -1394,7 +2447,7 @@
                     let rowPurchaseTotal = 0;
 
                     butcherState.products.forEach(prod => {
-                        const cell = entry.items[prod.key] || { kg: 0, price: prod.defaultPrice || 0 };
+                        const cell = (entry.items && entry.items[prod.key]) || { kg: 0, price: prod.defaultPrice || 0 };
                         const lineTotal = (Number(cell.kg) || 0) * (Number(cell.price) || 0);
                         rowPurchaseTotal += lineTotal;
                     });
@@ -1414,7 +2467,7 @@
                     `;
 
                     butcherState.products.forEach(prod => {
-                        const cell = entry.items[prod.key] || { kg: 0, price: prod.defaultPrice || 0 };
+                        const cell = (entry.items && entry.items[prod.key]) || { kg: 0, price: prod.defaultPrice || 0 };
                         const kgVal = Number(cell.kg) || 0;
                         const priceVal = Number(cell.price) || 0;
                         const subTotal = kgVal * priceVal;
@@ -1483,7 +2536,6 @@
             tbody.innerHTML = bodyHtml;
 
             const initialDebt = Number(butcherState.initialDebt) || 0;
-
             const balanceValue = isAllPeriods
                 ? (initialDebt + viewPurchased - viewPaid)
                 : (viewPurchased - viewPaid);
@@ -1509,7 +2561,7 @@
 
             const balEl = document.getElementById('butcher-card-balance');
             balEl.textContent = `${formatNumber(balanceValue)} ₺`;
-            balEl.className = `text-xl sm:text-2xl font-extrabold mt-1 ${balanceValue > 0 ? 'text-rose-700' : 'text-emerald-700'}`;
+            balEl.className = `text-2xl font-extrabold mt-1 ${balanceValue > 0 ? 'text-rose-700' : 'text-emerald-700'}`;
         }
 
         function handleButcherItemBlur(input, entryId, prodKey, field) {
@@ -1517,6 +2569,7 @@
             const entry = butcherState.entries.find(e => e.id === entryId);
             if (!entry) return;
 
+            if (!entry.items) entry.items = {};
             if (!entry.items[prodKey]) {
                 const prod = butcherState.products.find(p => p.key === prodKey);
                 entry.items[prodKey] = { kg: 0, price: prod ? prod.defaultPrice : 0 };
@@ -1596,6 +2649,7 @@
             butcherState.products.push({ key, label, defaultPrice });
 
             butcherState.entries.forEach(entry => {
+                if (!entry.items) entry.items = {};
                 entry.items[key] = { kg: 0, price: defaultPrice };
             });
 
@@ -1655,6 +2709,7 @@
             if (applyFromDate && effectiveDate) {
                 butcherState.entries.forEach(entry => {
                     if (entry.iso >= effectiveDate) {
+                        if (!entry.items) entry.items = {};
                         if (!entry.items[key]) {
                             entry.items[key] = { kg: 0, price: newPrice };
                         } else {
@@ -1667,6 +2722,7 @@
             } else {
                 prod.defaultPrice = newPrice;
                 butcherState.entries.forEach(entry => {
+                    if (!entry.items) entry.items = {};
                     if (!entry.items[key]) {
                         entry.items[key] = { kg: 0, price: newPrice };
                     } else {
@@ -1688,7 +2744,9 @@
             }
             const key = document.getElementById('edit-butcher-prod-key').value;
             butcherState.products = butcherState.products.filter(p => p.key !== key);
-            butcherState.entries.forEach(entry => delete entry.items[key]);
+            butcherState.entries.forEach(entry => {
+                if (entry.items) delete entry.items[key];
+            });
 
             saveButcherState();
             closeModal('modal-butcher-edit-prod');
@@ -1696,57 +2754,740 @@
             showToast('Ürün başlığı silindi.');
         }
 
-        function exportButcherCSV() {
-            const selectedPeriod = document.getElementById('butcher-period-select').value;
+        function exportButcherPDF() {
+            const periodSelect = document.getElementById('butcher-period-select');
+            const selectedPeriod = periodSelect ? periodSelect.value : 'ALL';
+            const isAllPeriods = selectedPeriod === 'ALL';
+            const periodLabel = isAllPeriods
+                ? 'Tüm Zamanlar'
+                : (periodSelect.selectedOptions[0]?.textContent || selectedPeriod);
+
             const sortedEntries = [...butcherState.entries]
-                .filter(entry => selectedPeriod === 'ALL' || (entry.iso && entry.iso.startsWith(selectedPeriod)))
+                .filter(entry => isAllPeriods || (entry.iso && entry.iso.startsWith(selectedPeriod)))
                 .sort((a, b) => a.iso.localeCompare(b.iso));
+
+            if (sortedEntries.length === 0) {
+                showToast('İndirilecek kasap kaydı bulunamadı.');
+                return;
+            }
 
             const headers = [
                 'TARİH',
-                ...butcherState.products.flatMap(p => [`${p.label} (KG)`, `${p.label} BİRİM FİYAT (₺)`, `${p.label} TUTAR (₺)`]),
-                'GÜNLÜK ALIM TOPLAMI (₺)',
-                'YAPILAN ÖDEME (₺)'
+                ...butcherState.products.flatMap(p => [
+                    `${p.label} (KG)`,
+                    `${p.label} BİRİM (TL)`,
+                    `${p.label} TUTAR (TL)`
+                ]),
+                'GÜNLÜK ALIM TOPLAMI (TL)',
+                'YAPILAN ÖDEME (TL)'
             ];
-            const lines = [headers.join(';')];
 
-            sortedEntries.forEach(entry => {
+            let totalPurchased = 0;
+            let totalPaid = 0;
+
+            const pdfRows = sortedEntries.map(entry => {
                 let rowPurchase = 0;
                 const prodCells = [];
 
                 butcherState.products.forEach(p => {
-                    const cell = entry.items[p.key] || { kg: 0, price: 0 };
-                    const sub = (Number(cell.kg) || 0) * (Number(cell.price) || 0);
+                    const cell = (entry.items && entry.items[p.key]) || { kg: 0, price: p.defaultPrice || 0 };
+                    const kg = Number(cell.kg) || 0;
+                    const price = Number(cell.price) || 0;
+                    const sub = kg * price;
                     rowPurchase += sub;
                     prodCells.push(
-                        String(cell.kg || 0).replace('.', ','),
-                        String(cell.price || 0).replace('.', ','),
-                        String(sub).replace('.', ',')
+                        formatNumber(kg),
+                        formatNumber(price),
+                        formatNumber(sub)
                     );
                 });
 
                 const payment = Number(entry.payment) || 0;
-                lines.push([
+                totalPurchased += rowPurchase;
+                totalPaid += payment;
+
+                return [
                     entry.dateStr,
                     ...prodCells,
-                    String(rowPurchase).replace('.', ','),
-                    String(payment).replace('.', ',')
-                ].join(';'));
+                    formatNumber(rowPurchase),
+                    formatNumber(payment)
+                ];
             });
 
-            const csvContent = '\uFEFF' + lines.join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `Sirin_Kose_Kasap_${new Date().toISOString().slice(0, 10)}.csv`;
-            link.click();
-            URL.revokeObjectURL(url);
-            showToast('Kasap Excel / CSV dosyası indirildi.');
+            const initialDebt = Number(butcherState.initialDebt) || 0;
+            const balanceValue = isAllPeriods
+                ? (initialDebt + totalPurchased - totalPaid)
+                : (totalPurchased - totalPaid);
+
+            const summaryLine = isAllPeriods
+                ? `Baslangic Borcu: ${formatNumber(initialDebt)} TL  |  Toplam Alim: ${formatNumber(totalPurchased)} TL  |  Odenen: ${formatNumber(totalPaid)} TL  |  Kalan Borc: ${formatNumber(balanceValue)} TL`
+                : `${periodLabel} Alim: ${formatNumber(totalPurchased)} TL  |  Odenen: ${formatNumber(totalPaid)} TL  |  Fark: ${formatNumber(balanceValue)} TL`;
+
+            const fileDate = new Date().toISOString().slice(0, 10);
+            const filename = `Sirin_Kose_Kasap_${selectedPeriod}_${fileDate}.pdf`;
+
+            const ok = downloadReportPDF({
+                moduleTitle: 'Kasap Takibi',
+                periodLabel,
+                summaryLine,
+                headers,
+                rows: pdfRows,
+                filename,
+                landscape: true
+            });
+
+            if (ok) {
+                showToast('Kasap PDF dosyası indirildi.');
+            }
         }
 
         /* =========================================================================
-           4. SHARED DELETE CONFIRMATION & MODAL HANDLERS
+           5. MODULE 3: VERESİYE TAKİBİ (WEEKLY & MONTHLY + FIXED DATES + PDF)
+           ========================================================================= */
+        function getWeekWindowForIso(isoStr) {
+            const d = parseIsoDateLocal(isoStr);
+            const dayOfWeek = d.getDay();
+            const start = new Date(d.getFullYear(), d.getMonth(), d.getDate() - dayOfWeek, 12, 0, 0);
+            const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 7, 12, 0, 0);
+
+            const startIso = formatDateToIso(start);
+            const endIso = formatDateToIso(end);
+            const key = `${startIso}_${endIso}`;
+
+            const startDay = start.getDate();
+            const endDay = end.getDate();
+            const startMonth = TURKISH_MONTH_LABELS_NOMINATIVE[start.getMonth()];
+            const endMonth = TURKISH_MONTH_LABELS_NOMINATIVE[end.getMonth()];
+
+            const label = (start.getMonth() === end.getMonth())
+                ? `${startDay}-${endDay} ${endMonth}`
+                : `${startDay} ${startMonth}-${endDay} ${endMonth}`;
+
+            return { key, label, startIso, endIso, year: end.getFullYear() };
+        }
+
+        function getMonthWindowForIso(isoStr) {
+            const d = parseIsoDateLocal(isoStr);
+            const year = d.getFullYear();
+            const monthIdx = d.getMonth();
+            const mm = String(monthIdx + 1).padStart(2, '0');
+            return {
+                key: `${year}-${mm}`,
+                label: `${TURKISH_MONTH_LABELS_NOMINATIVE[monthIdx]} ${year}`
+            };
+        }
+
+        function buildInitialVeresiyeState() {
+            return {
+                openBusinessId: null,
+                lastSelectedBusinessId: null,
+                viewMode: 'weekly',
+                selectedWeekKey: '',
+                selectedMonthKey: '',
+                businesses: []
+            };
+        }
+
+        function loadVeresiyeState() {
+            try {
+                const raw = localStorage.getItem(VERESİYE_STORAGE_KEY);
+                if (!raw) {
+                    const initial = buildInitialVeresiyeState();
+                    localStorage.setItem(VERESİYE_STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                const parsed = JSON.parse(raw);
+                if (!parsed || !Array.isArray(parsed.businesses)) {
+                    const initial = buildInitialVeresiyeState();
+                    localStorage.setItem(VERESİYE_STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                if (!parsed.viewMode) parsed.viewMode = 'weekly';
+                if (typeof parsed.selectedWeekKey !== 'string') parsed.selectedWeekKey = '';
+                if (typeof parsed.selectedMonthKey !== 'string') parsed.selectedMonthKey = '';
+                return parsed;
+            } catch (e) {
+                console.error('Veresiye verisi okunamadı:', e);
+                return buildInitialVeresiyeState();
+            }
+        }
+
+        let veresiyeState = loadVeresiyeState();
+
+        function saveVeresiyeState() {
+            try {
+                localStorage.setItem(VERESİYE_STORAGE_KEY, JSON.stringify(veresiyeState));
+            } catch (e) {
+                console.error('Veresiye verisi kaydedilemedi:', e);
+            }
+        }
+
+        function getActiveVeresiyeBusiness() {
+            if (veresiyeState.openBusinessId) {
+                const openBiz = veresiyeState.businesses.find(b => b.id === veresiyeState.openBusinessId);
+                if (openBiz) return openBiz;
+            }
+            if (veresiyeState.lastSelectedBusinessId) {
+                const lastBiz = veresiyeState.businesses.find(b => b.id === veresiyeState.lastSelectedBusinessId);
+                if (lastBiz) return lastBiz;
+            }
+            return veresiyeState.businesses[0] || null;
+        }
+
+        function computeVeresiyeLedger(biz) {
+            const initialDebt = Number(biz.initialDebt) || 0;
+            const chronological = [...(biz.entries || [])].sort((a, b) => a.iso.localeCompare(b.iso));
+
+            let runningDebt = initialDebt;
+            let totalMeal = 0;
+            let totalPaid = 0;
+
+            const enriched = chronological.map(entry => {
+                const meal = Number(entry.mealAmount) || 0;
+                const paid = Number(entry.paymentAmount) || 0;
+                totalMeal += meal;
+                totalPaid += paid;
+                runningDebt = runningDebt + meal - paid;
+                return {
+                    ...entry,
+                    mealAmount: meal,
+                    paymentAmount: paid,
+                    runningDebt
+                };
+            });
+
+            return {
+                initialDebt,
+                totalMeal,
+                totalPaid,
+                remainingDebt: runningDebt,
+                enrichedEntries: enriched
+            };
+        }
+
+        function getVeresiyePeriodOptions(biz) {
+            const weeksMap = new Map();
+            const monthsMap = new Map();
+
+            const todayIso = new Date().toISOString().slice(0, 10);
+            const currentWeek = getWeekWindowForIso(todayIso);
+            const currentMonth = getMonthWindowForIso(todayIso);
+
+            weeksMap.set(currentWeek.key, currentWeek);
+            monthsMap.set(currentMonth.key, currentMonth);
+
+            (biz.entries || []).forEach(entry => {
+                if (!entry.iso) return;
+                const w = getWeekWindowForIso(entry.iso);
+                if (!weeksMap.has(w.key)) weeksMap.set(w.key, w);
+
+                const m = getMonthWindowForIso(entry.iso);
+                if (!monthsMap.has(m.key)) monthsMap.set(m.key, m);
+            });
+
+            const weeks = Array.from(weeksMap.values()).sort((a, b) => a.startIso.localeCompare(b.startIso));
+            const months = Array.from(monthsMap.values()).sort((a, b) => a.key.localeCompare(b.key));
+
+            return { weeks, months, currentWeek, currentMonth };
+        }
+
+        function getFilteredVeresiyeEntries(biz) {
+            const { enrichedEntries, initialDebt, totalMeal, totalPaid, remainingDebt } = computeVeresiyeLedger(biz);
+            const { weeks, months, currentWeek, currentMonth } = getVeresiyePeriodOptions(biz);
+            const mode = veresiyeState.viewMode || 'weekly';
+
+            if (mode === 'all') {
+                return {
+                    rows: enrichedEntries,
+                    periodObj: { key: 'ALL', label: 'Tüm Kayıtlar' },
+                    mode,
+                    initialDebt,
+                    totalMeal,
+                    totalPaid,
+                    remainingDebt
+                };
+            }
+
+            if (mode === 'monthly') {
+                const activeMonthKey = months.some(m => m.key === veresiyeState.selectedMonthKey)
+                    ? veresiyeState.selectedMonthKey
+                    : (months[months.length - 1]?.key || currentMonth.key);
+                veresiyeState.selectedMonthKey = activeMonthKey;
+
+                const periodObj = months.find(m => m.key === activeMonthKey) || currentMonth;
+                const rows = enrichedEntries.filter(entry => entry.iso && entry.iso.startsWith(activeMonthKey));
+                return { rows, periodObj, mode, initialDebt, totalMeal, totalPaid, remainingDebt };
+            }
+
+            const activeWeekKey = weeks.some(w => w.key === veresiyeState.selectedWeekKey)
+                ? veresiyeState.selectedWeekKey
+                : (weeks[weeks.length - 1]?.key || currentWeek.key);
+            veresiyeState.selectedWeekKey = activeWeekKey;
+
+            const periodObj = weeks.find(w => w.key === activeWeekKey) || currentWeek;
+            const rows = enrichedEntries.filter(entry => {
+                if (!entry.iso) return false;
+                const w = getWeekWindowForIso(entry.iso);
+                return w.key === activeWeekKey;
+            });
+
+            return { rows, periodObj, mode, initialDebt, totalMeal, totalPaid, remainingDebt };
+        }
+
+        function setVeresiyeViewMode(mode) {
+            if (!['weekly', 'monthly', 'all'].includes(mode)) return;
+            veresiyeState.viewMode = mode;
+            saveVeresiyeState();
+            renderVeresiye();
+        }
+
+        function setVeresiyeSelectedPeriod(value) {
+            if (veresiyeState.viewMode === 'monthly') {
+                veresiyeState.selectedMonthKey = value;
+            } else {
+                veresiyeState.selectedWeekKey = value;
+            }
+            saveVeresiyeState();
+            renderVeresiye();
+        }
+
+        function toggleVeresiyeBusiness(bizId) {
+            veresiyeState.lastSelectedBusinessId = bizId;
+            if (veresiyeState.openBusinessId === bizId) {
+                veresiyeState.openBusinessId = null;
+            } else {
+                veresiyeState.openBusinessId = bizId;
+            }
+            saveVeresiyeState();
+            renderVeresiye();
+        }
+
+        function handleVeresiyeInlineInitialBlur(input) {
+            const biz = getActiveVeresiyeBusiness();
+            if (!biz) return;
+            biz.initialDebt = parseTurkishNumber(input.value);
+            saveVeresiyeState();
+            renderVeresiye();
+            showToast(`${biz.name} başlangıç borcu kaydedildi.`);
+        }
+
+        function handleAddVeresiyeBusiness() {
+            const nameInput = document.getElementById('inp-veresiye-biz-name');
+            const initInput = document.getElementById('inp-veresiye-biz-initial');
+            const name = (nameInput.value || '').trim();
+            const initialDebt = parseFloat(initInput.value) || 0;
+
+            if (!name) {
+                showToast('Lütfen bir işletme adı girin.');
+                return;
+            }
+
+            const newBiz = {
+                id: 'biz_' + Date.now(),
+                name,
+                initialDebt,
+                entries: []
+            };
+
+            veresiyeState.businesses.push(newBiz);
+            veresiyeState.openBusinessId = newBiz.id;
+            veresiyeState.lastSelectedBusinessId = newBiz.id;
+
+            nameInput.value = '';
+            initInput.value = '0';
+
+            saveVeresiyeState();
+            closeModal('modal-veresiye-add-biz');
+            renderVeresiye();
+            showToast(`"${name}" işletmesi eklendi.`);
+        }
+
+        function handleAddVeresiyeEntry(event, bizId) {
+            event.preventDefault();
+            const biz = veresiyeState.businesses.find(b => b.id === bizId);
+            if (!biz) return;
+
+            const dateEl = document.getElementById(`ver-new-date-${bizId}`);
+            const mealEl = document.getElementById(`ver-new-meal-${bizId}`);
+            const payEl = document.getElementById(`ver-new-pay-${bizId}`);
+
+            const iso = dateEl ? dateEl.value : '';
+            const mealAmount = mealEl ? parseTurkishNumber(mealEl.value) : 0;
+            const paymentAmount = payEl ? parseTurkishNumber(payEl.value) : 0;
+
+            if (!iso) {
+                showToast('Lütfen bir tarih seçin.');
+                return;
+            }
+            if (mealAmount <= 0 && paymentAmount <= 0) {
+                showToast('Lütfen yemek tutarı veya ödeme tutarı girin.');
+                return;
+            }
+
+            biz.entries.push({
+                id: 'ver_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                iso,
+                dateStr: isoToTurkishDate(iso),
+                mealAmount,
+                paymentAmount
+            });
+
+            const w = getWeekWindowForIso(iso);
+            const m = getMonthWindowForIso(iso);
+            veresiyeState.selectedWeekKey = w.key;
+            veresiyeState.selectedMonthKey = m.key;
+
+            saveVeresiyeState();
+            renderVeresiye();
+            showToast(`${biz.name} için kayıt eklendi.`);
+        }
+
+        function handleVeresiyeEntryBlur(input, bizId, entryId, field) {
+            const biz = veresiyeState.businesses.find(b => b.id === bizId);
+            if (!biz) return;
+            const entry = biz.entries.find(e => e.id === entryId);
+            if (!entry) return;
+
+            entry[field] = parseTurkishNumber(input.value);
+            saveVeresiyeState();
+            renderVeresiye();
+        }
+
+        function askDeleteVeresiyeBusiness(bizId, bizName) {
+            document.getElementById('confirm-delete-target').value = 'veresiye_biz';
+            document.getElementById('confirm-delete-id').value = bizId;
+            document.getElementById('confirm-delete-text').textContent = `"${bizName}" işletmesini ve tüm veresiye kayıtlarını silmek istediğinize emin misiniz?`;
+            openModal('modal-confirm-delete');
+        }
+
+        function renderVeresiye() {
+            const btnContainer = document.getElementById('veresiye-business-buttons');
+            const detailPanel = document.getElementById('veresiye-detail-panel');
+            const initialBox = document.getElementById('veresiye-inline-initial-box');
+            const initialInput = document.getElementById('veresiye-inline-initial');
+
+            if (!btnContainer || !detailPanel) return;
+
+            const activeBiz = getActiveVeresiyeBusiness();
+
+            if (!veresiyeState.businesses || veresiyeState.businesses.length === 0) {
+                btnContainer.innerHTML = '';
+            } else {
+                btnContainer.innerHTML = veresiyeState.businesses.map(biz => {
+                    const isOpen = veresiyeState.openBusinessId === biz.id;
+                    const isSelected = activeBiz && activeBiz.id === biz.id;
+
+                    const pillStyle = isOpen
+                        ? 'bg-slate-900 text-[#facc15] border-slate-900 shadow-xs'
+                        : (isSelected
+                            ? 'bg-amber-50 text-slate-900 border-amber-400'
+                            : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300');
+
+                    return `
+                        <button
+                            type="button"
+                            onclick="toggleVeresiyeBusiness('${biz.id}')"
+                            class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer inline-flex items-center ${pillStyle}"
+                        >
+                            <span>${biz.name}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (activeBiz && initialBox && initialInput) {
+                initialBox.classList.remove('hidden');
+                const initVal = Number(activeBiz.initialDebt) || 0;
+                if (document.activeElement !== initialInput) {
+                    initialInput.value = formatNumber(initVal);
+                }
+                initialInput.setAttribute('data-raw', String(initVal));
+            } else if (initialBox) {
+                initialBox.classList.add('hidden');
+            }
+
+            if (!activeBiz) {
+                document.getElementById('veresiye-card-meal').textContent = '0 ₺';
+                document.getElementById('veresiye-card-paid').textContent = '0 ₺';
+                document.getElementById('veresiye-card-balance').textContent = '0 ₺';
+                document.getElementById('veresiye-card-balance-sub').textContent = 'Başlangıç Borcu + Yemek - Ödeme';
+                detailPanel.innerHTML = '';
+                return;
+            }
+
+            const overallLedger = computeVeresiyeLedger(activeBiz);
+            document.getElementById('veresiye-card-meal').textContent = `${formatNumber(overallLedger.totalMeal)} ₺`;
+            document.getElementById('veresiye-card-paid').textContent = `${formatNumber(overallLedger.totalPaid)} ₺`;
+
+            const balEl = document.getElementById('veresiye-card-balance');
+            balEl.textContent = `${formatNumber(overallLedger.remainingDebt)} ₺`;
+            balEl.className = `text-2xl font-extrabold mt-1 ${overallLedger.remainingDebt > 0 ? 'text-rose-700' : 'text-emerald-700'}`;
+            document.getElementById('veresiye-card-balance-sub').textContent =
+                `Başlangıç (${formatNumber(overallLedger.initialDebt)} ₺) + Yemek (${formatNumber(overallLedger.totalMeal)} ₺) - Ödeme (${formatNumber(overallLedger.totalPaid)} ₺)`;
+
+            const isPanelOpen = veresiyeState.openBusinessId === activeBiz.id;
+            if (!isPanelOpen) {
+                detailPanel.innerHTML = '';
+                return;
+            }
+
+            const { weeks, months } = getVeresiyePeriodOptions(activeBiz);
+            const { rows: filteredRows, periodObj, mode } = getFilteredVeresiyeEntries(activeBiz);
+
+            let periodSelectHtml = '';
+            if (mode === 'monthly') {
+                periodSelectHtml = months.map(opt => `
+                    <option value="${opt.key}" ${opt.key === periodObj.key ? 'selected' : ''}>${opt.label}</option>
+                `).join('');
+            } else if (mode === 'weekly') {
+                periodSelectHtml = weeks.map(opt => `
+                    <option value="${opt.key}" ${opt.key === periodObj.key ? 'selected' : ''}>${opt.label}</option>
+                `).join('');
+            } else {
+                periodSelectHtml = `<option value="ALL" selected>Tüm Kayıtlar</option>`;
+            }
+
+            let periodMealSum = 0;
+            let periodPaidSum = 0;
+
+            const rowsHtml = filteredRows.length === 0
+                ? `
+                    <tr>
+                        <td colspan="3" class="py-7 text-sm text-slate-400">
+                            <strong>${periodObj.label}</strong> dönemi için kayıt bulunmuyor. Aşağıdaki alandan tarih seçip yemek veya ödeme ekleyebilirsiniz.
+                        </td>
+                    </tr>
+                `
+                : filteredRows.map((entry, idx) => {
+                    const meal = Number(entry.mealAmount) || 0;
+                    const paid = Number(entry.paymentAmount) || 0;
+                    periodMealSum += meal;
+                    periodPaidSum += paid;
+                    const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+
+                    return `
+                        <tr class="${rowBg} hover:bg-blue-50/30">
+                            <!-- Fixed read-only date text -->
+                            <td class="font-semibold text-slate-900 whitespace-nowrap select-none">
+                                ${entry.dateStr}
+                            </td>
+                            <td class="!p-1 bg-rose-50/25">
+                                <input
+                                    type="text"
+                                    inputmode="decimal"
+                                    value="${formatNumber(meal)}"
+                                    data-raw="${meal}"
+                                    onfocus="handleCellFocus(this)"
+                                    onblur="handleVeresiyeEntryBlur(this, '${activeBiz.id}', '${entry.id}', 'mealAmount')"
+                                    onkeydown="handleCellKeydown(event, this)"
+                                    class="cell-input ${meal > 0 ? 'font-bold text-rose-700' : 'text-slate-400'}"
+                                >
+                            </td>
+                            <td class="!p-1 bg-emerald-50/25">
+                                <input
+                                    type="text"
+                                    inputmode="decimal"
+                                    value="${formatNumber(paid)}"
+                                    data-raw="${paid}"
+                                    onfocus="handleCellFocus(this)"
+                                    onblur="handleVeresiyeEntryBlur(this, '${activeBiz.id}', '${entry.id}', 'paymentAmount')"
+                                    onkeydown="handleCellKeydown(event, this)"
+                                    class="cell-input ${paid > 0 ? 'font-bold text-emerald-700' : 'text-slate-400'}"
+                                >
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+            const defaultNewDate = new Date().toISOString().slice(0, 10);
+
+            detailPanel.innerHTML = `
+                <div class="bg-slate-50 border-b border-slate-200 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="toggleVeresiyeBusiness('${activeBiz.id}')" class="text-sm sm:text-base font-extrabold text-slate-900 hover:text-blue-700 transition cursor-pointer">
+                            ${activeBiz.name}
+                        </button>
+
+                        <!-- Weekly / Monthly / All view selector -->
+                        <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 border border-slate-300">
+                            <button
+                                type="button"
+                                onclick="setVeresiyeViewMode('weekly')"
+                                class="px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${mode === 'weekly' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}"
+                            >
+                                Haftalık
+                            </button>
+                            <button
+                                type="button"
+                                onclick="setVeresiyeViewMode('monthly')"
+                                class="px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${mode === 'monthly' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}"
+                            >
+                                Aylık
+                            </button>
+                            <button
+                                type="button"
+                                onclick="setVeresiyeViewMode('all')"
+                                class="px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${mode === 'all' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}"
+                            >
+                                Tümü
+                            </button>
+                        </div>
+
+                        <!-- Period dropdown -->
+                        <select
+                            aria-label="Dönem Seçimi"
+                            onchange="setVeresiyeSelectedPeriod(this.value)"
+                            ${mode === 'all' ? 'disabled' : ''}
+                            class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer disabled:opacity-60"
+                        >
+                            ${periodSelectHtml}
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onclick="exportVeresiyePDF()"
+                            class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer"
+                        >
+                            PDF İndir
+                        </button>
+                        <button
+                            type="button"
+                            onclick="askDeleteVeresiyeBusiness('${activeBiz.id}', '${activeBiz.name.replace(/'/g, "\\'")}')"
+                            class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+                        >
+                            İşletmeyi Sil
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Period summary strip -->
+                <div class="px-4 py-2.5 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-bold text-slate-700">
+                        Dönem: <span class="text-blue-700">${periodObj.label}</span>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-4 font-bold">
+                        <span class="text-rose-700">Dönem Yemek: ${formatNumber(periodMealSum)} ₺</span>
+                        <span class="text-emerald-700">Dönem Ödeme: ${formatNumber(periodPaidSum)} ₺</span>
+                        <span class="text-slate-900">Güncel Kalan Borç: ${formatNumber(overallLedger.remainingDebt)} ₺</span>
+                    </div>
+                </div>
+
+                <!-- New entry row (Tarih | Yemek Tutarı | Yapılan Ödeme) -->
+                <form onsubmit="handleAddVeresiyeEntry(event, '${activeBiz.id}')" class="p-3.5 bg-amber-50/40 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tarih</label>
+                        <input
+                            type="date"
+                            id="ver-new-date-${activeBiz.id}"
+                            value="${defaultNewDate}"
+                            class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Yemek Tutarı (₺)</label>
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            id="ver-new-meal-${activeBiz.id}"
+                            placeholder="0"
+                            onfocus="handleCellFocus(this)"
+                            onblur="this.setAttribute('data-raw', String(parseTurkishNumber(this.value))); this.value = formatNumber(parseTurkishNumber(this.value));"
+                            class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Yapılan Ödeme (₺)</label>
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            id="ver-new-pay-${activeBiz.id}"
+                            placeholder="0"
+                            onfocus="handleCellFocus(this)"
+                            onblur="this.setAttribute('data-raw', String(parseTurkishNumber(this.value))); this.value = formatNumber(parseTurkishNumber(this.value));"
+                            class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                    </div>
+                    <button
+                        type="submit"
+                        class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 px-3 rounded-lg transition cursor-pointer"
+                    >
+                        + Kayıt Ekle
+                    </button>
+                </form>
+
+                <!-- 3-Column Table: Tarih | Yemek Tutarı | Yapılan Ödeme -->
+                <div class="overflow-x-auto">
+                    <table class="app-table">
+                        <thead>
+                            <tr>
+                                <th class="whitespace-nowrap">TARİH</th>
+                                <th class="whitespace-nowrap">YEMEK TUTARI (₺)</th>
+                                <th class="whitespace-nowrap">YAPILAN ÖDEME (₺)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function exportVeresiyePDF() {
+            const biz = getActiveVeresiyeBusiness();
+            if (!biz) {
+                showToast('PDF oluşturmak için önce bir işletme seçin.');
+                return;
+            }
+
+            const { rows: filteredRows, periodObj, mode, remainingDebt } = getFilteredVeresiyeEntries(biz);
+
+            let periodMealTotal = 0;
+            let periodPaidTotal = 0;
+
+            const pdfRows = filteredRows.map(entry => {
+                const meal = Number(entry.mealAmount) || 0;
+                const paid = Number(entry.paymentAmount) || 0;
+                periodMealTotal += meal;
+                periodPaidTotal += paid;
+                return [
+                    entry.dateStr,
+                    meal > 0 ? `${formatNumber(meal)} TL` : '-',
+                    paid > 0 ? `${formatNumber(paid)} TL` : '-'
+                ];
+            });
+
+            if (pdfRows.length === 0) {
+                pdfRows.push([periodObj.label, '-', '-']);
+            }
+
+            const modeText = mode === 'monthly' ? 'Aylik' : (mode === 'all' ? 'Tum Kayitlar' : 'Haftalik');
+            const periodLabel = `${biz.name} - ${modeText} Donem: ${periodObj.label}`;
+            const summaryLine = `Donem Yemek: ${formatNumber(periodMealTotal)} TL  |  Donem Odeme: ${formatNumber(periodPaidTotal)} TL  |  Guncel Kalan Borc: ${formatNumber(remainingDebt)} TL`;
+
+            const safeBizName = toPdfSafeText(biz.name).replace(/[^a-zA-Z0-9_-]+/g, '_');
+            const safePeriodName = toPdfSafeText(periodObj.label).replace(/[^a-zA-Z0-9_-]+/g, '_');
+            const filename = `Sirin_Kose_Veresiye_${safeBizName}_${safePeriodName}.pdf`;
+
+            const ok = downloadReportPDF({
+                moduleTitle: 'Veresiye Takibi',
+                periodLabel,
+                summaryLine,
+                headers: ['TARIH', 'YEMEK TUTARI', 'YAPILAN ODEME'],
+                rows: pdfRows,
+                filename,
+                landscape: false
+            });
+
+            if (ok) {
+                showToast(`${biz.name} (${periodObj.label}) PDF dokümanı indirildi.`);
+            }
+        }
+
+        /* =========================================================================
+           6. SHARED DELETE CONFIRMATION & MODAL HANDLERS
            ========================================================================= */
         function askDeleteRow(targetModule, id, dateLabel) {
             document.getElementById('confirm-delete-target').value = targetModule;
@@ -1769,6 +3510,17 @@
                 saveButcherState();
                 renderButcher();
                 showToast('Kasap kaydı silindi.');
+            } else if (target === 'veresiye_biz') {
+                veresiyeState.businesses = veresiyeState.businesses.filter(b => b.id !== id);
+                if (veresiyeState.openBusinessId === id) {
+                    veresiyeState.openBusinessId = veresiyeState.businesses[0]?.id || null;
+                }
+                if (veresiyeState.lastSelectedBusinessId === id) {
+                    veresiyeState.lastSelectedBusinessId = veresiyeState.businesses[0]?.id || null;
+                }
+                saveVeresiyeState();
+                renderVeresiye();
+                showToast('İşletme silindi.');
             }
             closeModal('modal-confirm-delete');
         }
@@ -1803,17 +3555,68 @@
 
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') {
+                closeDrawer();
                 [
                     'modal-add-day', 'modal-gen-month', 'modal-add-col', 'modal-edit-col',
                     'modal-confirm-delete', 'modal-butcher-add-row',
-                    'modal-butcher-add-prod', 'modal-butcher-edit-prod'
+                    'modal-butcher-add-prod', 'modal-butcher-edit-prod',
+                    'modal-veresiye-add-biz'
                 ].forEach(closeModal);
             }
         });
 
-        // Initial render on load
-        updateDetailsToolbarUI();
-        renderFinance();
+        function bindDrawerAndNavEvents() {
+            const toggleBtn = document.getElementById('drawer-toggle-btn');
+            const closeBtn = document.getElementById('drawer-close-btn');
+            const backdrop = document.getElementById('drawer-backdrop');
+
+            if (toggleBtn && !toggleBtn.dataset.bound) {
+                toggleBtn.dataset.bound = '1';
+                toggleBtn.addEventListener('click', openDrawer);
+            }
+            if (closeBtn && !closeBtn.dataset.bound) {
+                closeBtn.dataset.bound = '1';
+                closeBtn.addEventListener('click', closeDrawer);
+            }
+            if (backdrop && !backdrop.dataset.bound) {
+                backdrop.dataset.bound = '1';
+                backdrop.addEventListener('click', closeDrawer);
+            }
+
+            const navBindings = [
+                { id: 'nav-home', mod: 'home' },
+                { id: 'nav-summary', mod: 'summary' },
+                { id: 'nav-finance', mod: 'finance' },
+                { id: 'nav-butcher', mod: 'butcher' },
+                { id: 'nav-veresiye', mod: 'veresiye' }
+            ];
+
+            navBindings.forEach(({ id, mod }) => {
+                const btn = document.getElementById(id);
+                if (btn && !btn.dataset.bound) {
+                    btn.dataset.bound = '1';
+                    btn.addEventListener('click', () => selectDrawerModule(mod));
+                }
+            });
+        }
+
+        function initApp() {
+            bindDrawerAndNavEvents();
+            updateDetailsToolbarUI();
+            initSummaryRangeIfNeeded();
+            renderSummary();
+            renderFinance();
+            renderButcher();
+            renderVeresiye();
+            showView('home');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
+```
