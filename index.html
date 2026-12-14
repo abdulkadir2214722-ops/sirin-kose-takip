@@ -272,6 +272,46 @@
             font-weight: 900;
         }
 
+        /* ===== Ana ekran güzelleştirme ===== */
+        .home-hero { position: relative; overflow: hidden; }
+        .home-hero::before {
+            content: ""; position: absolute; left: 50%; top: -60px; width: 360px; height: 360px;
+            transform: translateX(-50%); pointer-events: none;
+            background: radial-gradient(circle, rgb(250 204 21 / 0.20) 0%, transparent 65%);
+        }
+        .home-hero > * { position: relative; }
+        #home-today-label {
+            display: inline-block; padding: 4px 14px; border-radius: 999px;
+            background: rgb(250 204 21 / 0.10); border: 1px solid rgb(250 204 21 / 0.28); color: #fde68a;
+        }
+        #home-today-label:empty { display: none; }
+        .home-tile {
+            position: relative; overflow: hidden; gap: 6px; padding: 16px 15px 14px;
+            background: #ffffff; border: 1px solid #e7e5e4; border-radius: 18px;
+            box-shadow: 0 1px 2px rgb(28 25 23 / 0.04), 0 8px 22px rgb(28 25 23 / 0.05);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .home-tile:hover { transform: translateY(-2px); border-color: #d6d3d1; box-shadow: 0 2px 4px rgb(28 25 23 / 0.05), 0 12px 26px rgb(28 25 23 / 0.09); }
+        .home-tile .tile-label { color: #78716c; letter-spacing: 0.06em; }
+        .home-tile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: #1f2937; }
+        .home-tile .tile-value { font-size: 1.6rem; letter-spacing: -0.02em; }
+        .quick-btn {
+            flex-direction: row; justify-content: center; gap: 10px; padding: 14px; font-size: 14px; letter-spacing: 0.02em;
+            background: linear-gradient(135deg, #1f2937, #111827); color: #facc15;
+            border: 1px solid rgb(250 204 21 / 0.45); box-shadow: 0 6px 16px rgb(17 24 39 / 0.22);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .quick-btn:hover { box-shadow: 0 10px 22px rgb(17 24 39 / 0.30); }
+        .quick-btn .q-icon { background: #facc15 !important; color: #111827 !important; }
+
+        /* Gelir-gider tablosu: sütunlar dengeli olsun (kutu içeriği sütunu şişirmesin) */
+        .cell-input { contain: inline-size; }
+        #main-finance-table:not(.detail-mode) { table-layout: fixed; }
+        #main-finance-table:not(.detail-mode) th:nth-child(1) { width: 28%; }
+        #main-finance-table:not(.detail-mode) th:nth-child(2),
+        #main-finance-table:not(.detail-mode) th:nth-child(3),
+        #main-finance-table:not(.detail-mode) th:nth-child(4) { width: 24%; }
+
         /* Alt sekme çubuğu (sadece telefonda) */
         #bottom-tabbar {
             display: none;
@@ -279,7 +319,7 @@
         @media (max-width: 639px) {
             #bottom-tabbar {
                 display: grid;
-                grid-template-columns: repeat(5, 1fr);
+                grid-template-columns: repeat(2, 1fr);
                 position: fixed;
                 left: 0;
                 right: 0;
@@ -485,14 +525,6 @@
                     <span class="truncate">Ana Ekran / Tabela</span>
                 </button>
 
-                <button type="button" id="nav-summary" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-200 hover:bg-slate-800/90 hover:text-[#facc15]">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="20" x2="18" y2="10"></line>
-                        <line x1="12" y1="20" x2="12" y2="4"></line>
-                        <line x1="6" y1="20" x2="6" y2="14"></line>
-                    </svg>
-                    <span class="truncate">Özet</span>
-                </button>
 
                 <button type="button" id="nav-finance" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-200 hover:bg-slate-800/90 hover:text-[#facc15]">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -502,24 +534,7 @@
                     <span class="truncate">Gelir &amp; Gider Takibi</span>
                 </button>
 
-                <button type="button" id="nav-butcher" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-200 hover:bg-slate-800/90 hover:text-[#facc15]">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <path d="M16 10a4 4 0 0 1-8 0"></path>
-                    </svg>
-                    <span class="truncate">Kasap Takibi</span>
-                </button>
 
-                <button type="button" id="nav-veresiye" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-200 hover:bg-slate-800/90 hover:text-[#facc15]">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                    </svg>
-                    <span class="truncate">Veresiye Takibi</span>
-                </button>
 
                 <div class="pt-2 mt-2 border-t border-slate-800 space-y-1.5">
                     <button type="button" id="nav-export-json" onclick="exportJsonBackup()" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-amber-300 hover:bg-slate-800/90 hover:text-[#facc15]">
@@ -607,179 +622,34 @@
                     <span id="home-today-ciro" class="tile-value">—</span>
                     <span id="home-today-sub" class="tile-sub"></span>
                 </button>
-                <button type="button" class="home-tile" onclick="selectDrawerModule('summary')">
+                <button type="button" class="home-tile" onclick="selectDrawerModule('finance')">
                     <span id="home-month-label" class="tile-label">Bu Ay Net Kâr</span>
                     <span id="home-month-net" class="tile-value">—</span>
                     <span id="home-month-sub" class="tile-sub"></span>
                 </button>
-                <button type="button" class="home-tile" onclick="selectDrawerModule('butcher')">
-                    <span class="tile-label">Kasaba Borç</span>
-                    <span id="home-butcher-debt" class="tile-value">—</span>
-                    <span class="tile-sub">Kalan borç</span>
+                <button type="button" class="home-tile" onclick="selectDrawerModule('finance')">
+                    <span class="tile-label">Tüm Zamanlar Net Kâr</span>
+                    <span id="home-all-net" class="tile-value">—</span>
+                    <span id="home-all-sub" class="tile-sub"></span>
                 </button>
-                <button type="button" class="home-tile" onclick="selectDrawerModule('veresiye')">
-                    <span class="tile-label">Veresiye Alacak</span>
-                    <span id="home-veresiye-total" class="tile-value">—</span>
-                    <span id="home-veresiye-sub" class="tile-sub"></span>
+                <button type="button" class="home-tile" onclick="selectDrawerModule('finance')">
+                    <span class="tile-label">Günlük Ortalama Net Kâr</span>
+                    <span id="home-avg-net" class="tile-value">—</span>
+                    <span id="home-avg-sub" class="tile-sub"></span>
                 </button>
             </div>
 
             <div class="bg-white border border-[#e7e5e4] rounded-[18px] p-3.5 shadow-sm">
                 <p class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 mb-2.5">Hızlı İşlem</p>
-                <div class="grid grid-cols-3 gap-2.5">
+                <div class="grid grid-cols-1 gap-2.5">
                     <button type="button" class="quick-btn" onclick="quickAddToday()">
                         <span class="q-icon bg-slate-900 text-[#facc15]">+</span>
-                        <span>Gün / Ciro</span>
-                    </button>
-                    <button type="button" class="quick-btn" onclick="selectDrawerModule('butcher'); openModal('modal-butcher-add-row')">
-                        <span class="q-icon bg-rose-100 text-rose-700">+</span>
-                        <span>Kasap Alımı</span>
-                    </button>
-                    <button type="button" class="quick-btn" onclick="selectDrawerModule('veresiye')">
-                        <span class="q-icon bg-amber-100 text-amber-700">+</span>
-                        <span>Veresiye</span>
+                        <span>Günlük Ciro Ekle</span>
                     </button>
                 </div>
             </div>
         </div>
     </section>
-
-    <!-- ===================================================================== -->
-    <!-- ÖZET TAB (ONLY TWO TOP AVERAGE CARDS, DATE RANGE & SVG CHARTS)        -->
-    <!-- ===================================================================== -->
-    <main id="view-summary" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex-col gap-5">
-
-        <!-- Date Range & Quick Period Controls -->
-        <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col gap-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Finansal Özet ve Tarih Analizi</h2>
-                    <p id="summary-range-subtitle" class="text-xs text-slate-500 mt-0.5">Tüm kayıtlar inceleniyor</p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" onclick="setSummaryQuickRange('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
-                        Tüm Kayıtlar
-                    </button>
-                    <button type="button" id="summary-quick-W1" onclick="setSummaryQuickRange('W1')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
-                        16-22 Kasım
-                    </button>
-                    <button type="button" id="summary-quick-W2" onclick="setSummaryQuickRange('W2')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
-                        23-29 Kasım
-                    </button>
-                    <button type="button" id="summary-quick-W3" onclick="setSummaryQuickRange('W3')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
-                        30 Kasım-6 Aralık
-                    </button>
-                    <button type="button" id="summary-quick-W4" onclick="setSummaryQuickRange('W4')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
-                        7-13 Aralık
-                    </button>
-                </div>
-            </div>
-
-            <!-- Custom Date Range Inputs (supports typing DD.MM.YYYY or YYYY-MM-DD and date picker) -->
-            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
-                <div>
-                    <label for="summary-start-date-text" class="block text-xs font-bold text-slate-700 mb-1">
-                        Başlangıç Tarihi (GG.AA.YYYY)
-                    </label>
-                    <div class="flex items-center gap-1.5">
-                        <input
-                            type="text"
-                            id="summary-start-date-text"
-                            placeholder="16.11.2026"
-                            onkeydown="if(event.key==='Enter'){applySummaryCustomRange();}"
-                            onblur="syncSummaryDateFromText('start')"
-                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                        <input
-                            type="date"
-                            id="summary-start-date-picker"
-                            aria-label="Başlangıç Tarihi Seçici"
-                            onchange="syncSummaryDateFromPicker('start')"
-                            class="border border-slate-300 rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 bg-slate-50 cursor-pointer"
-                        >
-                    </div>
-                </div>
-
-                <div>
-                    <label for="summary-end-date-text" class="block text-xs font-bold text-slate-700 mb-1">
-                        Bitiş Tarihi (GG.AA.YYYY)
-                    </label>
-                    <div class="flex items-center gap-1.5">
-                        <input
-                            type="text"
-                            id="summary-end-date-text"
-                            placeholder="11.12.2026"
-                            onkeydown="if(event.key==='Enter'){applySummaryCustomRange();}"
-                            onblur="syncSummaryDateFromText('end')"
-                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                        <input
-                            type="date"
-                            id="summary-end-date-picker"
-                            aria-label="Bitiş Tarihi Seçici"
-                            onchange="syncSummaryDateFromPicker('end')"
-                            class="border border-slate-300 rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 bg-slate-50 cursor-pointer"
-                        >
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2 lg:col-span-2">
-                    <button type="button" onclick="applySummaryCustomRange()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg transition cursor-pointer">
-                        Tarih Aralığını Uygula
-                    </button>
-                    <button type="button" onclick="exportSummaryPDF()" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                        PDF İndir
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ONLY TWO TOP METRIC CARDS: Günlük Ortalama Ciro & Günlük Ortalama Net Kâr -->
-        <section class="metric-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-amber-50/70 rounded-xl border-2 border-amber-300 p-5 shadow-2xs text-center flex flex-col items-center justify-center">
-                <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-900">Günlük Ortalama Ciro</p>
-                <p id="sum-card-daily-avg-ciro" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">0 ₺</p>
-            </div>
-
-            <div class="bg-emerald-50/70 rounded-xl border-2 border-emerald-300 p-5 shadow-2xs text-center flex flex-col items-center justify-center">
-                <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-900">Günlük Ortalama Net Kâr</p>
-                <p id="sum-card-daily-avg-net" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2">0 ₺</p>
-            </div>
-        </section>
-
-        <!-- SVG Charts Grid: Ciro, Gider & Net Kar + Gider Dağılımı (No bottom detail table) -->
-        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div>
-                        <h3 class="text-sm font-extrabold text-slate-900">Ciro, Gider ve Net Kâr Grafiği</h3>
-                        <p class="text-xs text-slate-400">Seçili tarih aralığındaki günlük performans</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
-                        <span class="inline-flex items-center gap-1.5 text-slate-800">
-                            <span class="w-3 h-3 rounded-xs bg-blue-600 inline-block"></span> Ciro
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 text-rose-700">
-                            <span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> Gider
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 text-emerald-700">
-                            <span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> Net Kâr
-                        </span>
-                    </div>
-                </div>
-                <div id="summary-trend-chart-container" class="w-full overflow-x-auto"></div>
-            </div>
-
-            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between">
-                <div class="mb-3">
-                    <h3 class="text-sm font-extrabold text-slate-900">Gider Dağılımı</h3>
-                    <p id="summary-expense-total-label" class="text-xs text-slate-400">Seçili aralık toplam gideri: 0 ₺</p>
-                </div>
-                <div id="summary-expense-chart-container" class="w-full space-y-2.5"></div>
-            </div>
-        </section>
-    </main>
 
     <!-- ===================================================================== -->
     <!-- MODULE 1: GELİR & GİDER TAKİBİ                                        -->
@@ -829,14 +699,10 @@
                 <button type="button" onclick="openModal('modal-add-day')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
                     + Yeni Gün Ekle
                 </button>
-                <button type="button" onclick="openModal('modal-gen-month')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                    <span class="lbl-long">Ayın Günlerini Oluştur</span><span class="lbl-short">Ayı Oluştur</span>
+                <button type="button" onclick="exportFinancePDF()" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+                    PDF İndir
                 </button>
             </div>
-
-            <button type="button" onclick="exportFinancePDF()" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                PDF İndir
-            </button>
         </section>
 
         <!-- Income & Expense Table -->
@@ -875,146 +741,6 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- MODULE 2: KASAP TAKİBİ                                                -->
-    <!-- ===================================================================== -->
-    <main id="view-butcher" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex-col gap-5">
-
-        <!-- Butcher Summary Cards -->
-        <section class="metric-grid grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
-                <p id="butcher-card-purchased-title" class="text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Alım Tutarı</p>
-                <p id="butcher-card-purchased" class="text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
-                <p id="butcher-card-purchased-sub" class="text-xs text-slate-400 mt-1">Tüm zamanlar toplam ürün alımı</p>
-            </div>
-
-            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Ödenen Toplam Para</p>
-                <p id="butcher-card-paid" class="text-2xl font-extrabold text-emerald-600 mt-1">0 ₺</p>
-                <p id="butcher-card-paid-sub" class="text-xs text-slate-400 mt-1">Tüm zamanlar kasaba yapılan ödeme</p>
-            </div>
-
-            <div class="bg-amber-50/70 rounded-xl border-2 border-amber-300 p-4 shadow-2xs text-center">
-                <p id="butcher-card-balance-title" class="text-xs font-bold uppercase tracking-wider text-amber-800">Kalan Borç</p>
-                <p id="butcher-card-balance" class="text-2xl font-extrabold text-rose-700 mt-1">0 ₺</p>
-                <p id="butcher-card-balance-sub" class="text-xs text-amber-700/80 mt-1">Başlangıç Borcu + Toplam Alım - Toplam Ödeme</p>
-            </div>
-        </section>
-
-        <!-- Butcher Controls -->
-        <section class="toolbar bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2.5">
-                <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2">
-                    <label for="butcher-period-select" class="text-xs font-bold uppercase text-slate-500">Dönem:</label>
-                    <select id="butcher-period-select" onchange="renderButcher()" class="bg-transparent text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
-                        <option value="ALL">Tüm Zamanlar</option>
-                    </select>
-                </div>
-
-                <!-- Compact inline Başlangıç Borcu input -->
-                <div class="flex items-center gap-1.5 bg-amber-50/80 border border-amber-300 rounded-lg px-2.5 py-1.5" title="Kasaba olan başlangıç borcu">
-                    <label for="butcher-inline-initial" class="text-xs font-bold text-amber-900 whitespace-nowrap cursor-pointer">Başlangıç Borcu</label>
-                    <input
-                        type="text"
-                        inputmode="decimal"
-                        id="butcher-inline-initial"
-                        value="0"
-                        data-raw="0"
-                        onfocus="handleCellFocus(this)"
-                        onblur="handleButcherInlineInitialBlur(this)"
-                        onkeydown="handleCellKeydown(event, this)"
-                        class="w-24 h-7 bg-white border border-amber-300 rounded-md px-2 text-xs font-extrabold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-amber-400"
-                    >
-                    <span class="text-xs font-bold text-amber-900">₺</span>
-                </div>
-
-                <button type="button" onclick="openModal('modal-butcher-add-row')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                    <span class="lbl-long">+ Yeni Tarih / İşlem Ekle</span><span class="lbl-short">+ İşlem Ekle</span>
-                </button>
-                <button type="button" onclick="openModal('modal-butcher-add-prod')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                    <span class="lbl-long">+ Yeni Ürün Ekle</span><span class="lbl-short">+ Ürün Ekle</span>
-                </button>
-            </div>
-
-            <button type="button" onclick="exportButcherPDF()" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                PDF İndir
-            </button>
-        </section>
-
-        <!-- Butcher Table -->
-        <section class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="app-table">
-                    <thead id="butcher-table-head"></thead>
-                    <tbody id="butcher-table-body"></tbody>
-                </table>
-            </div>
-        </section>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- MODULE 3: VERESİYE TAKİBİ                                             -->
-    <!-- ===================================================================== -->
-    <main id="view-veresiye" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex-col gap-5">
-
-        <!-- Business Summary Cards -->
-        <section class="metric-grid grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Yemek (Borç)</p>
-                <p id="veresiye-card-meal" class="text-2xl font-extrabold text-slate-900 mt-1">0 ₺</p>
-                <p class="text-xs text-slate-400 mt-1">Verilen veresiye yemek tutarı</p>
-            </div>
-
-            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs text-center">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Toplam Ödeme</p>
-                <p id="veresiye-card-paid" class="text-2xl font-extrabold text-emerald-600 mt-1">0 ₺</p>
-                <p class="text-xs text-slate-400 mt-1">İşletmeden tahsil edilen tutar</p>
-            </div>
-
-            <div class="bg-amber-50/70 rounded-xl border-2 border-amber-300 p-4 shadow-2xs text-center">
-                <p class="text-xs font-bold uppercase tracking-wider text-amber-800">Kalan Borç</p>
-                <p id="veresiye-card-balance" class="text-2xl font-extrabold text-rose-700 mt-1">0 ₺</p>
-                <p id="veresiye-card-balance-sub" class="text-xs text-amber-700/80 mt-1">Başlangıç Borcu + Yemek - Ödeme</p>
-            </div>
-        </section>
-
-        <!-- Business Buttons + Add Business + Small Başlangıç Borcu -->
-        <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col gap-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <button type="button" onclick="openModal('modal-veresiye-add-biz')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                        + Yeni İşletme Ekle
-                    </button>
-
-                    <!-- Small inline Başlangıç Borcu input -->
-                    <div id="veresiye-inline-initial-box" class="flex items-center gap-1.5 bg-amber-50/80 border border-amber-300 rounded-lg px-2.5 py-1.5" title="Seçili işletmenin başlangıç borcu">
-                        <label for="veresiye-inline-initial" class="text-xs font-bold text-amber-900 whitespace-nowrap cursor-pointer">Başlangıç Borcu</label>
-                        <input
-                            type="text"
-                            inputmode="decimal"
-                            id="veresiye-inline-initial"
-                            value="0"
-                            data-raw="0"
-                            onfocus="handleCellFocus(this)"
-                            onblur="handleVeresiyeInlineInitialBlur(this)"
-                            onkeydown="handleCellKeydown(event, this)"
-                            class="w-24 h-7 bg-white border border-amber-300 rounded-md px-2 text-xs font-extrabold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-amber-400"
-                        >
-                        <span class="text-xs font-bold text-amber-900">₺</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Clickable Business Buttons (Only Business Name, No Debt Numbers or Helper Text) -->
-            <div class="pt-2 border-t border-slate-100">
-                <div id="veresiye-business-buttons" class="flex flex-wrap items-center gap-2"></div>
-            </div>
-        </section>
-
-        <!-- Toggleable Business Detail Panel (Empty when closed, no warning text) -->
-        <section id="veresiye-detail-panel" class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden"></section>
-    </main>
-
-    <!-- ===================================================================== -->
     <!-- MODALS                                                                -->
     <!-- ===================================================================== -->
 
@@ -1035,48 +761,6 @@
             <div class="mt-5 flex justify-end gap-2">
                 <button type="button" onclick="closeModal('modal-add-day')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
                 <button type="button" onclick="handleAddSingleDay()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Ekle</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Generate Days for a Month (Finance) -->
-    <div id="modal-gen-month" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-            <h2 class="text-base font-bold text-slate-900 mb-3">Ayın Günlerini Oluştur</h2>
-            <div class="grid grid-cols-2 gap-3 mb-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Yıl</label>
-                    <select id="inp-gen-year" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm">
-                        <option value="2026" selected>2026</option>
-                        <option value="2027">2027</option>
-                        <option value="2028">2028</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ay</label>
-                    <select id="inp-gen-month" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm">
-                        <option value="1">Ocak</option>
-                        <option value="2">Şubat</option>
-                        <option value="3">Mart</option>
-                        <option value="4">Nisan</option>
-                        <option value="5">Mayıs</option>
-                        <option value="6">Haziran</option>
-                        <option value="7">Temmuz</option>
-                        <option value="8">Ağustos</option>
-                        <option value="9">Eylül</option>
-                        <option value="10">Ekim</option>
-                        <option value="11">Kasım</option>
-                        <option value="12" selected>Aralık</option>
-                    </select>
-                </div>
-            </div>
-            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                <input type="checkbox" id="inp-gen-skip-sunday" class="rounded border-slate-300 text-blue-600">
-                <span>Pazar günlerini oluşturma</span>
-            </label>
-            <div class="mt-5 flex justify-end gap-2">
-                <button type="button" onclick="closeModal('modal-gen-month')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-                <button type="button" onclick="handleGenerateMonth()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Oluştur</button>
             </div>
         </div>
     </div>
@@ -1164,108 +848,6 @@
         </div>
     </div>
 
-    <!-- Modal: Add Butcher Date / Transaction -->
-    <div id="modal-butcher-add-row" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-            <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Tarih / İşlem Ekle</h2>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">İşlem Tarihi</label>
-                    <input type="date" id="inp-butcher-date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">O Gün Yapılan Ödeme (₺)</label>
-                    <input type="text" inputmode="decimal" id="inp-butcher-payment" value="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-            </div>
-            <div class="mt-5 flex justify-end gap-2">
-                <button type="button" onclick="closeModal('modal-butcher-add-row')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-                <button type="button" onclick="handleAddButcherRow()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Ekle</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Add Butcher Product -->
-    <div id="modal-butcher-add-prod" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-            <h2 class="text-base font-bold text-slate-900 mb-3">Yeni Ürün Ekle</h2>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ürün Adı (Örn: KUZU, TAVUK)</label>
-                    <input type="text" id="inp-butcher-prod-name" placeholder="KUZU" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Birim Fiyatı (₺)</label>
-                    <input type="text" inputmode="decimal" id="inp-butcher-prod-price" value="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-            </div>
-            <div class="mt-5 flex justify-end gap-2">
-                <button type="button" onclick="closeModal('modal-butcher-add-prod')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-                <button type="button" onclick="handleAddButcherProduct()" class="px-4 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg cursor-pointer">Ekle</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Edit Butcher Product Header, Unit Price & "Bu tarihten itibaren uygula" -->
-    <div id="modal-butcher-edit-prod" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-            <h2 id="edit-butcher-prod-modal-title" class="text-base font-bold text-slate-900 uppercase mb-3">Ürün Ayarları</h2>
-            <input type="hidden" id="edit-butcher-prod-key">
-
-            <div class="space-y-3.5">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ürün Başlığı</label>
-                    <input type="text" id="edit-butcher-prod-label" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Birim Fiyatı (₺)</label>
-                    <input type="text" inputmode="decimal" id="edit-butcher-prod-price" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
-                    <label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
-                        <input type="checkbox" id="edit-butcher-apply-from-date" onchange="toggleButcherEffectiveDateInput()" class="rounded border-slate-300 text-blue-600">
-                        <span>Bu tarihten itibaren uygula</span>
-                    </label>
-                    <div id="butcher-effective-date-wrap" class="hidden">
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Başlangıç Tarihi (Bu tarih ve sonrası güncellenir, öncekiler korunur)</label>
-                        <input type="date" id="edit-butcher-effective-date" class="w-full border border-slate-300 bg-white rounded-lg px-2.5 py-1.5 text-xs font-semibold">
-                    </div>
-                </div>
-
-                <button type="button" onclick="handleSaveButcherProductSettings()" class="w-full py-2 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition cursor-pointer">
-                    Kaydet ve Uygula
-                </button>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
-                <button type="button" onclick="handleDeleteButcherProduct()" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg cursor-pointer">Ürünü Sil</button>
-                <button type="button" onclick="closeModal('modal-butcher-edit-prod')" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-1.5 rounded-lg cursor-pointer">Kapat</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Add Business Account (Veresiye) -->
-    <div id="modal-veresiye-add-biz" class="fixed inset-0 bg-slate-900/50 z-[110] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
-            <h2 class="text-base font-bold text-slate-900 mb-3">Yeni İşletme Ekle</h2>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">İşletme Adı (Örn: Demir Otomotiv)</label>
-                    <input type="text" id="inp-veresiye-biz-name" placeholder="Demir Otomotiv" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Başlangıç Borcu (₺)</label>
-                    <input type="text" inputmode="decimal" id="inp-veresiye-biz-initial" value="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-            </div>
-            <div class="mt-5 flex justify-end gap-2">
-                <button type="button" onclick="closeModal('modal-veresiye-add-biz')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">İptal</button>
-                <button type="button" onclick="handleAddVeresiyeBusiness()" class="px-4 py-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg cursor-pointer">Ekle</button>
-            </div>
-        </div>
-    </div>
 
     <!-- ALT SEKME ÇUBUĞU (TELEFON) -->
     <nav id="bottom-tabbar" aria-label="Alt menü">
@@ -1273,21 +855,9 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>
             <span>Ana</span>
         </button>
-        <button type="button" data-tab="summary" onclick="selectDrawerModule('summary')" aria-label="Özet">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-            <span>Özet</span>
-        </button>
         <button type="button" data-tab="finance" onclick="selectDrawerModule('finance')" aria-label="Gelir">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
             <span>Gelir</span>
-        </button>
-        <button type="button" data-tab="butcher" onclick="selectDrawerModule('butcher')" aria-label="Kasap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-            <span>Kasap</span>
-        </button>
-        <button type="button" data-tab="veresiye" onclick="selectDrawerModule('veresiye')" aria-label="Veresiye">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            <span>Veresiye</span>
         </button>
     </nav>
 
@@ -1545,11 +1115,7 @@
 
         function refreshAllActiveViews() {
             renderHome();
-            initSummaryRangeIfNeeded();
-            renderSummary();
             renderFinance();
-            renderButcher();
-            renderVeresiye();
         }
 
         /* Kullanıcı bir hücreye yazarken ekranı yenileyip yazdığını silmemek için bekler. */
@@ -1746,6 +1312,7 @@
             // Uygulamaya geri dönülünce (telefon kilidi açılınca, sekmeye dönülünce) bağlantıyı hemen tazele.
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden) {
+                    try { renderHome(); } catch (e) { }
                     try { db.goOnline(); } catch (e) { }
                     scheduleFirebaseSync();
                 }
@@ -2418,18 +1985,12 @@
         function showView(viewName) {
             const views = {
                 home: document.getElementById('view-home'),
-                summary: document.getElementById('view-summary'),
-                finance: document.getElementById('view-finance'),
-                butcher: document.getElementById('view-butcher'),
-                veresiye: document.getElementById('view-veresiye')
+                finance: document.getElementById('view-finance')
             };
 
             const badgeLabels = {
                 home: 'Ana Ekran',
-                summary: 'Özet',
-                finance: 'Gelir & Gider Takibi',
-                butcher: 'Kasap Takibi',
-                veresiye: 'Veresiye Takibi'
+                finance: 'Gelir & Gider Takibi'
             };
 
             if (viewName === 'home') renderHome();
@@ -2453,10 +2014,7 @@
 
             const navIds = {
                 home: 'nav-home',
-                summary: 'nav-summary',
-                finance: 'nav-finance',
-                butcher: 'nav-butcher',
-                veresiye: 'nav-veresiye'
+                finance: 'nav-finance'
             };
 
             Object.entries(navIds).forEach(([key, btnId]) => {
@@ -2474,14 +2032,8 @@
                 topBadge.textContent = badgeLabels[viewName] || 'Ana Ekran / Tabela';
             }
 
-            if (viewName === 'summary') {
-                renderSummary();
-            } else if (viewName === 'finance') {
+            if (viewName === 'finance') {
                 renderFinance();
-            } else if (viewName === 'butcher') {
-                renderButcher();
-            } else if (viewName === 'veresiye') {
-                renderVeresiye();
             }
         }
 
@@ -2518,35 +2070,22 @@
                 document.getElementById('home-month-sub').textContent = `${monthTotals.activeDays} gün, ciro ${formatNumber(monthTotals.totalCiro)} ₺`;
             }
 
-            let purchased = 0;
-            let paid = 0;
-            butcherState.entries.forEach(entry => {
-                butcherState.products.forEach(prod => {
-                    const cell = (entry.items && entry.items[prod.key]) || { kg: 0, price: 0 };
-                    purchased += (Number(cell.kg) || 0) * (Number(cell.price) || 0);
-                });
-                paid += Number(entry.payment) || 0;
-            });
-            const debt = (Number(butcherState.initialDebt) || 0) + purchased - paid;
-            const debtEl = document.getElementById('home-butcher-debt');
-            if (debtEl) {
-                debtEl.textContent = `${formatNumber(debt)} ₺`;
-                debtEl.style.color = debt > 0 ? '#be123c' : '#047857';
+            const allTotals = sumFinanceRows(financeState.rows);
+            const allEl = document.getElementById('home-all-net');
+            if (allEl) {
+                allEl.textContent = `${formatNumber(allTotals.totalNet)} ₺`;
+                allEl.style.color = allTotals.totalNet >= 0 ? '#047857' : '#be123c';
+                document.getElementById('home-all-sub').textContent = `${allTotals.activeDays} gün, ciro ${formatNumber(allTotals.totalCiro)} ₺`;
             }
 
-            let veresiyeTotal = 0;
-            let debtorCount = 0;
-            veresiyeState.businesses.forEach(biz => {
-                const remaining = computeVeresiyeLedger(biz).remainingDebt;
-                veresiyeTotal += remaining;
-                if (remaining > 0) debtorCount += 1;
-            });
-            const verEl = document.getElementById('home-veresiye-total');
-            if (verEl) {
-                verEl.textContent = `${formatNumber(veresiyeTotal)} ₺`;
-                document.getElementById('home-veresiye-sub').textContent = veresiyeState.businesses.length
-                    ? `${debtorCount} işletmede alacak`
-                    : 'İşletme eklenmedi';
+            const avgEl = document.getElementById('home-avg-net');
+            if (avgEl) {
+                const avgNet = allTotals.activeDays > 0 ? allTotals.totalNet / allTotals.activeDays : 0;
+                avgEl.textContent = `${formatNumber(avgNet)} ₺`;
+                avgEl.style.color = avgNet >= 0 ? '#047857' : '#be123c';
+                document.getElementById('home-avg-sub').textContent = allTotals.activeDays > 0
+                    ? `${allTotals.activeDays} aktif günün ortalaması`
+                    : 'Henüz kayıt yok';
             }
         }
 
@@ -3473,6 +3012,7 @@
         }
 
         function renderSummary() {
+            if (!document.getElementById('view-summary')) return; /* bu sekme kaldırıldı */
             initSummaryRangeIfNeeded();
 
             const allSorted = [...financeState.rows].sort((a, b) => a.iso.localeCompare(b.iso));
@@ -3602,6 +3142,7 @@
         }
 
         function renderButcher() {
+            if (!document.getElementById('view-butcher')) return; /* bu sekme kaldırıldı */
             syncButcherPeriodSelect();
             syncButcherInlineInitialInput();
 
@@ -4394,6 +3935,7 @@
         }
 
         function renderVeresiye() {
+            if (!document.getElementById('view-veresiye')) return; /* bu sekme kaldırıldı */
             const btnContainer = document.getElementById('veresiye-business-buttons');
             const detailPanel = document.getElementById('veresiye-detail-panel');
             const initialBox = document.getElementById('veresiye-inline-initial-box');
@@ -4798,9 +4340,7 @@
                 closeDrawer();
                 [
                     'modal-add-day', 'modal-gen-month', 'modal-add-col', 'modal-edit-col',
-                    'modal-confirm-delete', 'modal-butcher-add-row',
-                    'modal-butcher-add-prod', 'modal-butcher-edit-prod',
-                    'modal-veresiye-add-biz', 'modal-login'
+                    'modal-confirm-delete', 'modal-login'
                 ].forEach(closeModal);
             }
         });
@@ -4847,11 +4387,7 @@
             updateAuthUI();
             updateSyncBadge();
             updateDetailsToolbarUI();
-            initSummaryRangeIfNeeded();
-            renderSummary();
             renderFinance();
-            renderButcher();
-            renderVeresiye();
             showView('home');
             startFirebaseRealtimeListener();
         }
@@ -4870,4 +4406,4 @@
         }
     </script>
 </body>
-                        </html>
+    </html>
